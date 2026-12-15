@@ -1,1 +1,348 @@
 
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rivals FC | Turnuva Merkezi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #101a2d;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #1559d6;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.brand h2 {
+    color: white;
+    font-size: 22px;
+}
+
+.brand span {
+    color: #3180ff;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #3180ff;
+}
+
+.hero {
+    padding: 75px 7%;
+    background: linear-gradient(110deg, #101d36, #080d18);
+    text-align: center;
+}
+
+.hero img {
+    width: 145px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #2878ff;
+}
+
+.hero p {
+    color: #aab7ca;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #1765e9;
+    border: none;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #3886ff;
+}
+
+.container {
+    padding: 45px 7%;
+}
+
+.section-title {
+    font-size: 24px;
+    border-left: 4px solid #2677ff;
+    padding-left: 12px;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #111d31;
+    border: 1px solid #243653;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.card h3 {
+    color: #4389ff;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aab7ca;
+    font-size: 14px;
+}
+
+.empty {
+    color: #8493a9;
+    padding: 15px 0;
+}
+
+footer {
+    text-align: center;
+    background: #101a2d;
+    padding: 25px;
+    color: #8292a9;
+    border-top: 1px solid #243653;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000c;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #111d31;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #334663;
+    background: #080d18;
+    color: white;
+}
+
+.modal-content button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+    color: #aaa;
+}
+
+@media(max-width:650px) {
+    nav {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <img src="rivals-logo.png" alt="Rivals FC">
+        <h2>RIVALS <span>FC</span></h2>
+    </div>
+
+    <nav>
+        <a href="#">Ana Sayfa</a>
+        <a href="#turnuvalar">Turnuvalar</a>
+        <a href="#fikstur">Fikstür</a>
+        <a href="#puan">Puan Durumu</a>
+        <a href="#" onclick="openModal()">Giriş / Kayıt</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <img src="rivals-logo.png" alt="Rivals FC Logo">
+    <h1>RIVALS <span>FC</span></h1>
+    <p>Turnuvaların, rekabetin ve şampiyonların merkezi.</p>
+    <button class="btn" onclick="openModal()">Hemen Katıl</button>
+</section>
+
+<section class="container" id="turnuvalar">
+    <h2 class="section-title">Turnuvalar</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>Aktif Turnuvalar</h3>
+            <p>Devam eden turnuvaları buradan takip et.</p>
+        </div>
+        <div class="card">
+            <h3>Yaklaşan Turnuvalar</h3>
+            <p>Yeni organizasyonları kaçırma.</p>
+        </div>
+        <div class="card">
+            <h3>Geçmiş Turnuvalar</h3>
+            <p>Şampiyonları ve geçmiş sonuçları incele.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" id="fikstur">
+    <h2 class="section-title">Son Maçlar</h2>
+    <div class="card">
+        <p class="empty">Henüz maç sonucu bulunmuyor.</p>
+    </div>
+</section>
+
+<section class="container" id="puan">
+    <h2 class="section-title">Lig Puan Durumu</h2>
+    <div class="card">
+        <p class="empty">Puan tablosu hazırlanıyor...</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Rivals FC | All Rights Reserved
+    <p>FORZA RIVALS 💙🤍</p>
+</footer>
+
+<div class="modal" id="loginModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">✕</span>
+        <h2>Rivals FC Üyelik</h2>
+        <input type="text" id="username" placeholder="Kullanıcı adı">
+        <input type="email" id="email" placeholder="E-posta adresi">
+        <input type="password" id="password" placeholder="Şifre">
+        <button class="btn" onclick="register()">Kayıt Ol</button>
+        <button class="btn" onclick="login()">Giriş Yap</button>
+        <p id="message" style="margin-top:15px;color:#8ab4ff"></p>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "SUPABASE_PROJE_URL";
+const SUPABASE_KEY = "SUPABASE_ANON_KEY";
+
+const db = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+function openModal() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+async function register() {
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!username || !email || !password) {
+        alert("Bütün alanları doldur.");
+        return;
+    }
+
+    const { error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+            data: {
+                username: username
+            }
+        }
+    });
+
+    document.getElementById("message").textContent =
+        error ? error.message : "Kayıt başarılı! E-posta doğrulamasını kontrol et.";
+}
+
+async function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    const { error } = await db.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    document.getElementById("message").textContent =
+        error ? error.message : "Giriş başarılı!";
+}
+</script>
+
+</body>
+</html>
