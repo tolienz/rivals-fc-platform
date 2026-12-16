@@ -544,7 +544,22 @@ async function deleteQuestion(id){
 
   loadAdminQuestions();
 }
+async function checkAdmin(){
+  const {data:{user}} = await db.auth.getUser();
+  const isAdmin = user && user.id === ADMIN_ID;
 
+  document.getElementById("adminArea").style.display =
+    isAdmin ? "block" : "none";
+
+  const adminToggle = document.getElementById("adminToggle");
+  if(adminToggle){
+    adminToggle.style.display = isAdmin ? "block" : "none";
+  }
+}
+
+function toggleAdmin(){
+  checkAdmin();
+}
 </script>
 </body>
 </html>
