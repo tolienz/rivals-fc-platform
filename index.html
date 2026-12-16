@@ -355,4 +355,197 @@ function chooseAnswer(index){
  clearInterval(timerInterval);
  const q=quizQuestions[currentIndex];
  const buttons=document.querySelectorAll(".option");
- buttons.forEach
+ 
+(button=>{
+  button.forEach((btn,i)=>{
+    btn.disabled=true;
+    if(i===q.correct_option){
+      btn.classList.add("correct");
+    }
+    if(i===index && index!==q.correct_option){
+      btn.classList.add("wrong");
+    }
+  });
+});
+
+if(index===q.correct_option){
+  quizScore+=10;
+  document.getElementById("answerFeedback").textContent="Doğru cevap! +10 puan 🎉";
+}else if(index===-1){
+  document.getElementById("answerFeedback").textContent="Süre doldu! Doğru cevap: "+q.options[q.correct_option];
+}else{
+  document.getElementById("answerFeedback").textContent="Yanlış cevap! Doğru cevap: "+q.options[q.correct_option];
+}
+
+document.getElementById("score").textContent="Puan: "+quizScore;
+document.getElementById("nextQuestion").classList.remove("hidden");
+}
+
+function nextQuestion(){
+  currentIndex++;
+  if(currentIndex>=10){
+    clearInterval(timerInterval);
+    document.getElementById("quizGame").classList.add("hidden");
+    const result=document.getElementById("quizResult");
+    result.classList.remove("hidden");
+    result.innerHTML=`
+      <h2>Quiz Tamamlandı!</h2>
+      <p style="margin-top:12px">Toplam puanın: <strong>${quizScore}/100</strong></p>
+      <p style="margin-top:8px">Başarı oranı: <strong>${quizScore}%</strong></p>
+      <button class="primary" style="margin-top:18px" onclick="showPage('quiz')">Quiz Merkezine Dön</button>
+    `;
+    return;
+  }
+  showQuestion();
+}
+
+async function checkAdmin(){
+  const {data,error}=await db.auth.getUser();
+  const isAdmin=!error && data.user && data.user.id===ADMIN_ID;
+  document.getElementById("adminArea").classList.toggle("hidden",!isAdmin);
+  document.getElementById("adminToggle").classList.toggle("hidden",!isAdmin);
+  if(isAdmin)loadAdminQuestions();
+}
+
+async function toggleAdmin(){
+  const area=document.getElementById("adminArea");
+  area.classList.toggle("hidden");
+  if(!area.classList.contains("hidden"))loadAdminQuestions();
+}
+
+async function saveQuestion(){
+  const message=document.getElementById("adminMessage");
+  const question=document.getElementById("newQuestion").value.trim();
+  const options=[
+    document.getElementById("option0").value.trim(),
+    document.getElementById("option1").value.trim(),
+    document.getElementById("option2").value.trim(),
+    document.getElementById("option3").value.trim()
+  ];
+  const level=document.getElementById("newLevel").value;
+  const correct=Number(document.getElementById("correctOption").value);
+  const explanation=document.getElementById("newExplanation").value.trim();
+
+  if(!question || options.some(o=>!o)){
+    message.textContent="Lütfen soruyu ve dört seçeneği doldur.";
+    return;
+  }
+
+  message.textContent="Soru kaydediliyor...";
+
+  let imageUrl=null;
+  const file=document.getElementById("newImage").files[0];
+
+  if(file){
+    const safeName=file.name.replace(/[^a-zA-Z0-9.-]/g,"_");
+    const path=Date.now()+"-"+safeName;
+    const {error:uploadError}=await db.storage.from("quiz-images").upload(path,file);
+
+    if(uploadError){
+      message.textContent="Görsel yüklenemedi: "+uploadError.message;
+      return;
+    }
+
+    imageUrl=db.storage.from("quiz-images").getPublicUrl(path).data.publicUrl;
+  }
+
+  const {error}=await db.from("quiz_questions").insert({
+    level,
+    question,
+    image_url:imageUrl,
+    options,
+    correct_option:correct,
+    explanation,
+    published:false
+  });
+
+  if(error){
+    message.textContent="Kayıt hatası: "+error.message;
+    return;
+  }
+
+  message.textContent="Soru kaydedildi. Yayınlamak için aşağıdaki listeden onayla.";
+  document.getElementById("newQuestion").value="";
+  for(let i=0;i<4;i++)document.getElementById("option"+i).value="";
+  document.getElementById("newExplanation").value="";
+  document.getElementById("newImage").value="";
+  loadAdminQuestions();
+}
+
+async function loadAdminQuestions(){
+  const list=document.getElementById("adminQuestionList");
+  list.textContent="Sorular yükleniyor...";
+
+  const {data,error}=await db.from("quiz_questions")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    list.textContent="Sorular yüklenemedi: "+error.message;
+    return;
+  }
+
+  list.innerHTML="";
+
+  if(!data || data.length===0){
+    list.textContent="Henüz soru eklenmemiş.";
+    return;
+  }
+
+  data.forEach(q=>{
+    const item=document.createElement("div");
+    item.className="admin-question";
+
+    const title=document.createElement("strong");
+    title.textContent=q.question;
+
+    const status=document.createElement("p");
+    status.textContent=q.published?"Yayında":"Taslak";
+
+    const publish=document.createElement("button");
+    publish.className="secondary";
+    publish.textContent=q.published?"Yayından Kaldır":"Yayınla";
+    publish.onclick=()=>setPublished(q.id,!q.published);
+
+    const remove=document.createElement("button");
+    remove.className="secondary";
+    remove.textContent="Sil";
+    remove.onclick=()=>deleteQuestion(q.id);
+
+    item.append(title,status,publish,remove);
+    list.appendChild(item);
+  });
+}
+
+async function setPublished(id,published){
+  const {error}=await db.from("quiz_questions")
+    .update({published})
+    .eq("id",id);
+
+  if(error){
+    alert("İşlem başarısız: "+error.message);
+    return;
+  }
+
+  loadAdminQuestions();
+}
+
+async function deleteQuestion(id){
+  if(!confirm("Bu soruyu silmek istediğine emin misin?"))return;
+
+  const {error}=await db.from("quiz_questions")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    alert("Silme başarısız: "+error.message);
+    return;
+  }
+
+  loadAdminQuestions();
+}
+
+</script>
+</body>
+</html>
+
