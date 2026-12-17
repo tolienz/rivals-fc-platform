@@ -131,6 +131,32 @@ background:#20334e;object-fit:cover;display:block;margin:8px auto
 .row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 footer{text-align:center;padding:28px;background:#0e192b;color:#8393aa;margin-top:35px}
 footer strong{color:#398aff}
+
+/* DUEL ARENA */
+.duel-join-panel{position:relative;overflow:hidden;border:1px solid #315b91;background:radial-gradient(circle at 90% 0%,#1d4d89 0,transparent 42%),linear-gradient(135deg,#142b4c,#0d1728);padding:22px;border-radius:14px;margin:0 0 22px}
+.duel-join-panel.joined{border-color:#278e70;background:radial-gradient(circle at 90% 0%,#145d50 0,transparent 42%),linear-gradient(135deg,#123b38,#0d1728)}
+.duel-join-panel h3{font-size:19px;margin-bottom:8px}
+.duel-join-panel p{color:#aebed3;font-size:13px;line-height:1.6;margin-bottom:14px}
+.duel-join-btn{position:relative;overflow:hidden;min-width:210px;padding:14px 20px;border:1px solid #6eafff;border-radius:9px;background:linear-gradient(110deg,#145bd1,#438cff);color:white;font-weight:900;letter-spacing:.7px;box-shadow:0 0 22px #2678ff35}
+.duel-join-btn:disabled{opacity:.8;cursor:wait}
+.duel-join-btn.joining{animation:duelPulse 1.15s ease-in-out infinite}
+.duel-join-btn.joining:before{content:"";position:absolute;inset:-40%;border:2px solid #d8ebff;border-radius:50%;animation:duelRing 1.1s ease-out infinite}
+@keyframes duelPulse{50%{filter:brightness(1.45);box-shadow:0 0 30px #438aff99}}
+@keyframes duelRing{from{transform:scale(.35);opacity:.9}to{transform:scale(1.25);opacity:0}}
+.duel-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 15px}
+.duel-tab{padding:9px 13px;border:1px solid #304c70;border-radius:8px;background:#101d31;color:#b9c9df;font-size:12px}
+.duel-tab.active{background:#1b4c8c;border-color:#438aff;color:white}
+.duel-card{padding:15px;border-bottom:1px solid #263d5e}
+.duel-card:last-child{border-bottom:0}
+.duel-evidence-form{margin-top:14px;padding:14px;border:1px solid #304c70;border-radius:10px;background:#0b1525}
+.duel-evidence-form label,.duel-admin-card label{display:block;color:#b7c6da;font-size:12px;margin:10px 0 6px}
+.duel-evidence-form input,.duel-admin-card input{width:100%;padding:11px;background:#080f1d;border:1px solid #344967;border-radius:7px;color:white}
+.duel-evidence-form .score-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duel-admin-card{padding:15px;border:1px solid #344d70;border-radius:10px;background:#0d192b;margin:12px 0}
+.duel-admin-card img{display:block;width:100%;max-height:300px;object-fit:contain;background:#050a12;border-radius:8px;margin:12px 0}
+.duel-status{display:inline-block;padding:4px 8px;border-radius:20px;background:#213653;color:#bcd5f5;font-size:11px}
+@media(max-width:500px){.duel-join-btn{width:100%}.duel-evidence-form .score-fields{grid-template-columns:1fr}}
+
 @media(max-width:650px){
 header{justify-content:center}
 nav{justify-content:center;gap:11px}
@@ -291,6 +317,12 @@ border-radius:30px;background:#142744;color:#fff
   <h1 class="page-heading">Rivals Oyuncuları</h1>
   <p class="page-description">Oyuncuları keşfet ve profillerini incele.</p>
   <input id="playerSearch" placeholder="Oyuncu ara..." oninput="filterPlayers()" style="width:100%;padding:13px;background:#101d31;border:1px solid #344967;color:white;border-radius:7px;margin-bottom:18px">
+  <div id="memberApprovalPanel" class="admin-box hidden">
+   <h2 class="section-title">Üyelik Başvuruları</h2>
+   <p class="muted">Kayıt olan oyuncuları buradan inceleyip onaylayabilir veya reddedebilirsin.</p>
+   <div id="pendingMemberList" style="margin-top:14px">Başvurular yükleniyor...</div>
+  </div>
+  <h2 class="section-title" style="margin:22px 0 14px">Oyuncu Kadrosu</h2>
   <div id="playerList" class="cards"><div class="notice">Oyuncular yükleniyor...</div></div>
  </section>
 </div>
@@ -325,6 +357,12 @@ border-radius:30px;background:#142744;color:#fff
    <div class="stat"><strong id="myDuelPoints">0</strong><span class="muted">Düello Puanım</span></div>
    <div class="stat"><strong id="myDuelCount">0</strong><span class="muted">Düellolarım</span></div>
   </div>
+  <div id="duelJoinPanel" class="duel-join-panel">
+   <h3 id="duelJoinTitle">Düello Arenasına Katıl</h3>
+   <p id="duelJoinDescription">Meydan okumalarda yer almak ve rakip listesinde görünmek için arenaya katıl.</p>
+   <button id="duelJoinButton" class="duel-join-btn" onclick="joinDuelArena()">⚡ ARENAYA KATIL</button>
+   <p id="duelJoinMessage" style="margin:12px 0 0"></p>
+  </div>
   <div class="panel">
    <h3 style="margin-bottom:15px">Yeni Meydan Okuma</h3>
    <label>Rakip oyuncu</label>
@@ -340,7 +378,17 @@ border-radius:30px;background:#142744;color:#fff
   <h2 class="section-title" style="margin-top:25px">Düellolarım</h2>
   <div id="duelList" class="notice">Düellolar yükleniyor...</div>
   <h2 class="section-title" style="margin-top:25px">Düello Sıralaması</h2>
+  <div class="duel-tabs" id="duelLeaderboardTabs">
+   <button class="duel-tab active" data-mode="all" onclick="loadDuelLeaderboard('all')">Tüm Zamanlar</button>
+   <button class="duel-tab" data-mode="weekly" onclick="loadDuelLeaderboard('weekly')">Bu Hafta</button>
+   <button class="duel-tab" data-mode="28days" onclick="loadDuelLeaderboard('28days')">Son 28 Gün</button>
+  </div>
   <div id="duelLeaderboard" class="notice">Sıralama yükleniyor...</div>
+  <div id="duelAdminPanel" class="admin-box hidden">
+   <h2>Bekleyen Düello Kanıtları</h2>
+   <p class="muted">Gönderilen maç kanıtlarını incele; uygun olanları onayla veya reddet.</p>
+   <div id="duelAdminEvidenceList">Kanıtlar yükleniyor...</div>
+  </div>
  </section>
 </div>
 
@@ -350,193 +398,8 @@ border-radius:30px;background:#142744;color:#fff
   <h1 class="page-heading">Duyurular</h1>
   <p class="page-description">Rivals Arena'dan haberler ve bildirimler.</p>
   <div id="announcementList" class="notice">Duyurular yükleniyor...</div>
-  <h2 class="section-title" style="margin-top:28px">Bildirimlerim</h2>
-  <div id="notificationList" class="notice">Bildirimler yükleniyor...</div>
- </section>
-</div>
-<div id="quiz" class="page">
- <section class="container">
-  <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
-  <h1 class="page-heading">Quiz Merkezi</h1>
-  <p class="page-description">eFootball kart bilgini test et. Her soruda dört gerçek kart seçeneği!</p>
-  <div class="quiz-levels">
-   <div class="level"><h3>🟢 Kolay Seviye</h3><p>10 soru · 30 saniye</p><button class="primary" onclick="startQuiz('kolay')">Başla</button></div>
-   <div class="level"><h3>🟡 Orta Seviye</h3><p>10 soru · 25 saniye</p><button class="primary" onclick="startQuiz('orta')">Başla</button></div>
-   <div class="level"><h3>🔴 Zor Seviye</h3><p>10 soru · 20 saniye</p><button class="primary" onclick="startQuiz('zor')">Başla</button></div>
-  </div>
-  <div id="quizGame" class="quiz-box hidden">
-   <div class="quiz-top">
-    <span id="questionCount">Soru 1/10</span>
-    <span id="timer" class="timer">30</span>
-    <span id="score">Puan: 0</span>
-   </div>
-   <div class="quiz-progress"><div id="progress"></div></div>
-   <img id="questionImage" class="quiz-image hidden" alt="Kart görseli">
-   <h2 id="questionText" style="margin-bottom:18px"></h2>
-   <div id="answerOptions" class="quiz-options"></div>
-   <p id="answerFeedback" class="muted" style="margin-top:15px"></p>
-   <button id="nextQuestion" class="primary hidden" style="margin-top:18px" onclick="nextQuestion()">Sonraki Soru →</button>
-  </div>
-  <div id="quizResult" class="notice hidden" style="margin-top:22px"></div>
-  <div id="adminArea" class="admin-box hidden">
-   <h2>Quiz Yönetim Paneli</h2>
-   <label>Seviye</label>
-   <select id="newLevel"><option value="kolay">Kolay</option><option value="orta">Orta</option><option value="zor">Zor</option></select>
-   <label>Soru</label>
-   <textarea id="newQuestion" rows="3"></textarea>
-   <label>Görsel</label>
-   <input id="newImage" type="file" accept="image/*">
-   <label>A şıkkı</label><input id="option0">
-   <label>B şıkkı</label><input id="option1">
-   <label>C şıkkı</label><input id="option2">
-   <label>D şıkkı</label><input id="option3">
-   <label>Doğru cevap</label>
-   <select id="correctOption"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
-   <label>Açıklama</label>
-   <textarea id="newExplanation" rows="2"></textarea>
-   <button class="primary" onclick="saveQuestion()">Soruyu Kaydet</button>
-   <p id="adminMessage" class="muted"></p>
-   <h3 style="margin-top:20px">Eklenen Sorular</h3>
-   <div id="adminQuestionList"></div>
-  </div>
-  <button id="adminToggle" class="secondary hidden" style="margin-top:20px" onclick="toggleAdmin()">Yönetici Paneli</button>
- </section>
-</div>
-
-<footer>
- © 2026 <strong>RIVALS ARENA</strong><br><br>
- FORZA RIVALS 💙🤍
-</footer>
-
-<div class="auth-modal" id="loginModal">
- <div class="auth-shell">
-  <button class="auth-close" onclick="closeModal()" aria-label="Kapat">×</button>
-  <div class="auth-brand">
-   <img src="IMG_20261215_141406_868.jpg" alt="Rivals Arena">
-   <h2>RIVALS <span class="blue">ARENA</span></h2>
-   <p>Bu arenada her oyuncunun bir yeri var.</p>
-  </div>
-
-  <div id="authChoice" class="auth-screen active">
-   <div class="auth-eyebrow">ARENA ÜYELİĞİ</div>
-   <h2 class="auth-title">Aramıza katıl.</h2>
-   <p class="auth-description">Rivals Arena deneyimine katılmak için bir yol seç.</p>
-   <button class="auth-choice" onclick="showAuthScreen('register')">
-    <span class="auth-choice-icon">⚡</span>
-    <span><strong>Rivalslı ol</strong><small>Arena'ya katıl, oyuncu profilini oluştur.</small></span>
-   </button>
-   <button class="auth-choice" onclick="showAuthScreen('login')">
-    <span class="auth-choice-icon">🛡️</span>
-    <span><strong>Zaten Rivalslıyım</strong><small>Mevcut hesabınla giriş yap.</small></span>
-   </button>
-  </div>
-
-  <div id="authRegister" class="auth-screen">
-   <div class="auth-eyebrow">YENİ OYUNCU</div>
-   <h2 class="auth-title">Oyuncu kartını oluştur.</h2>
-   <p class="auth-description">Bilgilerini gir, hesabını oluştur ve doğrudan profil sayfana geç.</p>
-   <img id="profilePreview" class="auth-photo" src="" alt="Profil fotoğrafı önizlemesi">
-   <label class="auth-photo-label">+ Profil fotoğrafı seç
-    <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)">
-   </label>
-   <div class="auth-field"><label>Kullanıcı adı</label><input id="username" placeholder="Örn. ahmetopuria" autocomplete="username" maxlength="20"></div>
-   <div class="auth-field"><label>Görünen ad</label><input id="displayName" placeholder="Oyuncu adın"></div>
-   <div class="auth-field"><label>Takım adı</label><input id="teamname" placeholder="Takımının adı"></div>
-   <div class="auth-field"><label>E-posta adresi</label><input type="email" id="email" placeholder="ornek@mail.com" autocomplete="email"></div>
-   <div class="auth-field">
-    <label>Şifre</label>
-    <div class="auth-password-wrap">
-     <input type="password" id="password" placeholder="En az 8 karakter" autocomplete="new-password">
-     <button class="auth-password-toggle" type="button" onclick="togglePassword('password',this)">Göster</button>
-    </div>
-   </div>
-   <button class="auth-submit" id="registerButton" onclick="register()">HESABIMI OLUŞTUR</button>
-   <p id="message" class="auth-message"></p>
-   <button class="auth-back" onclick="showAuthScreen('choice')">← Geri dön</button>
-  </div>
-
-  <div id="authLogin" class="auth-screen">
-   <div class="auth-eyebrow">OYUNCU GİRİŞİ</div>
-   <h2 class="auth-title">Tekrar hoş geldin.</h2>
-   <p class="auth-description">Hesabına e-posta adresin veya kullanıcı adınla giriş yap.</p>
-   <div class="auth-field"><label>E-posta veya kullanıcı adı</label><input id="loginUsername" placeholder="E-posta veya kullanıcı adın" autocomplete="username"></div>
-   <div class="auth-field">
-    <label>Şifre</label>
-    <div class="auth-password-wrap">
-     <input type="password" id="loginPassword" placeholder="Şifren" autocomplete="current-password">
-     <button class="auth-password-toggle" type="button" onclick="togglePassword('loginPassword',this)">Göster</button>
-    </div>
-   </div>
-   <button class="auth-submit" id="loginButton" onclick="login()">GİRİŞ YAP</button>
-   <p id="loginMessage" class="auth-message"></p>
-   <button class="auth-back" onclick="showAuthScreen('choice')">← Geri dön</button>
-  </div>
-
-  <div class="auth-footer">RIVALS ARENA · FORZA RIVALS 💙🤍</div>
- </div>
-</div>
-
-<script>
-const SUPABASE_URL="https://isjlilaynaucbmqntcjk.supabase.co";
-const SUPABASE_KEY="sb_publishable_4WQZ5PPH7juR0X2g-31Gqg_N69lG0Ih";
-const ADMIN_ID="dddbc9b2-6bbd-4b54-be18-21a6741237ac";
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let currentUser=null;
-let currentProfile=null;
-let quizQuestions=[];
-let currentIndex=0;
-let quizScore=0;
-let quizLevel="kolay";
-let timeLeft=30;
-let timerInterval=null;
-let answered=false;
-let allPlayers=[];
-
-function el(id){return document.getElementById(id)}
-function msg(id,text){if(el(id))el(id).textContent=text}
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function enterArena(){
- el("welcome").classList.add("leaving");
- setTimeout(()=>{
-  el("welcome").style.display="none";
-  el("main").classList.add("visible");
- },700);
-}
-
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- if(!el(id))return;
- el(id).classList.add("active");
- window.scrollTo({top:0,behavior:"smooth"});
- if(id==="quiz")checkAdmin();
- if(id==="players")loadPlayers();
- if(id==="profile")loadProfile();
- if(id==="tournaments")loadTournaments();
- if(id==="duels")loadDuels();
- if(id==="announcements")loadAnnouncements();
-}
-
-function showAuthScreen(screen){
- document.querySelectorAll(".auth-screen").forEach(x=>x.classList.remove("active"));
- const ids={choice:"authChoice",register:"authRegister",login:"authLogin"};
- if(el(ids[screen]))el(ids[screen]).classList.add("active");
- ["message","loginMessage"].forEach(id=>msg(id,""));
-}
-function openModal(){
- el("loginModal").classList.add("show");
- showAuthScreen("choice");
-}
-function closeModal(){el("loginModal").classList.remove("show")}
-function togglePassword(id,button){
- const field=el(id);
- if(!field)return;
- field.type=field.type==="password"?"text":"password";
+  <h2 class="section-title"
+  field.type=field.type==="password"?"text":"password";
  button.textContent=field.type==="password"?"Göster":"Gizle";
 }
 function previewPhoto(event){
@@ -585,41 +448,84 @@ async function register(){
    options:{data:{username,display_name:displayName,team_name:teamname}}
   });
   if(error)throw error;
-
   if(!data.user)throw new Error("Hesap oluşturulamadı. Bilgilerini kontrol et.");
 
-  if(!data.session){
-   throw new Error("Supabase e-posta onayı hâlâ açık. Auth ayarlarından Email Confirmations seçeneğini kapatmalısın.");
+  pendingSignupEmail=email;
+  pendingSignupMeta={username,displayName,teamname};
+
+  if(data.session){
+   currentUser=data.user;
+   await finishRegistration();
+  }else{
+   el("verifyEmailLabel").textContent=email+" adresine";
+   showAuthScreen("verify");
+   msg("verifyMessage","Doğrulama kodu gönderildi. E-posta kutunu ve gereksiz klasörünü kontrol et.");
   }
-
-  currentUser=data.user;
-  await ensureProfile(username,displayName,teamname);
-
-  let avatarUrl=null;
-  try{
-   avatarUrl=await uploadProfilePhoto();
-  }catch(photoError){
-   console.warn(photoError);
-   msg("message","Hesap açıldı; fotoğraf yüklenemedi. Profilinden daha sonra ekleyebilirsin.");
-  }
-
-  if(avatarUrl){
-   const {error:photoUpdateError}=await db.from("profiles")
-    .update({avatar_url:avatarUrl}).eq("id",currentUser.id);
-   if(photoUpdateError)console.error(photoUpdateError);
-  }
-
-  await loadProfileData();
-  closeModal();
-  updateNavigation();
-  showPage("profile");
-  msg("profileMessage","Rivals Arena'ya hoş geldin! Üyeliğin yönetici onayı bekliyor.");
  }catch(error){
   msg("message","Kayıt başarısız: "+error.message);
  }finally{
   button.disabled=false;
   button.textContent="HESABIMI OLUŞTUR";
  }
+}
+
+async function verifyRegistrationCode(){
+ const token=el("verificationCode").value.trim();
+ if(!pendingSignupEmail||!pendingSignupMeta){
+  msg("verifyMessage","Kayıt bilgisi bulunamadı. Lütfen yeniden kayıt ol.");
+  return;
+ }
+ if(!/^\d{6}$/.test(token)){
+  msg("verifyMessage","6 haneli doğrulama kodunu gir.");
+  return;
+ }
+
+ const button=el("verifyButton");
+ button.disabled=true;
+ button.textContent="DOĞRULANIYOR...";
+ try{
+  const {data,error}=await db.auth.verifyOtp({
+   email:pendingSignupEmail,
+   token,
+   type:"signup"
+  });
+  if(error)throw error;
+  currentUser=data.user;
+  await finishRegistration();
+ }catch(error){
+  msg("verifyMessage","Doğrulama başarısız: "+error.message);
+ }finally{
+  button.disabled=false;
+  button.textContent="KODU DOĞRULA";
+ }
+}
+
+async function finishRegistration(){
+ const meta=pendingSignupMeta;
+ if(!currentUser||!meta)throw new Error("Kayıt bilgileri eksik.");
+
+ await ensureProfile(meta.username,meta.displayName,meta.teamname);
+
+ let avatarUrl=null;
+ try{
+  avatarUrl=await uploadProfilePhoto();
+ }catch(photoError){
+  console.warn(photoError);
+ }
+ if(avatarUrl){
+  const {error}=await db.from("profiles")
+   .update({avatar_url:avatarUrl}).eq("id",currentUser.id);
+  if(error)console.error(error);
+ }
+
+ await loadProfileData();
+ pendingSignupEmail="";
+ pendingSignupMeta=null;
+ el("verificationCode").value="";
+ closeModal();
+ updateNavigation();
+ showPage("profile");
+ msg("profileMessage","E-posta doğrulandı! Rivals Arena'ya hoş geldin. Üyeliğin yönetici onayı bekliyor.");
 }
 
 async function ensureProfile(username,displayName,teamname){
@@ -864,27 +770,68 @@ async function updateProfile(){
 async function loadPlayers(){
  const box=el("playerList");
  box.innerHTML="Oyuncular yükleniyor...";
- const {data,error}=await db.from("profiles")
-  .select("id,username,display_name,team_name,avatar_url,role,approval_status")
-  .eq("approval_status","approved").order("username");
-
+ const isAdmin=currentUser?.id===ADMIN_ID;
+ const approvalPanel=el("memberApprovalPanel");
+ if(approvalPanel)approvalPanel.classList.toggle("hidden",!isAdmin);
+ let query=db.from("profiles")
+  .select("id,username,display_name,team_name,avatar_url,role,approval_status,created_at")
+  .order("username");
+ if(!isAdmin)query=query.eq("approval_status","approved");
+ const {data,error}=await query;
  if(error){
   box.textContent="Oyuncular yüklenemedi: "+error.message;
+  if(isAdmin)msg("pendingMemberList","Başvurular yüklenemedi: "+error.message);
   return;
  }
- allPlayers=data||[];
+ const profiles=data||[];
+ allPlayers=profiles.filter(p=>p.approval_status==="approved");
  renderPlayers(allPlayers);
+ if(isAdmin)renderPendingMembers(profiles.filter(p=>p.approval_status==="pending"));
+}
 
- const select=el("duelOpponent");
- if(select){
-  select.innerHTML='<option value="">Oyuncu seç</option>';
-  allPlayers.filter(p=>p.id!==currentUser?.id).forEach(p=>{
-   const option=document.createElement("option");
-   option.value=p.id;
-   option.textContent=p.display_name||p.username;
-   select.appendChild(option);
-  });
+function renderPendingMembers(members){
+ const box=el("pendingMemberList");
+ if(!box)return;
+ if(!members.length){
+  box.innerHTML='<p class="muted">Bekleyen üyelik başvurusu yok.</p>';
+  return;
  }
+ box.innerHTML="";
+ members.forEach(p=>{
+  const card=document.createElement("div");
+  card.className="duel-admin-card";
+  card.innerHTML=`
+   <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    ${p.avatar_url?`<img src="${safe(p.avatar_url)}" alt="Profil fotoğrafı" style="width:54px;height:54px;border-radius:50%;object-fit:cover">`:'<div class="symbol">👤</div>'}
+    <div style="flex:1;min-width:150px">
+     <strong>${safe(p.display_name||p.username)}</strong>
+     <p class="muted">@${safe(p.username||"-")} · ${safe(p.team_name||"Takım belirtilmemiş")}</p>
+     <p style="color:#f4c66a;font-size:12px">Onay bekliyor</p>
+    </div>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button class="primary" onclick="updateMemberApproval('${p.id}','approved')">Onayla</button>
+    <button class="secondary danger" onclick="updateMemberApproval('${p.id}','rejected')">Reddet</button>
+   </div>`;
+  box.appendChild(card);
+ });
+}
+
+async function updateMemberApproval(playerId,status){
+ if(currentUser?.id!==ADMIN_ID){alert("Bu işlem için admin yetkisi gerekli.");return;}
+ if(!["approved","rejected"].includes(status))return;
+ const action=status==="approved"?"onaylamak":"reddetmek";
+ if(!confirm("Bu üyelik başvurusunu "+action+" istediğine emin misin?"))return;
+ const {error}=await db.rpc("admin_set_member_approval",{
+  p_player_id:playerId,
+  p_approval_status:status
+ });
+ if(error){
+  alert("Üyelik durumu güncellenemedi: "+error.message);
+  return;
+ }
+ alert(status==="approved"?"Üyelik onaylandı. Oyuncu kadroda görünecek.":"Başvuru reddedildi.");
+ await loadPlayers();
 }
 
 function renderPlayers(players){
@@ -898,11 +845,12 @@ function renderPlayers(players){
   const card=document.createElement("div");
   card.className="card";
   card.innerHTML=`
-   <div class="symbol">${p.avatar_url?`<img src="${safe(p.avatar_url)}" style="width:48px;height:48px;border-radius:50%;object-fit:cover">`:"👤"}</div>
+   <div class="symbol">${p.avatar_url?`<img src="${safe(p.avatar_url)}" alt="Profil fotoğrafı" style="width:48px;height:48px;border-radius:50%;object-fit:cover">`:"👤"}</div>
    <h3>${safe(p.display_name||p.username)}</h3>
    <p>@${safe(p.username)}</p>
    <p>${safe(p.team_name||"Takım belirtilmemiş")}</p>
-   <p>${p.role==="admin"?"Yönetici":"Oyuncu"}</p>`;
+   <p>${p.role==="admin"?"Yönetici":"Rivals Oyuncusu"}</p>
+   <p style="color:#79d6a0;font-size:12px;margin-top:8px">✓ Onaylı Üye</p>`;
   box.appendChild(card);
  });
 }
@@ -974,14 +922,112 @@ async function registerTournament(tournamentId){
  alert(error?"Başvuru yapılamadı: "+error.message:"Katılım talebin gönderildi.");
 }
 
-async function loadDuels(){
+async function joinDuelArena(){
  if(!currentUser){
-  el("duelList").textContent="Düelloları görmek için giriş yap.";
-  el("duelLeaderboard").textContent="Giriş yapmalısın.";
+  openModal();
+  return;
+ }
+ if(currentProfile?.approval_status!=="approved"&&currentUser.id!==ADMIN_ID){
+  msg("duelJoinMessage","Düello arenasına yalnızca yönetici onaylı üyeler katılabilir.");
   return;
  }
 
+ const button=el("duelJoinButton");
+ button.disabled=true;
+ button.classList.add("joining");
+ button.textContent="ARENA'YA KATILIYORSUN...";
+ try{
+  const {data,error}=await db.rpc("join_duel_arena");
+  if(error)throw error;
+  await new Promise(resolve=>setTimeout(resolve,1100));
+  button.textContent="✓ DÜELLOYA KATILDIN";
+  button.classList.remove("joining");
+  el("duelJoinPanel").classList.add("joined");
+  msg("duelJoinMessage","Artık düello oyuncususun. Rakip listesinde görünüyorsun!");
+  await loadDuelPlayers();
+ }catch(error){
+  button.textContent="⚡ ARENAYA KATIL";
+  button.classList.remove("joining");
+  msg("duelJoinMessage","Katılım başarısız: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
+}
+
+async function loadDuelPlayers(){
+ const {data,error}=await db.from("duel_players").select("player_id");
+ if(error){
+  console.error("Düello oyuncuları:",error);
+  duelPlayers=[];
+ }else{
+  const ids=(data||[]).map(x=>x.player_id);
+  duelPlayers=allPlayers.filter(p=>ids.includes(p.id));
+ }
+ const select=el("duelOpponent");
+ if(select){
+  select.innerHTML='<option value="">Düello oyuncusu seç</option>';
+  duelPlayers.filter(p=>p.id!==currentUser?.id).forEach(p=>{
+   const option=document.createElement("option");
+   option.value=p.id;
+   option.textContent=(p.display_name||p.username)+" · "+(p.team_name||"Takımsız");
+   select.appendChild(option);
+  });
+ }
+ const joined=duelPlayers.some(p=>p.id===currentUser?.id);
+ const approved=currentProfile?.approval_status==="approved"||currentUser?.id===ADMIN_ID;
+ const panel=el("duelJoinPanel");
+ const button=el("duelJoinButton");
+ if(!currentUser){
+  el("duelJoinTitle").textContent="Düello Arenasına Katıl";
+  el("duelJoinDescription").textContent="Düello oyuncusu olmak için önce Rivals hesabınla giriş yap.";
+  button.textContent="GİRİŞ YAP";
+  button.onclick=openModal;
+  button.disabled=false;
+  panel.classList.remove("joined");
+ }else if(joined){
+  el("duelJoinTitle").textContent="Arena Üyesisin";
+  el("duelJoinDescription").textContent="Düello arenasına başarıyla katıldın. Artık diğer katılımcılara meydan okuyabilirsin.";
+  button.textContent="✓ DÜELLOYA KATILDIN";
+  button.onclick=null;
+  button.disabled=true;
+  panel.classList.add("joined");
+ }else if(!approved){
+  el("duelJoinTitle").textContent="Üyelik Onayı Gerekli";
+  el("duelJoinDescription").textContent="Düello arenasına yalnızca yönetici tarafından onaylanmış Rivals üyeleri katılabilir.";
+  button.textContent="ONAY BEKLENİYOR";
+  button.disabled=true;
+  panel.classList.remove("joined");
+ }else{
+  el("duelJoinTitle").textContent="Düello Arenasına Katıl";
+    el("duelJoinDescription").textContent="Tek dokunuşla düello oyuncusu ol. Katıldıktan sonra diğer katılımcılar rakip listende görünür.";
+  button.textContent="⚡ ARENAYA KATIL";
+  button.onclick=joinDuelArena;
+  button.disabled=false;
+  panel.classList.remove("joined");
+ }
+}
+
+function duelStatusLabel(status){
+ const labels={pending:"Yanıt bekleniyor",accepted:"Maç oynanabilir",under_review:"Admin incelemesinde",completed:"Tamamlandı",rejected:"Reddedildi"};
+ return labels[status]||status||"Bilinmiyor";
+}
+
+async function loadDuels(){
+ if(!currentUser){
+  el("duelList").textContent="Düelloları görmek için giriş yap.";
+  el("duelLeaderboard").textContent="Sıralamayı görmek için giriş yap.";
+  el("duelJoinTitle").textContent="Düello Arenasına Katıl";
+  el("duelJoinDescription").textContent="Düello oyuncusu olmak için önce Rivals hesabınla giriş yap.";
+  el("duelJoinButton").textContent="GİRİŞ YAP";
+  el("duelJoinButton").onclick=openModal;
+  el("duelJoinButton").disabled=false;
+  el("duelAdminPanel").classList.add("hidden");
+  return;
+ }
+
+ await loadProfileData();
  await loadPlayers();
+ await loadDuelPlayers();
 
  const {data:duels,error}=await db.from("duels")
   .select("*")
@@ -991,54 +1037,192 @@ async function loadDuels(){
  if(error){
   el("duelList").textContent="Düellolar yüklenemedi: "+error.message;
  }else{
+  let evidenceRows=[];
+  if(duels?.length){
+   const evidenceResult=await db.from("duel_evidence").select("*").in("duel_id",duels.map(d=>d.id));
+   if(!evidenceResult.error)evidenceRows=evidenceResult.data||[];
+  }
+  const evidenceByDuel=new Map(evidenceRows.map(e=>[e.duel_id,e]));
   el("duelList").innerHTML=duels?.length?duels.map(d=>{
    const isChallenger=d.challenger_id===currentUser.id;
    const otherId=isChallenger?d.opponent_id:d.challenger_id;
    const opponent=allPlayers.find(p=>p.id===otherId);
    const opponentName=opponent?.display_name||opponent?.username||"Rakip oyuncu";
+   const evidence=evidenceByDuel.get(d.id);
    let actions="";
 
    if(d.status==="pending"&&!isChallenger){
-    actions=`
+    actions=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
      <button class="primary" onclick="respondDuel('${d.id}','accept')">Kabul Et</button>
-     <button class="secondary danger" onclick="respondDuel('${d.id}','reject')">Reddet</button>`;
+     <button class="secondary danger" onclick="respondDuel('${d.id}','reject')">Reddet</button></div>`;
+   }else if(d.status==="accepted"){
+    actions=`<div class="duel-evidence-form">
+     <strong>Maç Sonucu Kanıtı</strong>
+     <p class="muted" style="margin-top:6px">Maçı kazanan oyuncu ekran görüntüsünü ve skor bilgilerini göndermelidir. Puan, admin onayından sonra eklenir.</p>
+     ${evidence?.review_status==="rejected"?'<p style="color:#ff8585;margin-top:8px">Önceki kanıt reddedildi. Yeni kanıt gönderebilirsin.</p>':""}
+     <label>Kazanan takım adı</label><input id="winnerTeam-${d.id}" placeholder="Kazananın takım adı">
+     <label>Rakip takım adı</label><input id="opponentTeam-${d.id}" placeholder="Rakibin takım adı">
+     <div class="score-fields">
+      <div><label>Kazanan skor</label><input id="winnerScore-${d.id}" type="number" min="1" step="1" placeholder="3"></div>
+      <div><label>Rakip skor</label><input id="opponentScore-${d.id}" type="number" min="0" step="1" placeholder="1"></div>
+     </div>
+     <label>Maç ekran görüntüsü</label><input id="duelFile-${d.id}" type="file" accept="image/*">
+     <button class="primary" style="margin-top:12px" onclick="submitDuelEvidence('${d.id}')">KANITI GÖNDER</button>
+     </div>`;
+   }else if(d.status==="under_review"){
+    actions='<p class="muted" style="margin-top:10px">Kanıt admin incelemesinde. Onaylandığında puan otomatik işlenecek.</p>';
+   }else if(d.status==="completed"){
+    actions='<p style="color:#48d49a;margin-top:10px">Maç tamamlandı ve sonucu onaylandı.</p>';
    }
 
-   return `<div style="padding:13px;border-bottom:1px solid #263d5e">
-    <strong>${safe(opponentName)}</strong>
-    <p class="muted">${isChallenger?"Sen meydan okudun":"Sana meydan okudu"} · ${safe(d.reward_type||"classic")} · ${safe(d.status)}</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px">${actions}</div>
+   return `<div class="duel-card">
+    <div class="row-between"><strong>${safe(opponentName)}</strong><span class="duel-status">${safe(duelStatusLabel(d.status))}</span></div>
+    <p class="muted" style="margin-top:6px">${isChallenger?"Sen meydan okudun":"Sana meydan okudu"} · ${d.reward_type==="bonus"?"Bonus Düello · 5 puan":"Klasik Düello · 3 puan"}</p>
+    ${actions}
    </div>`;
-  }).join(""):"Henüz düellon yok.";
-
+  }).join(""):"Henüz düellon yok. Arenaya katılıp ilk meydan okumanı yap!";
   el("myDuelCount").textContent=duels?.length||0;
  }
 
- const {data:points,error:pointError}=await db.from("duel_points")
-  .select("*").order("points",{ascending:false});
+ const {data:mine,error:mineError}=await db.from("duel_points").select("points").eq("player_id",currentUser.id).maybeSingle();
+ el("myDuelPoints").textContent=mineError?"-":mine?.points||0;
+ await loadDuelLeaderboard(duelLeaderboardMode);
 
- if(pointError){
-  el("duelLeaderboard").textContent="Sıralama yüklenemedi.";
+ if(currentUser.id===ADMIN_ID){
+  el("duelAdminPanel").classList.remove("hidden");
+  await loadDuelAdminEvidence();
+ }else{
+  el("duelAdminPanel").classList.add("hidden");
+ }
+}
+
+async function submitDuelEvidence(duelId){
+ if(!currentUser)return;
+ const winnerTeam=el("winnerTeam-"+duelId).value.trim();
+ const opponentTeam=el("opponentTeam-"+duelId).value.trim();
+ const winnerScore=Number(el("winnerScore-"+duelId).value);
+ const opponentScore=Number(el("opponentScore-"+duelId).value);
+ const file=el("duelFile-"+duelId).files?.[0];
+
+ if(!winnerTeam||!opponentTeam||!file){
+  alert("Takım adlarını ve maç ekran görüntüsünü ekle.");
+  return;
+ }
+ if(!file.type.startsWith("image/")||file.size>8*1024*1024){
+  alert("Yalnızca görsel dosyası yükleyebilirsin. Dosya en fazla 8 MB olmalı.");
+  return;
+ }
+ if(!Number.isInteger(winnerScore)||!Number.isInteger(opponentScore)||winnerScore<=opponentScore||opponentScore<0){
+  alert("Kazanan skoru rakibin skorundan büyük olmalı.");
   return;
  }
 
+ const button=document.querySelector(`button[onclick="submitDuelEvidence('${duelId}')"]`);
+ if(button){button.disabled=true;button.textContent="KANIT YÜKLENİYOR...";}
+ try{
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const filename=Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+  const path=currentUser.id+"/"+duelId+"/"+filename;
+  const {error:uploadError}=await db.storage.from("duel-evidence").upload(path,file,{upsert:false,contentType:file.type});
+  if(uploadError)throw uploadError;
+
+  const {error}=await db.rpc("submit_duel_result",{
+   p_duel_id:duelId,
+   p_image_path:path,
+   p_winner_team_name:winnerTeam,
+   p_opponent_team_name:opponentTeam,
+   p_winner_score:winnerScore,
+   p_opponent_score:opponentScore
+  });
+  if(error){
+   await db.storage.from("duel-evidence").remove([path]);
+   throw error;
+  }
+  alert("Kanıt gönderildi. Admin onayından sonra puanın işlenecek.");
+  await loadDuels();
+ }catch(error){
+  alert("Kanıt gönderilemedi: "+error.message);
+  if(button){button.disabled=false;button.textContent="KANITI GÖNDER";}
+ }
+}
+
+async function loadDuelLeaderboard(mode="all"){
+ duelLeaderboardMode=mode;
+ document.querySelectorAll("#duelLeaderboardTabs .duel-tab").forEach(btn=>{
+  btn.classList.toggle("active",btn.dataset.mode===mode);
+ });
+ const fn={all:"get_duel_leaderboard_all",weekly:"get_duel_leaderboard_weekly","28days":"get_duel_leaderboard_28days"}[mode];
+ const {data:points,error}=await db.rpc(fn);
+ if(error){
+  el("duelLeaderboard").textContent="Sıralama yüklenemedi: "+error.message;
+  return;
+ }
  const ids=(points||[]).map(p=>p.player_id);
  let profiles=[];
  if(ids.length){
-  const result=await db.from("profiles")
-   .select("id,username,display_name").in("id",ids);
+  const result=await db.from("profiles").select("id,username,display_name").in("id",ids);
   profiles=result.data||[];
  }
-
- const mine=points?.find(p=>p.player_id===currentUser.id);
- el("myDuelPoints").textContent=mine?.points||0;
-
  el("duelLeaderboard").innerHTML=points?.length?points.map((p,i)=>{
   const profile=profiles.find(x=>x.id===p.player_id);
-  return `<p style="padding:8px;border-bottom:1px solid #263d5e">
-   ${i+1}. ${safe(profile?.display_name||profile?.username||"Oyuncu")}
-   — <strong>${p.points} puan</strong></p>`;
- }).join(""):"Henüz puan bulunmuyor.";
+  return `<p style="padding:9px;border-bottom:1px solid #263d5e">
+   <strong>${i+1}.</strong> ${safe(profile?.display_name||profile?.username||"Oyuncu")}
+   <span style="float:right;color:#8dbaff"><strong>${p.points} puan</strong></span></p>`;
+ }).join(""):"Bu dönemde henüz puan kazanılmamış.";
+}
+
+async function loadDuelAdminEvidence(){
+ const box=el("duelAdminEvidenceList");
+ box.textContent="Kanıtlar yükleniyor...";
+ const {data,error}=await db.from("duel_evidence").select("*").eq("review_status","pending").order("created_at",{ascending:true});
+ if(error){
+  box.textContent="Kanıtlar yüklenemedi: "+error.message+" (Gerekirse admin SELECT yetkisini açacağız.)";
+  return;
+ }
+ if(!data?.length){
+  box.textContent="Onay bekleyen kanıt bulunmuyor.";
+  return;
+ }
+ const ids=[...new Set(data.map(e=>e.winner_player_id).filter(Boolean))];
+ let profiles=[];
+ if(ids.length){
+  const result=await db.from("profiles").select("id,username,display_name").in("id",ids);
+  profiles=result.data||[];
+ }
+ box.innerHTML="";
+ for(const ev of data){
+  const profile=profiles.find(p=>p.id===ev.winner_player_id);
+  const signed=await db.storage.from("duel-evidence").createSignedUrl(ev.image_url,3600);
+  const imageUrl=signed.data?.signedUrl||"";
+  const card=document.createElement("div");
+  card.className="duel-admin-card";
+  card.innerHTML=`<strong>${safe(profile?.display_name||profile?.username||"Kazanan oyuncu")}</strong>
+   <p class="muted">${safe(ev.winner_team_name)} ${ev.winner_score} - ${ev.opponent_score} ${safe(ev.opponent_team_name)}</p>
+   ${imageUrl?`<a href="${safe(imageUrl)}" target="_blank" rel="noopener">Kanıt görselini aç</a>`:"<p class='muted'>Görsel bağlantısı alınamadı.</p>"}
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+    <button class="primary" onclick="reviewDuelEvidence('${ev.id}','approve')">Onayla ve Puanı Ver</button>
+    <button class="secondary danger" onclick="reviewDuelEvidence('${ev.id}','reject')">Reddet</button>
+   </div>`;
+  if(imageUrl){
+   const img=document.createElement("img");
+   img.src=imageUrl;img.alt="Düello maç kanıtı";
+   card.insertBefore(img,card.querySelector("div"));
+  }
+  box.appendChild(card);
+ }
+}
+
+async function reviewDuelEvidence(evidenceId,action){
+ const fn=action==="approve"?"approve_duel_evidence":"reject_duel_evidence";
+ const {error}=await db.rpc(fn,{p_evidence_id:evidenceId});
+ if(error){
+  alert("İşlem başarısız: "+error.message);
+  return;
+ }
+ alert(action==="approve"?"Kanıt onaylandı, puan işlendi.":"Kanıt reddedildi.");
+ await loadDuelAdminEvidence();
+ await loadDuelLeaderboard(duelLeaderboardMode);
+ await loadDuels();
 }
 
 async function createDuel(){
@@ -1046,12 +1230,15 @@ async function createDuel(){
   openModal();
   return;
  }
-
+ const joined=duelPlayers.some(p=>p.id===currentUser.id);
+ if(!joined){
+  msg("duelMessage","Önce Düello Arenasına Katıl butonuna basmalısın.");
+  return;
+ }
  const opponentId=el("duelOpponent").value;
  const rewardType=el("duelReward").value;
-
  if(!opponentId){
-  msg("duelMessage","Önce bir rakip seçmelisin.");
+  msg("duelMessage","Önce düello arenasına katılmış bir rakip seçmelisin.");
   return;
  }
  if(opponentId===currentUser.id){
@@ -1062,15 +1249,9 @@ async function createDuel(){
  const button=document.querySelector('#duels button[onclick="createDuel()"]');
  button.disabled=true;
  button.textContent="GÖNDERİLİYOR...";
-
  try{
-  const {data,error}=await db.rpc("create_duel",{
-   p_opponent_id:opponentId,
-   p_reward_type:rewardType
-  });
-
+  const {data,error}=await db.rpc("create_duel_for_arena",{p_opponent_id:opponentId,p_reward_type:rewardType});
   if(error)throw error;
-
   msg("duelMessage","Meydan okuman başarıyla gönderildi! ⚔️");
   await loadDuels();
  }catch(error){
@@ -1083,13 +1264,10 @@ async function createDuel(){
 
 async function respondDuel(duelId,action){
  if(!currentUser)return;
-
  const functionName=action==="accept"?"accept_duel":"reject_duel";
-
  try{
   const {error}=await db.rpc(functionName,{p_duel_id:duelId});
   if(error)throw error;
-
   msg("duelMessage",action==="accept"?"Düello kabul edildi!":"Düello reddedildi.");
   await loadDuels();
  }catch(error){
