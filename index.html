@@ -8,7 +8,30 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--blue:#2678ff;--blue2:#438aff;--bg:#070c17;--border:#263d5e;--muted:#9aaac1}
-body{background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+<script>
+// ACİL DÜZELTME - Arenaya Gir butonu
+function enterArena(){
+  var w = document.getElementById("welcome");
+  var m = document.getElementById("main");
+  if(w){
+    w.style.opacity = "0";
+    w.style.pointerEvents = "none";
+    setTimeout(function(){ w.style.display = "none"; }, 400);
+  }
+  if(m){
+    m.style.opacity = "1";
+    m.classList.add("visible");
+  }
+}
+// Buton tıklanmazsa bile zorla çalıştır
+document.addEventListener("DOMContentLoaded", function(){
+  var btn = document.querySelector("#welcome button");
+  if(btn){
+    btn.addEventListener("click", enterArena);
+  }
+});
+</script>
+ body{background:var(--bg);color:#fff;font-family:Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
