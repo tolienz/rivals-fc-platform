@@ -3,122 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070c17">
 <title>Rivals Arena | Resmi Platform</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
---blue:#2678ff;--blue2:#438aff;--bg:#070c17;
---panel:#111c30;--panel2:#162641;
---border:#263d5e;--muted:#9aaac1;
---green:#35c987;--red:#ff6868;
+ --bg:#070c17;--surface:#0d1728;--panel:#111e32;
+ --panel2:#172944;--border:#263d5e;--blue:#2678ff;
+ --blue2:#65a1ff;--text:#f4f7fc;--muted:#91a3bd;
+ --green:#35c987;--red:#ff6868;--gold:#e8bd63;
 }
-body{background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
+a{color:inherit;text-decoration:none}
 .hidden{display:none!important}
 .primary{
-background:linear-gradient(110deg,#1762dc,#398cff);
-border:0;color:white;padding:12px 19px;
-border-radius:7px;font-weight:bold
+ background:linear-gradient(110deg,#1762dc,#438cff);
+ border:0;color:white;padding:12px 19px;border-radius:8px;
+ font-weight:800;transition:.2s
 }
+.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .secondary{
-background:#263d60;border:1px solid #38577e;
-color:white;padding:10px 15px;border-radius:7px
+ background:#1b2d49;border:1px solid #38577e;
+ color:white;padding:10px 15px;border-radius:8px
 }
 .danger{background:#542535;border:1px solid #874052}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.blue{color:var(--blue2)}
+.green{color:var(--green)}
+.gold{color:var(--gold)}
 header{
-background:#0e192b;border-bottom:1px solid #20385c;
-padding:14px 5%;display:flex;align-items:center;
-justify-content:space-between;gap:15px;flex-wrap:wrap
+ position:sticky;top:0;z-index:15;
+ background:rgba(10,19,34,.94);backdrop-filter:blur(16px);
+ border-bottom:1px solid #203653;padding:12px 4%;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:18px
 }
-.brand{display:flex;align-items:center;gap:12px}
-.brand img{width:46px;height:46px;object-fit:contain}
-.brand h2{font-size:21px}
-.brand span,.blue{color:var(--blue2)}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:#c4d0e2;text-decoration:none;font-size:14px}
-nav a:hover{color:#65a1ff}
-#main{opacity:0;transition:opacity .6s}
+.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.brand img{width:43px;height:43px;object-fit:contain}
+.brand h2{font-size:19px;letter-spacing:1px}
+.brand h2 span{color:var(--blue2)}
+nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+nav>a{font-size:13px;color:#c4d0e2;transition:.2s}
+nav>a:hover{color:var(--blue2)}
+.account-area{position:relative;flex-shrink:0}
+.account-trigger{
+ display:flex;align-items:center;gap:9px;padding:6px 11px;
+ background:#14243c;border:1px solid #2d4668;border-radius:10px;
+ color:white;min-height:42px
+}
+.account-trigger img{
+ width:29px;height:29px;border-radius:50%;object-fit:cover;
+ background:#263d5e
+}
+.account-trigger span{font-size:13px;font-weight:700}
+.account-menu{
+ display:none;position:absolute;right:0;top:52px;width:275px;
+ background:#101d31;border:1px solid #30496e;border-radius:13px;
+ box-shadow:0 18px 55px #0009;padding:12px;z-index:25
+}
+.account-menu.open{display:block}
+.account-summary{display:flex;align-items:center;gap:11px;padding:9px 7px 14px}
+.account-summary img{width:45px;height:45px;border-radius:50%;object-fit:cover;background:#263d5e}
+.account-summary strong{display:block;font-size:14px}
+.account-summary small{color:var(--muted);font-size:11px}
+.account-menu button{
+ width:100%;text-align:left;border:0;background:transparent;
+ color:#dce6f5;padding:11px 10px;border-radius:7px;font-size:13px
+}
+.account-menu button:hover{background:#1a2e4b}
+.account-menu .logout{color:#ff8585}
+.menu-divider{height:1px;background:#263d5e;margin:6px 0}
+#main{opacity:0;transition:opacity .5s}
 #main.visible{opacity:1}
 #welcome{
-position:fixed;inset:0;z-index:20;
-background:radial-gradient(ellipse at center,#172c50,#080e1c 60%,#03060d);
-display:flex;align-items:center;justify-content:center;
-text-align:center;padding:25px;transition:.7s
+ position:fixed;inset:0;z-index:50;
+ background:radial-gradient(ellipse at center,#172c50,#080e1c 60%,#03060d);
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:25px;transition:.7s
 }
-#welcome.leaving{opacity:0;pointer-events:none;transform:scale(1.04)}
+#welcome.leaving{opacity:0;pointer-events:none;transform:scale(1.03)}
 .welcome-content{max-width:600px}
-.welcome-content img{width:180px;max-width:55%;margin-bottom:24px}
-.welcome-content h1{font-size:clamp(27px,6vw,43px);margin-bottom:14px}
-.welcome-content p{color:#aab9ce;margin-bottom:28px}
+.welcome-content img{width:170px;max-width:55%;margin-bottom:23px}
+.welcome-content h1{font-size:clamp(28px,6vw,44px);margin-bottom:14px}
+.welcome-content p{color:#aab9ce;margin-bottom:27px;line-height:1.7}
 .hero{
-padding:55px 6%;
-background:linear-gradient(110deg,#142744,#080d18)
+ padding:58px 6%;background:
+ radial-gradient(ellipse at 85% 30%,#183b6b55,transparent 45%),
+ linear-gradient(110deg,#142744,#080d18)
 }
 .hero small{color:#438aff;letter-spacing:3px;font-weight:bold}
-.hero h1{font-size:clamp(32px,6vw,52px);margin:15px 0}
-.hero p{color:#aab9ce;max-width:570px;line-height:1.7}
-.container{padding:35px 6%}
+.hero h1{font-size:clamp(34px,6vw,55px);margin:15px 0}
+.hero p{color:#aab9ce;max-width:590px;line-height:1.8}
+.container{padding:34px 6%}
 .section-title{
-font-size:23px;border-left:4px solid #398aff;
-padding-left:12px;margin-bottom:20px
+ font-size:22px;border-left:4px solid #398aff;
+ padding-left:12px;margin-bottom:20px
 }
-.cards{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-gap:16px
-}
-.card,.panel,.level{
-background:linear-gradient(145deg,#14233b,#0e192b);
-border:1px solid var(--border);border-radius:11px;padding:21px
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:15px}
+.card,.panel,.level,.stat{
+ background:linear-gradient(145deg,#14233b,#0e192b);
+ border:1px solid var(--border);border-radius:12px;padding:20px
 }
 .card{min-height:145px;cursor:pointer;transition:.2s}
 .card:hover{border-color:#398aff;transform:translateY(-3px)}
-.card .symbol{font-size:27px;margin-bottom:14px}
+.card .symbol{font-size:27px;margin-bottom:13px}
 .card h3{color:#72a9ff;margin-bottom:9px}
-.card p,.muted{font-size:14px;color:var(--muted);line-height:1.6}
+.card p{font-size:13px;color:var(--muted);line-height:1.6}
 .notice{
-border:1px solid var(--border);background:#101d31;
-padding:18px;border-radius:9px;color:var(--muted);line-height:1.7
+ border:1px solid var(--border);background:#101d31;
+ padding:17px;border-radius:10px;color:var(--muted);line-height:1.7
 }
 .page{display:none}
 .page.active{display:block}
 .back{
-background:#182944;border:1px solid #35547c;
-color:white;padding:10px 15px;border-radius:6px;margin-bottom:20px
+ background:#182944;border:1px solid #35547c;color:white;
+ padding:10px 15px;border-radius:7px;margin-bottom:20px
 }
 .page-heading{font-size:29px;margin-bottom:10px}
-.page-description{color:var(--muted);margin-bottom:24px;line-height:1.6}
+.page-description{color:var(--muted);margin-bottom:24px;line-height:1.7}
+.grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px}
+.stat strong{display:block;font-size:25px;color:#72a9ff;margin-bottom:6px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{
+ display:inline-flex;align-items:center;gap:5px;
+ padding:5px 9px;border-radius:30px;background:#1b3457;
+ color:#91bdff;font-size:11px;font-weight:700
+}
+.badge-card{
+ display:inline-flex;align-items:center;gap:8px;
+ padding:10px 13px;margin:4px;border:1px solid #3c4c68;
+ background:#172944;border-radius:9px;font-size:12px
+}
+.avatar{
+ width:68px;height:68px;border-radius:50%;
+ object-fit:cover;background:#20334e;border:2px solid #438aff
+}
+.profile-head{display:flex;align-items:center;gap:17px;flex-wrap:wrap}
+.profile-name{font-size:22px;margin-bottom:5px}
+.form-field{margin:13px 0}
+.form-field label{display:block;color:#b6c6dc;font-size:12px;margin-bottom:7px}
+.form-field input,.form-field select,.form-field textarea,
+.panel input,.panel select,.panel textarea{
+ width:100%;padding:12px;background:#080f1d;
+ border:1px solid #344967;color:white;border-radius:8px;outline:none
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+ border-color:#438aff;box-shadow:0 0 0 3px #2678ff20
+}
 .modal{
-display:none;position:fixed;inset:0;z-index:30;
-background:#000d;align-items:center;justify-content:center;padding:18px
+ display:none;position:fixed;inset:0;z-index:40;
+ background:#000d;align-items:center;justify-content:center;padding:17px
 }
 .modal.show{display:flex}
 .modal-content{
-background:#111d31;border:1px solid #30496e;
-border-radius:13px;padding:24px;width:100%;
-max-width:440px;max-height:90vh;overflow:auto
+ background:#111d31;border:1px solid #30496e;border-radius:14px;
+ padding:24px;width:100%;max-width:450px;max-height:91vh;overflow:auto
 }
-.modal-content h2{margin-bottom:18px}
-.modal-content input,.modal-content select,.modal-content textarea,
-.admin-box input,.admin-box select,.admin-box textarea{
-width:100%;padding:12px;margin:7px 0 13px;
-background:#080d18;border:1px solid #344967;
-color:white;border-radius:6px
+.close{float:right;background:none;border:0;color:#aaa;font-size:23px}
+.modal-content h2{margin-bottom:17px}
+.modal-content .primary{width:100%;margin-top:10px}
+#message,#loginMessage,#verifyMessage{
+ min-height:20px;font-size:12px;color:#82b1ff;margin-top:12px;line-height:1.6
 }
-.modal-content label,.admin-box label{font-size:13px;color:#b7c6da}
-.modal-content .primary{width:100%;margin-top:9px}
-.close{float:right;background:none;border:0;color:#aaa;font-size:21px}
-#message{font-size:13px;color:#82b1ff;margin-top:13px;line-height:1.5}
-.profile-preview{
-width:76px;height:76px;border-radius:50%;
-background:#20334e;object-fit:cover;display:block;margin:8px auto
+.auth-modal{
+ display:none;position:fixed;inset:0;z-index:60;
+ align-items:center;justify-content:center;padding:16px;
+ background:rgba(2,6,15,.9);backdrop-filter:blur(14px)
 }
-.small-link{color:#72a9ff;cursor:pointer;text-align:center;margin-top:15px;font-size:13px}
+.auth-modal.show{display:flex}
+.auth-shell{
+ position:relative;width:100%;max-width:470px;max-height:92vh;
+ overflow:auto;padding:29px;background:linear-gradient(145deg,#14233b,#080f1d);
+ border:1px solid #2b4569;border-radius:19px;box-shadow:0 25px 90px #0009
+}
+.auth-close{position:absolute;right:16px;top:13px;border:0;background:none;color:#9aabc3;font-size:25px}
+.auth-brand{text-align:center;margin-bottom:24px}
+.auth-brand img{width:60px;height:60px;object-fit:contain;margin-bottom:10px}
+.auth-brand h2{font-size:21px;letter-spacing:2px}
+.auth-brand p{font-size:12px;color:#91a4bf;margin-top:7px}
+.auth-eyebrow{color:#65a1ff;font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:9px}
+.auth-title{font-size:24px;margin-bottom:8px}
+.auth-description{color:#91a4bf;font-size:13px;line-height:1.65;margin-bottom:18px}
+.auth-screen{display:none}
+.auth-screen.active{display:block}
+.auth-choice{
+ width:100%;display:flex;align-items:center;gap:14px;text-align:left;
+ padding:16px;margin:10px 0;border:1px solid #2a4263;border-radius:12px;
+ background:#101e33;color:white;transition:.2s
+}
+.auth-choice:hover{border-color:#438aff;background:#172b49}
+.auth-choice-icon{
+ width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;
+ border-radius:11px;background:#1d3b68;font-size:20px
+}
+.auth-choice strong{display:block;font-size:14px;margin-bottom:5px}
+.auth-choice small{color:#91a4bf;font-size:12px}
+.auth-field{margin:13px 0}
+.auth-field label{display:block;color:#b6c6dc;font-size:12px;margin-bottom:7px}
+.auth-field input{
+ width:100%;padding:13px;background:#080f1d;
+ border:1px solid #2b4261;border-radius:9px;color:white;outline:none
+}
+.auth-field input:focus{border-color:#438aff;box-shadow:0 0 0 3px #2678ff20}
+.auth-submit{
+ width:100%;padding:14px;margin-top:10px;border:0;border-radius:9px;
+ color:white;background:linear-gradient(110deg,#1762dc,#438aff);font-weight:800
+}
+.auth-submit:disabled{opacity:.55;cursor:wait}
+.auth-back{border:0;background:none;color:#82b2ff;padding:12px 0;margin-top:8px;font-size:13px}
+.auth-message{min-height:20px;margin-top:12px;color:#82b1ff;font-size:12px;line-height:1.6}
+.auth-message.error{color:#ff8585}
+.auth-message.success{color:#48d49a}
+.auth-photo{
+ width:82px;height:82px;border-radius:50%;object-fit:cover;
+ display:block;margin:8px auto;border:2px solid #438aff;background:#172b49
+}
+.auth-photo-label{display:block;text-align:center;color:#82b2ff;font-size:12px;cursor:pointer;margin:10px 0 17px}
+.auth-photo-label input{display:none}
+.auth-password-wrap{position:relative}
+.auth-password-wrap input{padding-right:65px}
+.auth-password-toggle{
+ position:absolute;right:10px;top:50%;transform:translateY(-50%);
+ border:0;background:none;color:#82b2ff;font-size:11px
+}
+.auth-footer{color:#71839d;text-align:center;font-size:10px;margin-top:20px}
 .quiz-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
 .level h3{margin-bottom:10px}
 .level p{color:var(--muted);font-size:14px;margin-bottom:14px}
-.quiz-box{max-width:760px;margin:24px auto;background:#111e33;border:1px solid #2a4265;border-radius:14px;padding:20px}
+.quiz-box{
+ max-width:760px;margin:24px auto;background:#111e33;
+ border:1px solid #2a4265;border-radius:14px;padding:20px
+}
 .quiz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);margin-bottom:16px}
 .timer{font-size:22px;font-weight:bold;color:#70aaff}
 .quiz-progress{height:6px;background:#263a57;border-radius:10px;overflow:hidden;margin-bottom:18px}
@@ -131,42 +250,40 @@ background:#20334e;object-fit:cover;display:block;margin:8px auto
 .quiz-image{width:100%;max-height:280px;object-fit:contain;margin-bottom:16px}
 .admin-box{background:#111e33;border:1px solid #2a4265;padding:20px;border-radius:12px;margin-top:20px}
 .admin-question{padding:14px;border-bottom:1px solid #2a4265;color:#cbd7e8}
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.stat{background:#101d31;border:1px solid var(--border);padding:17px;border-radius:9px}
-.stat strong{display:block;font-size:25px;color:#72a9ff;margin-bottom:6px}
-.row-between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.message-row{padding:12px;border-bottom:1px solid #263d5e}
+.message-row:last-child{border:0}
+.live-score{
+ background:linear-gradient(130deg,#142b4b,#0d192b);
+ border:1px solid #31527d;border-radius:14px;padding:22px
+}
+.live-team{text-align:center;flex:1}
+.live-team strong{display:block;font-size:15px;margin-top:8px}
+.live-number{font-size:35px;font-weight:900;letter-spacing:3px}
 footer{text-align:center;padding:28px;background:#0e192b;color:#8393aa;margin-top:35px}
 footer strong{color:#398aff}
-@media(max-width:650px){
-header{justify-content:center}
-nav{justify-content:center;gap:11px}
-.hero{padding:40px 6%}
-.container{padding:28px 6%}
-.quiz-options{grid-template-columns:1fr}
+@media(max-width:900px){
+ header{flex-wrap:wrap}
+ nav{order:3;width:100%;justify-content:center}
+ .account-area{margin-left:auto}
 }
-
-/* RIVALS ARENA AUTH EXPERIENCE */
-.auth-modal{display:none;position:fixed;inset:0;z-index:50;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,15,.88);backdrop-filter:blur(14px)}
-.auth-modal.show{display:flex}
-.auth-shell{position:relative;width:100%;max-width:470px;max-height:92vh;overflow:auto;padding:30px;background:linear-gradient(145deg,#14233b,#080f1d);border:1px solid #2b4569;border-radius:20px;box-shadow:0 25px 90px #0009}
-.auth-close{position:absolute;right:16px;top:13px;border:0;background:none;color:#9aabc3;font-size:25px}
-.auth-brand{text-align:center;margin-bottom:25px}.auth-brand img{width:62px;height:62px;object-fit:contain;margin-bottom:10px}.auth-brand h2{font-size:22px;letter-spacing:2px}.auth-brand p{font-size:12px;color:#91a4bf;margin-top:7px}
-.auth-eyebrow{color:#65a1ff;font-size:10px;font-weight:800;letter-spacing:2px;margin-bottom:9px}.auth-title{font-size:24px;margin-bottom:8px}.auth-description{color:#91a4bf;font-size:13px;line-height:1.65;margin-bottom:20px}
-.auth-screen{display:none}.auth-screen.active{display:block}
-.auth-choice{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;margin:10px 0;border:1px solid #2a4263;border-radius:12px;background:#101e33;color:white;transition:.2s}.auth-choice:hover{border-color:#438aff;background:#172b49}.auth-choice-icon{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:#1d3b68;font-size:20px}.auth-choice strong{display:block;font-size:14px;margin-bottom:5px}.auth-choice small{color:#91a4bf;font-size:12px}
-.auth-field{margin:13px 0}.auth-field label{display:block;color:#b6c6dc;font-size:12px;margin-bottom:7px}.auth-field input{width:100%;padding:13px;background:#080f1d;border:1px solid #2b4261;border-radius:9px;color:white;outline:none}.auth-field input:focus{border-color:#438aff;box-shadow:0 0 0 3px #2678ff20}
-.auth-submit{width:100%;padding:14px;margin-top:10px;border:0;border-radius:9px;color:white;background:linear-gradient(110deg,#1762dc,#438aff);font-weight:800}.auth-submit:disabled{opacity:.55;cursor:wait}.auth-back{border:0;background:none;color:#82b2ff;padding:12px 0;margin-top:8px;font-size:13px}
-.auth-message{min-height:20px;margin-top:12px;color:#82b2ff;font-size:12px;line-height:1.6}.auth-message.error{color:#ff8585}.auth-message.success{color:#48d49a}
-.auth-photo{width:82px;height:82px;border-radius:50%;object-fit:cover;display:block;margin:8px auto;border:2px solid #438aff;background:#172b49}.auth-photo-label{display:block;text-align:center;color:#82b2ff;font-size:12px;cursor:pointer;margin:10px 0 17px}.auth-photo-label input{display:none}.auth-password-wrap{position:relative}.auth-password-wrap input{padding-right:65px}.auth-password-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:#82b2ff;font-size:11px}.auth-footer{color:#71839d;text-align:center;font-size:10px;margin-top:20px}
-@media(max-width:500px){.auth-shell{padding:25px 19px;border-radius:16px}.auth-title{font-size:22px}}
-
+@media(max-width:600px){
+ header{padding:12px 4%}
+ .brand h2{font-size:16px}
+ nav{gap:11px}
+ nav>a{font-size:12px}
+ .hero{padding:40px 6%}
+ .container{padding:26px 5%}
+ .quiz-options,.grid-two{grid-template-columns:1fr}
+ .auth-shell{padding:24px 18px;border-radius:16px}
+ .auth-title{font-size:22px}
+}
 </style>
 </head>
 <body>
 
 <section id="welcome">
  <div class="welcome-content">
-  <img src="IMG_20261215_141406_868.jpg" alt="Rivals FC Logo">
+  <img src="IMG_20261215_141406_868.jpg" alt="Rivals FC">
   <h1>Rivals Arena'ya <span class="blue">Hoş Geldin</span> 💙🤍</h1>
   <p>Rekabetin, turnuvaların ve şampiyonların adresi.</p>
   <button class="primary" onclick="enterArena()">ARENAYA GİR</button>
@@ -180,14 +297,36 @@ nav{justify-content:center;gap:11px}
   <h2>RIVALS <span>ARENA</span></h2>
  </div>
  <nav>
-  <a href="#" onclick="showPage('home')">Ana Sayfa</a>
-  <a href="#" onclick="showPage('tournaments')">Turnuvalar</a>
-  <a href="#" onclick="showPage('quiz')">Quizler</a>
-  <a href="#" onclick="showPage('players')">Oyuncular</a>
-  <a href="#" onclick="showPage('duels')">Düellolar</a>
-  <a href="#" onclick="showPage('announcements')">Duyurular</a>
-  <a href="#" onclick="openModal()">Giriş / Kayıt</a>
+  <a href="#" onclick="showPage('home');return false">Ana Sayfa</a>
+  <a href="#" onclick="showPage('tournaments');return false">Turnuvalar</a>
+  <a href="#" onclick="showPage('quiz');return false">Quizler</a>
+  <a href="#" onclick="showPage('players');return false">Oyuncular</a>
+  <a href="#" onclick="showPage('duels');return false">Düellolar</a>
+  <a href="#" onclick="showPage('leaderboard');return false">Sıralama</a>
+  <a href="#" onclick="showPage('social');return false">Topluluk</a>
+  <a href="#" onclick="showPage('live');return false">Canlı</a>
+  <a href="#" onclick="showPage('announcements');return false">Duyurular</a>
  </nav>
+ <div class="account-area">
+  <button class="account-trigger" id="accountTrigger" onclick="accountAction()">
+   <span id="accountTriggerText">Giriş / Kayıt</span>
+  </button>
+  <div class="account-menu" id="accountMenu">
+   <div class="account-summary">
+    <img id="accountAvatar" src="" alt="Profil">
+    <div>
+     <strong id="accountName">Oyuncu</strong>
+     <small id="accountId">RIVALS ID: —</small>
+    </div>
+   </div>
+   <div class="menu-divider"></div>
+   <button onclick="showPage('profile');closeAccountMenu()">👤 Profilim</button>
+   <button onclick="showPage('notifications');closeAccountMenu()">🔔 Bildirimler</button>
+   <button onclick="showPage('social');closeAccountMenu()">🤝 Arkadaşlarım ve mesajlarım</button>
+   <div class="menu-divider"></div>
+   <button class="logout" onclick="logout()">↪ Güvenli çıkış yap</button>
+  </div>
+ </div>
 </header>
 
 <div id="home" class="page active">
@@ -200,12 +339,14 @@ nav{justify-content:center;gap:11px}
  <section class="container">
   <h2 class="section-title">Arena Menüsü</h2>
   <div class="cards">
-   <div class="card" onclick="showPage('tournaments')"><div class="symbol">🏆</div><h3>Turnuvalar</h3><p>Aktif organizasyonları keşfet ve katılım talebi oluştur.</p></div>
+   <div class="card" onclick="showPage('tournaments')"><div class="symbol">🏆</div><h3>Turnuvalar</h3><p>Organizasyonları keşfet ve katılım talebi oluştur.</p></div>
    <div class="card" onclick="showPage('quiz')"><div class="symbol">🧠</div><h3>Quiz Merkezi</h3><p>eFootball kart bilgini test et ve puan kazan.</p></div>
    <div class="card" onclick="showPage('players')"><div class="symbol">👥</div><h3>Oyuncular</h3><p>Rivals oyuncularını ve profillerini keşfet.</p></div>
    <div class="card" onclick="showPage('duels')"><div class="symbol">⚔️</div><h3>Düello Merkezi</h3><p>Oyunculara meydan oku ve sonuçlarını kaydet.</p></div>
-   <div class="card" onclick="showPage('announcements')"><div class="symbol">📢</div><h3>Duyurular</h3><p>Organizasyon haberlerini takip et.</p></div>
-   <div class="card" onclick="showPage('profile')"><div class="symbol">🪪</div><h3>Profilim</h3><p>Profilini, rütbeni ve başarılarını görüntüle.</p></div>
+   <div class="card" onclick="showPage('leaderboard')"><div class="symbol">📊</div><h3>Oyuncu Sıralaması</h3><p>Arena'nın en başarılı oyuncularını gör.</p></div>
+   <div class="card" onclick="showPage('social')"><div class="symbol">💬</div><h3>Rivals Topluluk</h3><p>Arkadaşlarını bul ve mesajlaş.</p></div>
+   <div class="card" onclick="showPage('live')"><div class="symbol">📡</div><h3>Canlı Maç Merkezi</h3><p>Devam eden karşılaşmaları takip et.</p></div>
+   <div class="card" onclick="showPage('announcements')"><div class="symbol">📢</div><h3>Duyurular</h3><p>Platform haberlerini takip et.</p></div>
   </div>
  </section>
  <section class="container">
@@ -213,14 +354,13 @@ nav{justify-content:center;gap:11px}
   <div id="homeAnnouncements" class="notice">Duyurular yükleniyor...</div>
  </section>
 </div>
+
 <div id="tournaments" class="page">
  <section class="container">
   <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
   <h1 class="page-heading">Turnuva Merkezi</h1>
   <p class="page-description">Organizasyonları, maçları ve turnuva sonuçlarını takip et.</p>
-  <div id="tournamentList" class="cards">
-   <div class="notice">Turnuvalar yükleniyor...</div>
-  </div>
+  <div id="tournamentList" class="cards"><div class="notice">Turnuvalar yükleniyor...</div></div>
   <h2 class="section-title" style="margin-top:30px">Maç Takvimi</h2>
   <div id="matchList" class="notice">Maçlar yükleniyor...</div>
   <h2 class="section-title" style="margin-top:30px">Şampiyonlar</h2>
@@ -233,10 +373,8 @@ nav{justify-content:center;gap:11px}
   <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
   <h1 class="page-heading">Rivals Oyuncuları</h1>
   <p class="page-description">Oyuncuları keşfet ve profillerini incele.</p>
-  <input id="playerSearch" placeholder="Oyuncu ara..." oninput="filterPlayers()" style="width:100%;padding:13px;background:#101d31;border:1px solid #344967;color:white;border-radius:7px;margin-bottom:18px">
-  <div id="playerList" class="cards">
-   <div class="notice">Oyuncular yükleniyor...</div>
-  </div>
+  <input id="playerSearch" placeholder="Oyuncu ara..." oninput="filterPlayers()" style="width:100%;padding:13px;background:#101d31;border:1px solid #344967;color:white;border-radius:8px;margin-bottom:18px">
+  <div id="playerList" class="cards"><div class="notice">Oyuncular yükleniyor...</div></div>
  </section>
 </div>
 
@@ -246,17 +384,16 @@ nav{justify-content:center;gap:11px}
   <h1 class="page-heading">Oyuncu Profilim</h1>
   <div id="profileContent" class="notice">Profil bilgileri yükleniyor...</div>
   <div class="panel" style="margin-top:20px">
-   <h3 style="margin-bottom:15px">Profilini Düzenle</h3>
-   <label>Görünen ad</label>
-   <input id="editDisplayName" placeholder="Görünen ad">
-   <label>Takım adı</label>
-   <input id="editTeamName" placeholder="Takım adı">
-   <label>Profil fotoğrafı</label>
-   <input id="editAvatar" type="file" accept="image/*">
+   <h3>Profilini Düzenle</h3>
+   <div class="form-field"><label>Görünen ad</label><input id="editDisplayName"></div>
+   <div class="form-field"><label>Takım adı</label><input id="editTeamName"></div>
+   <div class="form-field"><label>Profil fotoğrafı</label><input id="editAvatar" type="file" accept="image/*"></div>
    <button class="primary" onclick="updateProfile()">Değişiklikleri Kaydet</button>
    <p id="profileMessage" class="muted" style="margin-top:12px"></p>
   </div>
-  <h2 class="section-title" style="margin-top:30px">Başarılarım</h2>
+  <h2 class="section-title" style="margin-top:28px">Rozetlerim</h2>
+  <div id="profileBadges" class="notice">Rozetlerin burada görüntülenecek.</div>
+  <h2 class="section-title" style="margin-top:28px">Başarılarım</h2>
   <div id="profileAchievements" class="notice">Başarıların burada görüntülenecek.</div>
  </section>
 </div>
@@ -265,20 +402,15 @@ nav{justify-content:center;gap:11px}
  <section class="container">
   <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
   <h1 class="page-heading">Düello Merkezi ⚔️</h1>
-  <p class="page-description">Bir oyuncuya meydan oku, maçını yap ve sonucu kanıtıyla bildir.</p>
+  <p class="page-description">Bir oyuncuya meydan oku, maçını yap ve sonucunu kanıtıyla bildir.</p>
   <div class="stat-grid" style="margin-bottom:22px">
    <div class="stat"><strong id="myDuelPoints">0</strong><span class="muted">Düello Puanım</span></div>
    <div class="stat"><strong id="myDuelCount">0</strong><span class="muted">Düellolarım</span></div>
   </div>
   <div class="panel">
-   <h3 style="margin-bottom:15px">Yeni Meydan Okuma</h3>
-   <label>Rakip oyuncu</label>
-   <select id="duelOpponent"><option value="">Oyuncu seç</option></select>
-   <label>Düello türü</label>
-   <select id="duelReward">
-    <option value="classic">Klasik Düello (+3 puan)</option>
-    <option value="bonus">Bonus Düello (+5 puan)</option>
-   </select>
+   <h3>Yeni Meydan Okuma</h3>
+   <div class="form-field"><label>Rakip oyuncu</label><select id="duelOpponent"><option value="">Oyuncu seç</option></select></div>
+   <div class="form-field"><label>Düello türü</label><select id="duelReward"><option value="classic">Klasik Düello (+3 puan)</option><option value="bonus">Bonus Düello (+5 puan)</option></select></div>
    <button class="primary" onclick="createDuel()">Meydan Oku</button>
    <p id="duelMessage" class="muted" style="margin-top:12px"></p>
   </div>
@@ -289,14 +421,88 @@ nav{justify-content:center;gap:11px}
  </section>
 </div>
 
+<div id="leaderboard" class="page">
+ <section class="container">
+  <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
+  <h1 class="page-heading">Oyuncu Sıralaması</h1>
+  <p class="page-description">Rivals Arena'nın en başarılı oyuncuları.</p>
+  <div class="stat-grid">
+   <div class="stat"><strong id="leaderPlayerCount">—</strong><span class="muted">Oyuncular</span></div>
+   <div class="stat"><strong id="leaderMatchCount">—</strong><span class="muted">Düello puanı</span></div>
+  </div>
+  <div id="leaderboardList" class="notice" style="margin-top:18px">Sıralama yükleniyor...</div>
+ </section>
+</div>
+
+<div id="social" class="page">
+ <section class="container">
+  <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
+  <h1 class="page-heading">Rivals Topluluk 💬</h1>
+  <p class="page-description">Arkadaşlarını bul, istek gönder ve özel sohbetlerini yönet.</p>
+  <div class="grid-two">
+   <div class="panel">
+    <h3>Arkadaş bul</h3>
+    <div class="form-field"><label>Oyuncu kullanıcı adı veya Rivals ID</label><input id="friendSearch" placeholder="Örn. RIVALS-0001"></div>
+    <button class="primary" onclick="searchFriend()">Oyuncu Ara</button>
+    <div id="friendSearchResult" class="notice" style="margin-top:15px">Arama sonucu burada gösterilecek.</div>
+   </div>
+   <div class="panel">
+    <h3>Arkadaşlık istekleri</h3>
+    <div id="friendRequests" class="notice" style="margin-top:13px">İstekler burada görüntülenecek.</div>
+   </div>
+  </div>
+  <h2 class="section-title" style="margin-top:25px">Arkadaşlarım</h2>
+  <div id="friendList" class="notice">Arkadaş listen burada olacak.</div>
+  <h2 class="section-title" style="margin-top:25px">Özel mesajlar</h2>
+  <div class="panel">
+   <div id="conversationList" class="notice">Sohbetlerin burada görüntülenecek.</div>
+   <div id="chatPanel" class="hidden" style="margin-top:15px">
+    <div id="chatMessages" class="notice" style="min-height:150px"></div>
+    <div class="row-between" style="margin-top:12px">
+     <input id="chatInput" placeholder="Mesajını yaz..." style="flex:1;min-width:150px;padding:12px;background:#080f1d;border:1px solid #344967;color:white;border-radius:8px">
+     <button class="primary" onclick="sendMessage()">Gönder</button>
+    </div>
+   </div>
+  </div>
+  <p class="muted" style="margin-top:12px">Sosyal özelliklerin kullanımı için giriş yapmış ve onaylı üye olmalısın.</p>
+ </section>
+</div>
+
+<div id="notifications" class="page">
+ <section class="container">
+  <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
+  <h1 class="page-heading">Bildirim Merkezi 🔔</h1>
+  <p class="page-description">Düello, arkadaşlık, mesaj ve turnuva bildirimlerin.</p>
+  <div id="notificationList" class="notice">Bildirimler yükleniyor...</div>
+ </section>
+</div>
+
+<div id="live" class="page">
+ <section class="container">
+  <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
+  <h1 class="page-heading">Rivals Live 📡</h1>
+  <p class="page-description">Arena'daki canlı karşılaşmaları takip et.</p>
+  <div id="liveMatchList" class="notice">Şu anda canlı maç bulunmuyor.</div>
+  <div id="liveAdminPanel" class="admin-box hidden">
+   <h3>Canlı Maç Yönetimi</h3>
+   <div class="form-field"><label>Ev sahibi</label><input id="liveHomeTeam"></div>
+   <div class="form-field"><label>Deplasman</label><input id="liveAwayTeam"></div>
+   <div class="grid-two">
+    <div class="form-field"><label>Ev sahibi skoru</label><input id="liveHomeScore" type="number" min="0"></div>
+    <div class="form-field"><label>Deplasman skoru</label><input id="liveAwayScore" type="number" min="0"></div>
+   </div>
+   <div class="form-field"><label>Maç durumu</label><select id="liveStatus"><option value="live">Devam ediyor</option><option value="halftime">Devre arası</option><option value="finished">Tamamlandı</option></select></div>
+   <button class="primary" onclick="publishLiveMatch()">Maçı Yayınla / Güncelle</button>
+   <p id="liveAdminMessage" class="muted"></p>
+  </div>
+ </section>
+</div>
+
 <div id="announcements" class="page">
  <section class="container">
   <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
   <h1 class="page-heading">Duyurular</h1>
-  <p class="page-description">Rivals Arena'dan haberler ve bildirimler.</p>
   <div id="announcementList" class="notice">Duyurular yükleniyor...</div>
-  <h2 class="section-title" style="margin-top:28px">Bildirimlerim</h2>
-  <div id="notificationList" class="notice">Bildirimler yükleniyor...</div>
  </section>
 </div>
 
@@ -311,11 +517,7 @@ nav{justify-content:center;gap:11px}
    <div class="level"><h3>🔴 Zor Seviye</h3><p>10 soru · 20 saniye</p><button class="primary" onclick="startQuiz('zor')">Başla</button></div>
   </div>
   <div id="quizGame" class="quiz-box hidden">
-   <div class="quiz-top">
-    <span id="questionCount">Soru 1/10</span>
-    <span id="timer" class="timer">30</span>
-    <span id="score">Puan: 0</span>
-   </div>
+   <div class="quiz-top"><span id="questionCount">Soru 1/10</span><span id="timer" class="timer">30</span><span id="score">Puan: 0</span></div>
    <div class="quiz-progress"><div id="progress"></div></div>
    <img id="questionImage" class="quiz-image hidden" alt="Kart görseli">
    <h2 id="questionText" style="margin-bottom:18px"></h2>
@@ -324,103 +526,114 @@ nav{justify-content:center;gap:11px}
    <button id="nextQuestion" class="primary hidden" style="margin-top:18px" onclick="nextQuestion()">Sonraki Soru →</button>
   </div>
   <div id="quizResult" class="notice hidden" style="margin-top:22px"></div>
+  <button id="adminToggle" class="secondary hidden" style="margin-top:20px" onclick="toggleAdmin()">Yönetici Paneli</button>
   <div id="adminArea" class="admin-box hidden">
    <h2>Quiz Yönetim Paneli</h2>
-   <label>Seviye</label>
-   <select id="newLevel"><option value="kolay">Kolay</option><option value="orta">Orta</option><option value="zor">Zor</option></select>
-   <label>Soru</label>
-   <textarea id="newQuestion" rows="3"></textarea>
-   <label>Görsel</label>
-   <input id="newImage" type="file" accept="image/*">
-      <label>A şıkkı</label><input id="option0">
+   <label>Seviye</label><select id="newLevel"><option value="kolay">Kolay</option><option value="orta">Orta</option><option value="zor">Zor</option></select>
+   <label>Soru</label><textarea id="newQuestion" rows="3"></textarea>
+   <label>Görsel</label><input id="newImage" type="file" accept="image/*">
+   <label>A şıkkı</label><input id="option0">
    <label>B şıkkı</label><input id="option1">
    <label>C şıkkı</label><input id="option2">
    <label>D şıkkı</label><input id="option3">
-   <label>Doğru cevap</label>
-   <select id="correctOption"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
-   <label>Açıklama</label>
-   <textarea id="newExplanation" rows="2"></textarea>
+   <label>Doğru cevap</label><select id="correctOption"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+   <label>Açıklama</label><textarea id="newExplanation" rows="2"></textarea>
    <button class="primary" onclick="saveQuestion()">Soruyu Kaydet</button>
    <p id="adminMessage" class="muted"></p>
    <h3 style="margin-top:20px">Eklenen Sorular</h3>
    <div id="adminQuestionList"></div>
   </div>
-  <button id="adminToggle" class="secondary hidden" style="margin-top:20px" onclick="toggleAdmin()">Yönetici Paneli</button>
  </section>
 </div>
 
-<footer>
- © 2026 <strong>RIVALS ARENA</strong><br><br>
- FORZA RIVALS 💙🤍
-</footer>
-
+<footer>© 2026 <strong>RIVALS ARENA</strong><br><br>FORZA RIVALS 💙🤍</footer>
 <div class="auth-modal" id="loginModal">
  <div class="auth-shell">
-  <button class="auth-close" onclick="closeModal()" aria-label="Kapat">×</button>
+  <button class="auth-close" onclick="closeModal()">×</button>
   <div class="auth-brand">
-   <img src="IMG_20261215_141406_868.jpg" alt="Rivals Arena">
+   <img src="IMG_20261215_141406_868.jpg" alt="Rivals">
    <h2>RIVALS <span class="blue">ARENA</span></h2>
    <p>Bu arenada her oyuncunun bir yeri var.</p>
   </div>
+
   <div id="authChoice" class="auth-screen active">
-   <div class="auth-eyebrow">ARENA ÜYELİĞİ</div><h2 class="auth-title">Aramıza katıl.</h2>
+   <div class="auth-eyebrow">ARENA ÜYELİĞİ</div>
+   <h2 class="auth-title">Aramıza katıl.</h2>
    <p class="auth-description">Rivals Arena deneyimine katılmak için bir yol seç.</p>
-   <button class="auth-choice" onclick="showAuthScreen('register')"><span class="auth-choice-icon">⚡</span><span><strong>Rivalslı ol</strong><small>Arena'ya katıl, oyuncu profilini oluştur.</small></span></button>
-   <button class="auth-choice" onclick="showAuthScreen('login')"><span class="auth-choice-icon">🛡️</span><span><strong>Zaten Rivalslıyım</strong><small>Mevcut hesabınla giriş yap.</small></span></button>
+   <button class="auth-choice" onclick="showAuthScreen('register')">
+    <span class="auth-choice-icon">⚡</span>
+    <span><strong>Rivalslı ol</strong><small>Arena'ya katıl, oyuncu profilini oluştur.</small></span>
+   </button>
+   <button class="auth-choice" onclick="showAuthScreen('login')">
+    <span class="auth-choice-icon">🛡️</span>
+    <span><strong>Zaten Rivalslıyım</strong><small>Mevcut hesabınla giriş yap.</small></span>
+   </button>
   </div>
+
   <div id="authRegister" class="auth-screen">
-   <div class="auth-eyebrow">YENİ OYUNCU</div><h2 class="auth-title">Oyuncu kartını oluştur.</h2>
+   <div class="auth-eyebrow">YENİ OYUNCU</div>
+   <h2 class="auth-title">Oyuncu kartını oluştur.</h2>
    <p class="auth-description">Bilgilerini gir ve üyelik başvurunu tamamla.</p>
-   <img id="profilePreview" class="auth-photo" src="" alt="Profil fotoğrafı önizlemesi">
-   <label class="auth-photo-label">+ Profil fotoğrafı seç<input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)"></label>
-   <div class="auth-field"><label>Kullanıcı adı</label><input id="username" placeholder="Örn. ahmetopuria" autocomplete="username" maxlength="20"></div>
+   <img id="profilePreview" class="auth-photo" src="" alt="Profil önizlemesi">
+   <label class="auth-photo-label">+ Profil fotoğrafı seç
+    <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)">
+   </label>
+   <div class="auth-field"><label>Kullanıcı adı</label><input id="username" placeholder="Örn. ahmetopuria" maxlength="20"></div>
    <div class="auth-field"><label>Görünen ad</label><input id="displayName" placeholder="Oyuncu adın"></div>
    <div class="auth-field"><label>Takım adı</label><input id="teamname" placeholder="Takımının adı"></div>
-   <div class="auth-field"><label>E-posta adresi</label><input type="email" id="email" placeholder="ornek@mail.com" autocomplete="email"></div>
-   <div class="auth-field"><label>Şifre</label><div class="auth-password-wrap"><input type="password" id="password" placeholder="En az 8 karakter" autocomplete="new-password"><button class="auth-password-toggle" type="button" onclick="togglePassword('password',this)">Göster</button></div></div>
+   <div class="auth-field"><label>E-posta adresi</label><input type="email" id="email" placeholder="ornek@mail.com"></div>
+   <div class="auth-field"><label>Şifre</label><div class="auth-password-wrap"><input type="password" id="password" placeholder="En az 8 karakter"><button class="auth-password-toggle" type="button" onclick="togglePassword('password',this)">Göster</button></div></div>
    <button class="auth-submit" id="registerButton" onclick="register()">HESABIMI OLUŞTUR</button>
-   <p id="message" class="auth-message"></p><button class="auth-back" onclick="showAuthScreen('choice')">← Geri dön</button>
+   <p id="message" class="auth-message"></p>
+   <button class="auth-back" onclick="showAuthScreen('choice')">← Geri dön</button>
   </div>
+
   <div id="authLogin" class="auth-screen">
-   <div class="auth-eyebrow">OYUNCU GİRİŞİ</div><h2 class="auth-title">Tekrar hoş geldin.</h2>
+   <div class="auth-eyebrow">OYUNCU GİRİŞİ</div>
+   <h2 class="auth-title">Tekrar hoş geldin.</h2>
    <p class="auth-description">Hesabına e-posta adresin veya kullanıcı adınla giriş yap.</p>
-   <div class="auth-field"><label>E-posta veya kullanıcı adı</label><input id="loginUsername" placeholder="E-posta veya kullanıcı adın" autocomplete="username"></div>
-   <div class="auth-field"><label>Şifre</label><div class="auth-password-wrap"><input type="password" id="loginPassword" placeholder="Şifren" autocomplete="current-password"><button class="auth-password-toggle" type="button" onclick="togglePassword('loginPassword',this)">Göster</button></div></div>
+   <div class="auth-field"><label>E-posta veya kullanıcı adı</label><input id="loginUsername" placeholder="E-posta veya kullanıcı adın"></div>
+   <div class="auth-field"><label>Şifre</label><div class="auth-password-wrap"><input type="password" id="loginPassword" placeholder="Şifren"><button class="auth-password-toggle" type="button" onclick="togglePassword('loginPassword',this)">Göster</button></div></div>
    <button class="auth-submit" id="loginButton" onclick="login()">GİRİŞ YAP</button>
-   <p id="loginMessage" class="auth-message"></p><button class="auth-back" onclick="showAuthScreen('choice')">← Geri dön</button>
+   <p id="loginMessage" class="auth-message"></p>
+   <button class="auth-back" onclick="showAuthScreen('choice')">← Geri dön</button>
   </div>
+
   <div id="authVerify" class="auth-screen">
-   <div class="auth-eyebrow">E-POSTA DOĞRULAMA</div><h2 class="auth-title">E-postanı doğrula.</h2>
+   <div class="auth-eyebrow">E-POSTA DOĞRULAMA</div>
+   <h2 class="auth-title">E-postanı doğrula.</h2>
    <p class="auth-description">E-posta adresine gönderilen doğrulama kodunu gir.</p>
-   <div class="auth-field"><label>Doğrulama kodu</label><input id="verificationCode" inputmode="numeric" autocomplete="one-time-code" placeholder="E-postana gelen kod"></div>
-   <button class="auth-submit" id="verifyButton" onclick="verifyEmail()">KODU DOĞRULA</button><p id="verifyMessage" class="auth-message"></p>
+   <div class="auth-field"><label>Doğrulama kodu</label><input id="verificationCode" inputmode="numeric" placeholder="Doğrulama kodu"></div>
+   <button class="auth-submit" id="verifyButton" onclick="verifyEmail()">KODU DOĞRULA</button>
+   <p id="verifyMessage" class="auth-message"></p>
    <button class="auth-back" onclick="showAuthScreen('register')">← Kayıt bilgilerine dön</button>
   </div>
   <div class="auth-footer">RIVALS ARENA · FORZA RIVALS 💙🤍</div>
  </div>
 </div>
+
 <script>
 const SUPABASE_URL="https://isjlilaynaucbmqntcjk.supabase.co";
 const SUPABASE_KEY="sb_publishable_4WQZ5PPH7juR0X2g-31Gqg_N69lG0Ih";
 const ADMIN_ID="dddbc9b2-6bbd-4b54-be18-21a6741237ac";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null;
-let currentProfile=null;
-let isRegister=true;
-let quizQuestions=[];
-let currentIndex=0;
-let quizScore=0;
-let quizLevel="kolay";
-let timeLeft=30;
-let timerInterval=null;
-let answered=false;
-let allPlayers=[];
+let currentUser=null,currentProfile=null,allPlayers=[];
+let pendingVerificationEmail="";
+let quizQuestions=[],currentIndex=0,quizScore=0,quizLevel="kolay";
+let timeLeft=30,timerInterval=null,answered=false;
+let activeConversation=null;
 
 function el(id){return document.getElementById(id)}
 function msg(id,text){if(el(id))el(id).textContent=text}
-function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
+function safe(v){
+ return String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function rivalsId(){
+ return currentUser?"RIVALS-"+currentUser.id.slice(0,6).toUpperCase():"—";
+}
 function enterArena(){
  el("welcome").classList.add("leaving");
  setTimeout(()=>{
@@ -428,36 +641,90 @@ function enterArena(){
   el("main").classList.add("visible");
  },700);
 }
-
 function showPage(id){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  if(!el(id))return;
  el(id).classList.add("active");
+ closeAccountMenu();
  window.scrollTo({top:0,behavior:"smooth"});
- if(id==="quiz")checkAdmin();
- if(id==="players")loadPlayers();
- if(id==="profile")loadProfile();
- if(id==="tournaments")loadTournaments();
- if(id==="duels")loadDuels();
- if(id==="announcements")loadAnnouncements();
+ const actions={
+  quiz:checkAdmin,players:loadPlayers,profile:loadProfile,
+  tournaments:loadTournaments,duels:loadDuels,
+  announcements:loadAnnouncements,notifications:loadNotifications,
+  leaderboard:loadLeaderboard,social:loadSocial,live:loadLiveMatches
+ };
+ if(actions[id])actions[id]();
 }
-
-let pendingVerificationEmail="";
-
 function showAuthScreen(screen){
  document.querySelectorAll(".auth-screen").forEach(x=>x.classList.remove("active"));
  const ids={choice:"authChoice",register:"authRegister",login:"authLogin",verify:"authVerify"};
  if(el(ids[screen]))el(ids[screen]).classList.add("active");
  ["message","loginMessage","verifyMessage"].forEach(id=>msg(id,""));
 }
-function openModal(){el("loginModal").classList.add("show");showAuthScreen("choice")}
+function openModal(){
+ el("loginModal").classList.add("show");
+ showAuthScreen("choice");
+}
 function closeModal(){el("loginModal").classList.remove("show")}
-function togglePassword(id,button){const field=el(id);if(!field)return;field.type=field.type==="password"?"text":"password";button.textContent=field.type==="password"?"Göster":"Gizle"}
+function accountAction(){
+ if(!currentUser){openModal();return}
+ el("accountMenu").classList.toggle("open");
+}
+function closeAccountMenu(){el("accountMenu").classList.remove("open")}
+function togglePassword(id,button){
+ const f=el(id);f.type=f.type==="password"?"text":"password";
+ button.textContent=f.type==="password"?"Göster":"Gizle";
+}
+function updateNavigation(){
+ const trigger=el("accountTrigger");
+ if(!trigger)return;
+ if(currentUser){
+  const avatar=currentProfile?.avatar_url;
+  trigger.innerHTML=`
+   <img src="${safe(avatar||"")}" onerror="this.style.display='none'" alt="">
+   <span>${safe(currentProfile?.display_name||currentProfile?.username||"Hesabım")}</span>
+   <span>⌄</span>`;
+  el("accountAvatar").src=avatar||"";
+  el("accountName").textContent=currentProfile?.display_name||currentProfile?.username||"Oyuncu";
+  el("accountId").textContent="RIVALS ID: "+rivalsId();
+ }else{
+  trigger.innerHTML='<span>Giriş / Kayıt</span>';
+  el("accountMenu").classList.remove("open");
+ }
+}
 function previewPhoto(event){
  const file=event.target.files?.[0];if(!file)return;
- if(!file.type.startsWith("image/")){msg("message","Lütfen görsel dosyası seç.");event.target.value="";return}
- if(file.size>5*1024*1024){msg("message","Fotoğraf en fazla 5 MB olabilir.");event.target.value="";return}
+ if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+  msg("message","Görsel dosyası seç. En fazla 5 MB olabilir.");
+  event.target.value="";return;
+ }
  el("profilePreview").src=URL.createObjectURL(file);
+}
+async function uploadPhoto(file){
+ if(!file||!currentUser)return null;
+ const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
+ const path=currentUser.id+"/avatar-"+Date.now()+"."+ext;
+ const {error}=await db.storage.from("profile-avatars").upload(path,file,{upsert:true,contentType:file.type});
+ if(error)throw error;
+ return db.storage.from("profile-avatars").getPublicUrl(path).data.publicUrl;
+}
+async function loadProfileData(){
+ if(!currentUser)return;
+ const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+ if(error)throw error;
+ currentProfile=data;
+}
+async function ensureProfile(username,displayName,teamname){
+ if(!currentUser)return;
+ const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+ if(error)throw error;
+ if(data){currentProfile=data;return}
+ const {data:created,error:createError}=await db.from("profiles").insert({
+  id:currentUser.id,username,display_name:displayName,
+  team_name:teamname,role:"player",approval_status:"pending"
+ }).select("*").single();
+ if(createError)throw createError;
+ currentProfile=created;
 }
 async function register(){
  const username=el("username").value.trim().toLowerCase();
@@ -465,535 +732,250 @@ async function register(){
  const teamname=el("teamname").value.trim();
  const email=el("email").value.trim().toLowerCase();
  const password=el("password").value;
- if(!username||!displayName||!teamname||!email||!password){msg("message","Lütfen bütün alanları doldur.");return}
- if(!/^[a-z0-9_]{3,20}$/.test(username)){msg("message","Kullanıcı adı 3-20 karakter olmalı; harf, rakam ve _ kullan.");return}
+ if(!username||!displayName||!teamname||!email||!password){
+  msg("message","Lütfen bütün alanları doldur.");return;
+ }
+ if(!/^[a-z0-9_]{3,20}$/.test(username)){
+  msg("message","Kullanıcı adı 3-20 karakter olmalı. Harf, rakam ve _ kullan.");return;
+ }
  if(password.length<8){msg("message","Şifren en az 8 karakter olmalı.");return}
- const button=el("registerButton");button.disabled=true;button.textContent="HESAP OLUŞTURULUYOR...";
+ const button=el("registerButton");
+ button.disabled=true;button.textContent="HESAP OLUŞTURULUYOR...";
  try{
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name:displayName,team_name:teamname}}});
+  const {data,error}=await db.auth.signUp({
+   email,password,
+   options:{data:{username,display_name:displayName,team_name:teamname}}
+  });
   if(error)throw error;
   pendingVerificationEmail=email;
-  if(data.session){currentUser=data.user;await ensureProfile(username,displayName,teamname);await finishRegistration();}
-  else{showAuthScreen("verify");msg("verifyMessage","E-postana gönderilen doğrulama kodunu gir.");}
- }catch(error){msg("message","Kayıt başarısız: "+error.message);}
- finally{button.disabled=false;button.textContent="HESABIMI OLUŞTUR";}
-}
-async function ensureProfile(username,displayName,teamname){
- if(!currentUser)return;
- const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
- if(error)throw error;
- if(data){currentProfile=data;return}
- const {data:created,error:createError}=await db.from("profiles").insert({id:currentUser.id,username,display_name:displayName,team_name:teamname,role:"player",approval_status:"pending"}).select("*").single();
- if(createError)throw createError;
- currentProfile=created;
-}
-async function uploadProfilePhoto(){
- const file=el("photo")?.files?.[0];if(!file||!currentUser)return null;
- const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"");
- const path=currentUser.id+"/avatar-"+Date.now()+"."+ext;
- const {error}=await db.storage.from("profile-avatars").upload(path,file,{upsert:true,contentType:file.type});
- if(error)throw new Error("Profil fotoğrafı yüklenemedi. profile-avatars depolama alanını ve izinlerini kurmalıyız: "+error.message);
- const {data}=db.storage.from("profile-avatars").getPublicUrl(path);
- return data.publicUrl;
-}
-async function finishRegistration(){
- await ensureProfile(el("username").value.trim().toLowerCase(),el("displayName").value.trim(),el("teamname").value.trim());
- let avatarUrl=null;
- try{avatarUrl=await uploadProfilePhoto();}catch(e){msg("profileMessage",e.message);}
- if(avatarUrl){const {error}=await db.from("profiles").update({avatar_url:avatarUrl}).eq("id",currentUser.id);if(error)throw error;}
- await loadProfileData();closeModal();updateNavigation();showPage("profile");
- msg("profileMessage","E-posta doğrulandı. Üyeliğin yönetici onayı bekliyor.");
+  if(data.session){
+   currentUser=data.user;
+   await finishRegistration();
+  }else{
+   showAuthScreen("verify");
+   msg("verifyMessage","E-postana gönderilen doğrulama kodunu gir.");
+  }
+ }catch(e){msg("message","Kayıt başarısız: "+e.message)}
+ finally{button.disabled=false;button.textContent="HESABIMI OLUŞTUR"}
 }
 async function verifyEmail(){
- const code=el("verificationCode").value.trim();if(!pendingVerificationEmail||!code){msg("verifyMessage","Doğrulama kodunu gir.");return}
- const button=el("verifyButton");button.disabled=true;button.textContent="DOĞRULANIYOR...";
+ const code=el("verificationCode").value.trim();
+ if(!pendingVerificationEmail||!code){msg("verifyMessage","Doğrulama kodunu gir.");return}
+ const button=el("verifyButton");
+ button.disabled=true;button.textContent="DOĞRULANIYOR...";
  try{
-  const {data,error}=await db.auth.verifyOtp({email:pendingVerificationEmail,token:code,type:"signup"});
+  const {data,error}=await db.auth.verifyOtp({
+   email:pendingVerificationEmail,token:code,type:"signup"
+  });
   if(error)throw error;
   currentUser=data.user;
   await finishRegistration();
- }catch(error){msg("verifyMessage","Doğrulama başarısız: "+error.message);}
- finally{button.disabled=false;button.textContent="KODU DOĞRULA";}
+ }catch(e){msg("verifyMessage","Doğrulama başarısız: "+e.message)}
+ finally{button.disabled=false;button.textContent="KODU DOĞRULA"}
 }
-async function login(){
- const identity=el("loginUsername").value.trim();const password=el("loginPassword").value;
- if(!identity||!password){msg("loginMessage","E-posta/kullanıcı adı ve şifreni gir.");return}
- const button=el("loginButton");button.disabled=true;button.textContent="GİRİŞ YAPILIYOR...";
- try{
-  let email=identity;
-  if(!identity.includes("@")){
-   const {data,error}=await db.functions.invoke("login-by-username",{body:{username:identity.toLowerCase(),password}});
-   if(error)throw new Error("Kullanıcı adıyla giriş için login-by-username Edge Function kurulmalı. Şimdilik e-posta adresinle giriş yapabilirsin.");
-   if(!data?.access_token||!data?.refresh_token)throw new Error("Kullanıcı adıyla giriş yanıtı geçersiz.");
-   const {data:sessionData,error:sessionError}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
-   if(sessionError)throw sessionError;
-   currentUser=sessionData.user;
-  }else{
-   const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;currentUser=data.user;
-  }
-  await loadProfileData();
-  if(!currentProfile)throw new Error("Profil kaydı bulunamadı.");
-  if(currentProfile.approval_status!=="approved"&&currentUser.id!==ADMIN_ID){await db.auth.signOut();currentUser=null;currentProfile=null;throw new Error("Üyelik başvurun henüz yönetici tarafından onaylanmadı.");}
-  closeModal();updateNavigation();showPage("home");
- }catch(error){msg("loginMessage",error.message);}
- finally{button.disabled=false;button.textContent="GİRİŞ YAP";}
-}
-
-function updateNavigation(){
- const nav=document.querySelector("nav");
- if(!nav)return;
- const old=el("accountNav");
- if(old)old.remove();
-
- const a=document.createElement("a");
- a.id="accountNav";
- a.href="#";
- a.textContent=currentUser?"Hesabım":"Giriş / Kayıt";
- a.onclick=(e)=>{
-  e.preventDefault();
-  if(currentUser)showPage("profile");
-  else openModal();
- };
- nav.appendChild(a);
-}
-
-async function loadProfileData(){
- if(!currentUser)return;
- const {data,error}=await db.from("profiles")
-  .select("*").eq("id",currentUser.id).maybeSingle();
-
- if(error){console.error(error);return}
- currentProfile=data;
-}
-
-async function loadProfile(){
- if(!currentUser){
-  el("profileContent").innerHTML='Görüntülemek için <button class="primary" onclick="openModal()">Giriş yap</button>';
-  return;
+async function finishRegistration(){
+ await ensureProfile(
+  el("username").value.trim().toLowerCase(),
+  el("displayName").value.trim(),
+  el("teamname").value.trim()
+ );
+ const file=el("photo")?.files?.[0];
+ if(file){
+  try{
+   const url=await uploadPhoto(file);
+   const {error}=await db.from("profiles").update({avatar_url:url}).eq("id",currentUser.id);
+   if(error)throw error;
+  }catch(e){console.error("Fotoğraf yüklenemedi:",e.message)}
  }
  await loadProfileData();
+ closeModal();updateNavigation();showPage("profile");
+ msg("profileMessage","Başvurun alındı. Yönetici onayı bekleniyor.");
+}
+async function login(){
+ const identity=el("loginUsername").value.trim();
+ const password=el("loginPassword").value;
+ if(!identity||!password){msg("loginMessage","E-posta/kullanıcı adı ve şifreni gir.");return}
+ const button=el("loginButton");
+ button.disabled=true;button.textContent="GİRİŞ YAPILIYOR...";
+ try{
+  let userData;
+  if(identity.includes("@")){
+   const result=await db.auth.signInWithPassword({email:identity,password});
+   if(result.error)throw result.error;
+   userData=result.data.user;
+  }else{
+   const {data,error}=await db.functions.invoke("login-by-username",{
+    body:{username:identity.toLowerCase(),password}
+   });
+   if(error)throw new Error("Kullanıcı adıyla giriş servisi kurulu değil. E-posta adresinle giriş yapmayı dene.");
+   if(!data?.access_token||!data?.refresh_token)throw new Error("Giriş yanıtı geçersiz.");
+   const result=await db.auth.setSession({
+    access_token:data.access_token,refresh_token:data.refresh_token
+   });
+   if(result.error)throw result.error;
+   userData=result.data.user;
+  }
+  currentUser=userData;
+  await loadProfileData();
+  if(!currentProfile)throw new Error("Profil kaydı bulunamadı.");
+  if(currentProfile.approval_status!=="approved"&&currentUser.id!==ADMIN_ID){
+   await db.auth.signOut();
+   currentUser=null;currentProfile=null;
+   throw new Error("Üyelik başvurun henüz yönetici tarafından onaylanmadı.");
+  }
+  closeModal();updateNavigation();showPage("home");
+ }catch(e){msg("loginMessage",e.message)}
+ finally{button.disabled=false;button.textContent="GİRİŞ YAP"}
+}
+async function logout(){
+ closeAccountMenu();
+ await db.auth.signOut();
+ currentUser=null;currentProfile=null;
+ updateNavigation();showPage("home");
+}
+async function loadProfile(){
+ if(!currentUser){
+  el("profileContent").innerHTML='Profilini görüntülemek için <button class="primary" onclick="openModal()">Giriş yap</button>';
+  return;
+ }
+ try{await loadProfileData()}catch(e){msg("profileContent","Profil yüklenemedi: "+e.message);return}
  if(!currentProfile){msg("profileContent","Profil bulunamadı.");return}
-
  const p=currentProfile;
  el("profileContent").innerHTML=`
-  <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
-   <img src="${safe(p.avatar_url||"")}" onerror="this.style.display='none'" style="width:80px;height:80px;border-radius:50%;object-fit:cover">
+  <div class="profile-head">
+   <img class="avatar" src="${safe(p.avatar_url||"")}" onerror="this.style.display='none'">
    <div>
-    <h2>${safe(p.display_name||p.username)}</h2>
+    <h2 class="profile-name">${safe(p.display_name||p.username)}</h2>
     <p class="muted">@${safe(p.username)}</p>
     <p class="muted">${safe(p.team_name||"Takım belirtilmemiş")}</p>
-    <p class="blue">${p.role==="admin"?"Yönetici":"Rivals Oyuncusu"}</p>
+    <span class="pill">${p.role==="admin"?"Yönetici":"Rivals Oyuncusu"}</span>
    </div>
   </div>
-  <p style="margin-top:15px">Üyelik: ${safe(p.approval_status||"pending")}</p>
-  <p class="muted">Katılım tarihi: ${p.created_at?new Date(p.created_at).toLocaleDateString("tr-TR"):"-"}</p>
- `;
-
+  <div style="margin-top:18px">
+   <p>Rivals ID: <strong class="blue">${rivalsId()}</strong></p>
+   <p>Üyelik durumu: <strong>${safe(p.approval_status||"pending")}</strong></p>
+   <p class="muted">Katılım: ${p.created_at?new Date(p.created_at).toLocaleDateString("tr-TR"):"-"}</p>
+  </div>`;
  el("editDisplayName").value=p.display_name||"";
  el("editTeamName").value=p.team_name||"";
- msg("profileAchievements","Başarı ve rozet sistemi sonraki veritabanı aşamasında bağlanacak.");
+ el("profileBadges").textContent="Rozet altyapısı veritabanına bağlandığında burada gösterilecek.";
+ el("profileAchievements").textContent="Başarı istatistikleri sonraki bağlantı aşamasında gösterilecek.";
+ updateNavigation();
 }
-
 async function updateProfile(){
  if(!currentUser){msg("profileMessage","Önce giriş yapmalısın.");return}
-
  const display_name=el("editDisplayName").value.trim();
  const team_name=el("editTeamName").value.trim();
-
- const {error}=await db.from("profiles")
-  .update({display_name,team_name})
-  .eq("id",currentUser.id);
-
- if(error){msg("profileMessage","Kaydedilemedi: "+error.message);return}
-
- msg("profileMessage","Profil güncellendi.");
- await loadProfile();
+ const updates={display_name,team_name};
+ const file=el("editAvatar").files?.[0];
+ try{
+  if(file)updates.avatar_url=await uploadPhoto(file);
+  const {error}=await db.from("profiles").update(updates).eq("id",currentUser.id);
+  if(error)throw error;
+  await loadProfile();msg("profileMessage","Profil güncellendi.");
+ }catch(e){msg("profileMessage","Kaydedilemedi: "+e.message)}
 }
-
 async function loadPlayers(){
  const box=el("playerList");
- box.innerHTML="Oyuncular yükleniyor...";
-
+ box.textContent="Oyuncular yükleniyor...";
  const {data,error}=await db.from("profiles")
   .select("id,username,display_name,team_name,avatar_url,role,approval_status")
-  .eq("approval_status","approved")
-  .order("username");
-
+  .eq("approval_status","approved").order("username");
  if(error){box.textContent="Oyuncular yüklenemedi: "+error.message;return}
-
- allPlayers=data||[];
- renderPlayers(allPlayers);
-
+ allPlayers=data||[];renderPlayers(allPlayers);
  const select=el("duelOpponent");
  if(select){
   select.innerHTML='<option value="">Oyuncu seç</option>';
   allPlayers.filter(p=>p.id!==currentUser?.id).forEach(p=>{
-   const option=document.createElement("option");
-   option.value=p.id;
-   option.textContent=p.display_name||p.username;
-   select.appendChild(option);
+   const o=document.createElement("option");
+   o.value=p.id;o.textContent=p.display_name||p.username;select.appendChild(o);
   });
  }
 }
-
 function renderPlayers(players){
- const box=el("playerList");
- box.innerHTML="";
+ const box=el("playerList");box.innerHTML="";
  if(!players.length){box.textContent="Henüz onaylı oyuncu bulunmuyor.";return}
-
  players.forEach(p=>{
-  const card=document.createElement("div");
-  card.className="card";
+  const card=document.createElement("div");card.className="card";
   card.innerHTML=`
-   <div class="symbol">👤</div>
-   <h3>${safe(p.display_name||p.username)}</h3>
-   <p>@${safe(p.username)}</p>
-   <p>${safe(p.team_name||"Takım belirtilmemiş")}</p>
+   <div class="profile-head">
+    <img class="avatar" style="width:54px;height:54px" src="${safe(p.avatar_url||"")}" onerror="this.style.display='none'">
+    <div><h3>${safe(p.display_name||p.username)}</h3><p>@${safe(p.username)}</p></div>
+   </div>
+   <p style="margin-top:12px">${safe(p.team_name||"Takım belirtilmemiş")}</p>
    <p>${p.role==="admin"?"Yönetici":"Oyuncu"}</p>`;
   box.appendChild(card);
  });
 }
-
 function filterPlayers(){
  const q=el("playerSearch").value.toLowerCase();
  renderPlayers(allPlayers.filter(p=>
-  (p.username||"").toLowerCase().includes(q)||
-  (p.display_name||"").toLowerCase().includes(q)||
-  (p.team_name||"").toLowerCase().includes(q)
+  [p.username,p.display_name,p.team_name].some(v=>(v||"").toLowerCase().includes(q))
  ));
 }
-
 async function loadTournaments(){
- const box=el("tournamentList");
- box.textContent="Turnuvalar yükleniyor...";
-  const {data,error}=await db.from("tournaments")
-  .select("*").order("created_at",{ascending:false});
-
+ const box=el("tournamentList");box.textContent="Turnuvalar yükleniyor...";
+ const {data,error}=await db.from("tournaments").select("*").order("created_at",{ascending:false});
  if(error){box.textContent="Turnuvalar yüklenemedi: "+error.message;return}
-
  box.innerHTML="";
  if(!data?.length){box.textContent="Henüz turnuva bulunmuyor.";return}
-
  data.forEach(t=>{
-  const card=document.createElement("div");
-  card.className="card";
-  card.innerHTML=`
-   <div class="symbol">🏆</div>
-   <h3>${safe(t.name)}</h3>
-   <p>Sezon: ${safe(t.season||"-")}</p>
-   <p>Durum: ${safe(t.status||"-")}</p>
-   <button class="primary">Katılım Talebi</button>`;
+  const card=document.createElement("div");card.className="card";
+  card.innerHTML=`<div class="symbol">🏆</div><h3>${safe(t.name)}</h3><p>Sezon: ${safe(t.season||"-")}</p><p>Durum: ${safe(t.status||"-")}</p><button class="primary">Katılım Talebi</button>`;
   card.querySelector("button").onclick=()=>registerTournament(t.id);
   box.appendChild(card);
  });
-
- const {data:matches,error:matchError}=await db.from("matches")
-  .select("*").order("created_at",{ascending:false});
-
+ const {data:matches,error:matchError}=await db.from("matches").select("*").order("created_at",{ascending:false});
  if(matchError){el("matchList").textContent="Maçlar yüklenemedi.";return}
- el("matchList").innerHTML=matches?.length?matches.map(m=>
-  `<p style="padding:9px;border-bottom:1px solid #263d5e">
-  ${safe(m.round_name||"Maç")} · ${safe(m.status||"Planlandı")}
-  ${m.home_score!==null?` · ${m.home_score} - ${m.away_score}`:""}
-  </p>`).join(""):"Henüz maç bulunmuyor.";
+ el("matchList").innerHTML=matches?.length?matches.map(m=>`<p class="message-row">${safe(m.round_name||"Maç")} · ${safe(m.status||"Planlandı")} ${m.home_score!==null?` · ${m.home_score} - ${m.away_score}`:""}</p>`).join(""):"Henüz maç bulunmuyor.";
 }
-
-async function registerTournament(tournamentId){
+async function registerTournament(id){
  if(!currentUser){openModal();return}
  const {error}=await db.from("tournament_registrations").insert({
-  tournament_id:tournamentId,user_id:currentUser.id,status:"pending"
+  tournament_id:id,user_id:currentUser.id,status:"pending"
  });
  alert(error?"Başvuru yapılamadı: "+error.message:"Katılım talebin gönderildi.");
 }
-
 async function loadDuels(){
- if(!currentUser){
-  el("duelList").textContent="Düelloları görmek için giriş yap.";
-  el("duelLeaderboard").textContent="Giriş yapmalısın.";
-  return;
- }
-
+ if(!currentUser){el("duelList").textContent="Düelloları görmek için giriş yap.";return}
  await loadPlayers();
-
- const {data:duels,error}=await db.from("duels")
-  .select("*")
+ const {data:duels,error}=await db.from("duels").select("*")
   .or(`challenger_id.eq.${currentUser.id},opponent_id.eq.${currentUser.id}`)
   .order("created_at",{ascending:false});
-
  if(error){el("duelList").textContent="Düellolar yüklenemedi: "+error.message}
  else{
-  el("duelList").innerHTML=duels?.length?duels.map(d=>
-   `<p style="padding:10px;border-bottom:1px solid #263d5e">
-   ${d.challenger_id===currentUser.id?"Sen":"Rakip"} → 
-   ${d.opponent_id===currentUser.id?"Sen":"Rakip"}
-   · ${safe(d.status)}
-   </p>`).join(""):"Henüz düellon yok.";
+  el("duelList").innerHTML=duels?.length?duels.map(d=>`<p class="message-row">${d.challenger_id===currentUser.id?"Sen":"Rakip"} → ${d.opponent_id===currentUser.id?"Sen":"Rakip"} · ${safe(d.status)}</p>`).join(""):"Henüz düellon yok.";
   el("myDuelCount").textContent=duels?.length||0;
  }
-
- const {data:points,error:pointError}=await db.from("duel_points")
-  .select("*").order("points",{ascending:false});
-
+ const {data:points,error:pointError}=await db.from("duel_points").select("*").order("points",{ascending:false});
  if(pointError){el("duelLeaderboard").textContent="Sıralama yüklenemedi.";return}
-
  const ids=(points||[]).map(p=>p.player_id);
  let profiles=[];
  if(ids.length){
   const result=await db.from("profiles").select("id,username,display_name").in("id",ids);
   profiles=result.data||[];
  }
- const mine=points?.find(p=>p.player_id===currentUser.id);
- el("myDuelPoints").textContent=mine?.points||0;
-
+ el("myDuelPoints").textContent=points?.find(p=>p.player_id===currentUser.id)?.points||0;
  el("duelLeaderboard").innerHTML=points?.length?points.map((p,i)=>{
   const profile=profiles.find(x=>x.id===p.player_id);
-  return `<p style="padding:8px;border-bottom:1px solid #263d5e">
-   ${i+1}. ${safe(profile?.display_name||profile?.username||"Oyuncu")}
-   — <strong>${p.points} puan</strong></p>`;
+  return `<p class="message-row">${i+1}. ${safe(profile?.display_name||profile?.username||"Oyuncu")} — <strong>${p.points} puan</strong></p>`;
  }).join(""):"Henüz puan bulunmuyor.";
 }
-
 async function createDuel(){
- if(!currentUser){msg("duelMessage","Önce giriş yapmalısın.");return}
- msg("duelMessage","Düello oluşturma için güvenli sunucu fonksiyonu henüz kurulmadı. Bu işlem şimdilik kapalı.");
+ if(!currentUser){openModal();return}
+ const opponent=el("duelOpponent").value;
+ if(!opponent){msg("duelMessage","Bir rakip seçmelisin.");return}
+ if(opponent===currentUser.id){msg("duelMessage","Kendine meydan okuyamazsın.");return}
+ msg("duelMessage","Meydan okuma gönderiliyor...");
+ const {data,error}=await db.rpc("create_duel",{
+  p_opponent_id:opponent,p_reward_type:el("duelReward").value
+ });
+ if(error){msg("duelMessage","Düello oluşturulamadı: "+error.message);return}
+ msg("duelMessage","Meydan okuma gönderildi!");
+ loadDuels();
 }
-
 async function loadAnnouncements(){
- const {data,error}=await db.from("duel_notifications")
-  .select("*").eq("user_id",currentUser?.id||"00000000-0000-0000-0000-000000000000")
-  .order("created_at",{ascending:false});
-
- if(error){msg("notificationList","Bildirimler yüklenemedi.");}
- else{
-  el("notificationList").innerHTML=data?.length?data.map(n=>
-   `<p style="padding:9px;border-bottom:1px solid #263d5e">${safe(n.message)}</p>`
-  ).join(""):"Henüz bildirimin yok.";
- }
  msg("announcementList","Duyuru sistemi henüz veritabanına bağlanmadı.");
  msg("homeAnnouncements","Rivals Arena duyuruları yakında burada.");
 }
-
-function levelTime(level){return level==="kolay"?30:level==="orta"?25:20}
-
-async function startQuiz(level){
- clearInterval(timerInterval);
- if(!currentUser){msg("answerFeedback","Quiz oynamak için giriş yapmalısın.");openModal();return}
-
- quizLevel=level;
- el("quizResult").classList.add("hidden");
- el("quizGame").classList.remove("hidden");
- msg("answerFeedback","Sorular yükleniyor...");
- el("answerOptions").innerHTML="";
-
- const {data,error}=await db.from("quiz_questions")
-  .select("*").eq("level",level).eq("published",true);
-
- if(error){msg("answerFeedback","Sorular yüklenemedi: "+error.message);return}
- if(!data||data.length<10){msg("answerFeedback","Bu seviyede henüz 10 yayınlanmış soru yok.");return}
-
- quizQuestions=data.sort(()=>Math.random()-.5).slice(0,10);
- currentIndex=0;quizScore=0;
- showQuestion();
-}
-
-function showQuestion(){
- clearInterval(timerInterval);
- answered=false;
- const q=quizQuestions[currentIndex];
-
- msg("questionCount",`Soru ${currentIndex+1}/10`);
- msg("score","Puan: "+quizScore);
- el("progress").style.width=((currentIndex/10)*100)+"%";
- msg("questionText",q.question);
-
- const img=el("questionImage");
- if(q.image_url){img.src=q.image_url;img.classList.remove("hidden")}
- else{img.removeAttribute("src");img.classList.add("hidden")}
-
- msg("answerFeedback","");
- el("nextQuestion").classList.add("hidden");
- const options=el("answerOptions");
- options.innerHTML="";
-
- q.options.forEach((option,index)=>{
-  const button=document.createElement("button");
-  button.className="option";
-  button.textContent=String.fromCharCode(65+index)+") "+option;
-  button.onclick=()=>chooseAnswer(index);
-  options.appendChild(button);
- });
-
- timeLeft=levelTime(quizLevel);
- updateTimer();
- timerInterval=setInterval(()=>{
-  timeLeft--;
-  updateTimer();
-  if(timeLeft<=0)chooseAnswer(-1);
- },1000);
-}
-
-function updateTimer(){
- el("timer").textContent=timeLeft+" sn";
- el("timer").classList.toggle("warning",timeLeft<=5);
-}
-
-function chooseAnswer(index){
- if(answered)return;
- answered=true;
- clearInterval(timerInterval);
- const q=quizQuestions[currentIndex];
-
- document.querySelectorAll(".option").forEach((btn,i)=>{
-  btn.disabled=true;
-  if(i===q.correct_option)btn.classList.add("correct");
-  if(i===index&&index!==q.correct_option)btn.classList.add("wrong");
- });
-
- if(index===q.correct_option){
-  quizScore+=10;
-  msg("answerFeedback","Doğru cevap! +10 puan 🎉");
- }else{
-  msg("answerFeedback",index===-1?"Süre doldu!":"Yanlış cevap!");
- }
- msg("score","Puan: "+quizScore);
- el("nextQuestion").classList.remove("hidden");
-}
-
-async function nextQuestion(){
- currentIndex++;
- if(currentIndex>=10){
-  clearInterval(timerInterval);
-  el("quizGame").classList.add("hidden");
-  el("quizResult").classList.remove("hidden");
-  el("quizResult").innerHTML=`
-   <h2>Quiz Tamamlandı!</h2>
-   <p style="margin-top:12px">Toplam puanın: <strong>${quizScore}/100</strong></p>
-   <p style="margin-top:8px">Başarı oranı: <strong>${quizScore}%</strong></p>
-   <button class="primary" style="margin-top:18px" onclick="showPage('quiz')">Quiz Merkezine Dön</button>`;
-  return;
- }
- showQuestion();
-}
-
-async function checkAdmin(){
- const {data,error}=await db.auth.getUser();
- const isAdmin=!error&&data.user?.id===ADMIN_ID;
- el("adminArea").classList.toggle("hidden",!isAdmin);
- el("adminToggle").classList.toggle("hidden",!isAdmin);
- if(isAdmin)loadAdminQuestions();
-}
-
-function toggleAdmin(){
- if(currentUser?.id!==ADMIN_ID)return;
- el("adminArea").classList.toggle("hidden");
- if(!el("adminArea").classList.contains("hidden"))loadAdminQuestions();
-}
-
-async function saveQuestion(){
- if(currentUser?.id!==ADMIN_ID){msg("adminMessage","Yönetici yetkisi gerekli.");return}
-
- const question=el("newQuestion").value.trim();
- const options=[0,1,2,3].map(i=>el("option"+i).value.trim());
- if(!question||options.some(o=>!o)){msg("adminMessage","Soruyu ve dört seçeneği doldur.");return}
-
- let imageUrl=null;
- const file=el("newImage").files[0];
-
- if(file){
-  const path=Date.now()+"-"+file.name.replace(/[^a-zA-Z0-9.-]/g,"_");
-  const {error}=await db.storage.from("quiz-images").upload(path,file);
-  if(error){msg("adminMessage","Görsel yüklenemedi: "+error.message);return}
-  imageUrl=db.storage.from("quiz-images").getPublicUrl(path).data.publicUrl;
- }
-
- const {error}=await db.from("quiz_questions").insert({
-  level:el("newLevel").value,
-  question,image_url:imageUrl,options,
-  correct_option:Number(el("correctOption").value),
-  explanation:el("newExplanation").value.trim(),
-  published:false
- });
-
- if(error){msg("adminMessage","Kayıt hatası: "+error.message);return}
-
- msg("adminMessage","Soru kaydedildi.");
- el("newQuestion").value="";
- [0,1,2,3].forEach(i=>el("option"+i).value="");
- el("newExplanation").value="";
- el("newImage").value="";
- loadAdminQuestions();
-}
-
-async function loadAdminQuestions(){
- const {data,error}=await db.from("quiz_questions")
-  .select("*").order("created_at",{ascending:false});
-
- const list=el("adminQuestionList");
- if(error){list.textContent="Sorular yüklenemedi: "+error.message;return}
- list.innerHTML="";
-
- (data||[]).forEach(q=>{
-  const item=document.createElement("div");
-  item.className="admin-question";
-  const title=document.createElement("strong");
-  title.textContent=q.question;
-  const status=document.createElement("p");
-  status.textContent=q.published?"Yayında":"Taslak";
-
-  const publish=document.createElement("button");
-  publish.className="secondary";
-  publish.textContent=q.published?"Yayından Kaldır":"Yayınla";
-  publish.onclick=()=>setPublished(q.id,!q.published);
-
-  const remove=document.createElement("button");
-  remove.className="secondary danger";
-  remove.textContent="Sil";
-  remove.onclick=()=>deleteQuestion(q.id);
-
-  item.append(title,status,publish,remove);
-  list.appendChild(item);
- });
-}
-
-async function setPublished(id,published){
- const {error}=await db.from("quiz_questions").update({published}).eq("id",id);
- if(error){alert("İşlem başarısız: "+error.message);return}
- loadAdminQuestions();
-}
-
-async function deleteQuestion(id){
- if(!confirm("Bu soruyu silmek istediğine emin misin?"))return;
- const {error}=await db.from("quiz_questions").delete().eq("id",id);
- if(error){alert("Silme başarısız: "+error.message);return}
- loadAdminQuestions();
-}
-
-async function initializeApp(){
- const {data}=await db.auth.getSession();
- currentUser=data.session?.user||null;
-
- if(currentUser){
-  await loadProfileData();
-  if(currentProfile?.approval_status==="approved"||currentUser.id===ADMIN_ID){
-   updateNavigation();
-  }else{
-   await db.auth.signOut();
-   currentUser=null;
-   currentProfile=null;
-  }
- }
-}
-
-db.auth.onAuthStateChange((event,session)=>{
- if(event==="SIGNED_OUT"){
-  currentUser=null;
-  currentProfile=null;
-  updateNavigation();
- }
-});
-
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-initializeApp();
-</script>
-</body>
-</html>
+async funct
