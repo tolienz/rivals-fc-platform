@@ -1519,6 +1519,7 @@ async function respondDuel(duelId,action){
  if(!currentUser)return;
  const functionName=action==="accept"?"accept_duel":"reject_duel";
  try{
+if(action==="accept") await checkDuelUser();
   const {error}=await db.rpc(functionName,{p_duel_id:duelId});
   if(error)throw error;
   msg("duelMessage",action==="accept"?"Düello kabul edildi!":"Düello reddedildi.");
