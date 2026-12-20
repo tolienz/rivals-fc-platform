@@ -1511,7 +1511,10 @@ async function createDuel(){
   button.textContent="Meydan Oku";
  }
 }
-
+async function checkDuelUser(){
+ const {data,error}=await db.auth.getUser();
+ alert(error?"Oturum hatası: "+error.message:"Giriş yapan kullanıcı ID:\n"+(data.user?.id||"Kullanıcı bulunamadı"));
+}
 async function respondDuel(duelId,action){
  if(!currentUser)return;
  const functionName=action==="accept"?"accept_duel":"reject_duel";
