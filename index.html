@@ -1500,7 +1500,7 @@ async function createDuel(){
  button.disabled=true;
  button.textContent="GÖNDERİLİYOR...";
  try{
-  const {data,error}=await db.rpc("create_duel_for_arena",{p_opponent_id:opponentId,p_reward_type:rewardType});
+  const {data,error}=await db.rpc("create_duel",{p_opponent_id:opponentId,p_reward_type:rewardType});
   if(error)throw error;
   msg("duelMessage","Meydan okuman başarıyla gönderildi! ⚔️");
   await loadDuels();
