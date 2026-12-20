@@ -281,6 +281,94 @@ border-radius:30px;background:#142744;color:#fff
 .auth-shell{padding:25px 19px;border-radius:16px}
 .auth-title{font-size:22px}
 }
+
+/* RIVALS DUEL CHALLENGE DESIGN */
+.duel-create-panel{
+  padding:22px;
+  border:1px solid rgba(80,150,255,.2);
+  border-radius:18px;
+  background:linear-gradient(145deg,#111b2c,#0b1220);
+}
+.duel-create-heading{
+  font-size:20px;
+  font-weight:800;
+  margin-bottom:22px;
+  color:#fff;
+}
+.duel-field-label{
+  display:block;
+  margin:18px 0 9px;
+  color:#dce8ff;
+  font-size:13px;
+  font-weight:700;
+}
+#duelOpponentSearch,
+#duelOpponent,
+#duelChallengeNote{
+  width:100%;
+  box-sizing:border-box;
+  padding:13px 14px;
+  border:1px solid #293b56;
+  border-radius:11px;
+  background:#101c2d;
+  color:#fff;
+  outline:none;
+  font-size:14px;
+}
+#duelOpponentSearch:focus,
+#duelOpponent:focus,
+#duelChallengeNote:focus{
+  border-color:#438cff;
+}
+.duel-type-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.duel-type-card{
+  min-height:100px;
+  padding:15px 10px;
+  border:1px solid #293b56;
+  border-radius:13px;
+  background:#101c2d;
+  color:#fff;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:10px;
+  text-align:left;
+}
+.duel-type-card strong{
+  font-size:12px;
+}
+.duel-type-card span{
+  color:#8dbaff;
+  font-size:14px;
+  font-weight:800;
+}
+.duel-type-card.selected{
+  border:1px solid #438cff;
+  background:rgba(48,115,220,.17);
+  box-shadow:0 0 0 1px rgba(67,140,255,.15);
+}
+#duelChallengeNote{
+  min-height:95px;
+  resize:vertical;
+  font-family:inherit;
+}
+#duelNoteCount{
+  text-align:right;
+  color:#8293aa;
+  font-size:11px;
+  margin:6px 2px 15px;
+}
+@media(max-width:480px){
+  .duel-create-panel{padding:16px;}
+  .duel-type-grid{gap:8px;}
+  .duel-type-card{padding:12px 8px;}
+}
 </style>
 </head>
 <body>
@@ -407,16 +495,37 @@ border-radius:30px;background:#142744;color:#fff
    <div class="arena-roster-head"><h3>⚔️ Arena Oyuncuları</h3><span id="arenaRosterCount" class="arena-roster-count">0 oyuncu</span></div>
    <div id="arenaPlayerList"><div class="arena-empty">Arena oyuncuları yükleniyor...</div></div>
   </div>
-  <div class="panel">
-   <h3 style="margin-bottom:15px">Yeni Meydan Okuma</h3>
-   <label>Rakip oyuncu</label>
-   <select id="duelOpponent"><option value="">Oyuncu seç</option></select>
-   <label>Düello türü</label>
-   <select id="duelReward">
-    <option value="classic">Klasik Düello (+3 puan)</option>
-    <option value="bonus">Bonus Düello (+5 puan)</option>
+  
+  <div class="panel duel-create-panel">
+   <h3 class="duel-create-heading">⚔️ Yeni Meydan Okuma</h3>
+
+   <label class="duel-field-label">Rakibini seç</label>
+   <input id="duelOpponentSearch" type="text" placeholder="Oyuncu ara..." oninput="filterDuelOpponents()">
+   <select id="duelOpponent">
+    <option value="">Oyuncu seç</option>
    </select>
-   <button class="primary" onclick="createDuel()">Meydan Oku</button>
+
+   <label class="duel-field-label">Düello türünü seç</label>
+   <div class="duel-type-grid">
+    <button type="button" class="duel-type-card selected" onclick="chooseDuelReward('classic')">
+     <strong>KLASİK DÜELLO</strong>
+     <span>+3 puan</span>
+    </button>
+    <button type="button" class="duel-type-card" onclick="chooseDuelReward('bonus')">
+     <strong>BONUS DÜELLO</strong>
+     <span>+5 puan</span>
+    </button>
+   </div>
+   <select id="duelReward" style="display:none">
+    <option value="classic">Klasik</option>
+    <option value="bonus">Bonus</option>
+   </select>
+
+   <label class="duel-field-label">Rakibine mesajın</label>
+   <textarea id="duelChallengeNote" maxlength="300" placeholder="Rakibine meydan okuma mesajını yaz..."></textarea>
+   <p id="duelNoteCount">0/300</p>
+
+   <button class="primary" onclick="createDuel()">Meydan Oku ⚔️</button>
    <p id="duelMessage" class="muted" style="margin-top:12px"></p>
   </div>
   <h2 class="section-title" style="margin-top:25px">Düellolarım</h2>
@@ -1475,6 +1584,35 @@ async function reviewDuelEvidence(evidenceId,action){
  await loadDuels();
 }
 
+function chooseDuelReward(type){
+ const select=document.getElementById("duelReward");
+ if(!select)return;
+ select.value=type;
+ document.querySelectorAll(".duel-type-card").forEach(card=>{
+  card.classList.toggle(
+   "selected",
+   card.textContent.toLowerCase().includes(type==="classic"?"klasik":"bonus")
+  );
+ });
+}
+
+function filterDuelOpponents(){
+ const search=document.getElementById("duelOpponentSearch");
+ const select=document.getElementById("duelOpponent");
+ if(!search||!select)return;
+ const query=search.value.toLocaleLowerCase("tr");
+ Array.from(select.options).forEach(option=>{
+  if(!option.value)return;
+  option.hidden=!option.textContent.toLocaleLowerCase("tr").includes(query);
+ });
+}
+
+document.addEventListener("input",function(event){
+ if(event.target.id==="duelChallengeNote"){
+  const count=document.getElementById("duelNoteCount");
+  if(count)count.textContent=event.target.value.length+"/300";
+ }
+});
 async function createDuel(){
  if(!currentUser){
   openModal();
@@ -1487,6 +1625,7 @@ async function createDuel(){
  }
  const opponentId=el("duelOpponent").value;
  const rewardType=el("duelReward").value;
+ const note=el("duelChallengeNote").value.trim();
  if(!opponentId){
   msg("duelMessage","Önce düello arenasına katılmış bir rakip seçmelisin.");
   return;
@@ -1500,7 +1639,11 @@ async function createDuel(){
  button.disabled=true;
  button.textContent="GÖNDERİLİYOR...";
  try{
-  const {data,error}=await db.rpc("create_duel",{p_opponent_id:opponentId,p_reward_type:rewardType});
+  const {data,error}=await db.rpc("create_duel_with_note",{
+ p_opponent_id:opponentId,
+ p_reward_type:rewardType,
+ p_challenge_note:note||null
+});
   if(error)throw error;
   msg("duelMessage","Meydan okuman başarıyla gönderildi! ⚔️");
   await loadDuels();
