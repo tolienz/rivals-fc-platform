@@ -1446,6 +1446,7 @@ async function loadDuels(){
    return `<div class="duel-card">
     <div class="row-between"><strong>${safe(opponentName)}</strong><span class="duel-status">${safe(duelStatusLabel(d.status))}</span></div>
     <p class="muted" style="margin-top:6px">${isChallenger?"Sen meydan okudun":"Sana meydan okudu"} · ${d.reward_type==="bonus"?"Bonus Düello · 5 puan":"Klasik Düello · 3 puan"}</p>
+   ${d.challenge_note?`<div class="duel-challenge-note"><strong>⚔️ Rakibinin mesajı:</strong><p>${safe(d.challenge_note)}</p></div>`:""}
     ${actions}
    </div>`;
   }).join(""):"Henüz düellon yok. Arenaya katılıp ilk meydan okumanı yap!";
