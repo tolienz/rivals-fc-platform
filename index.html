@@ -476,6 +476,18 @@ border-radius:30px;background:#142744;color:#fff
 @media(max-width:600px){.duel-launch-card{display:block}.duel-launch-button{width:100%;margin-top:22px;min-height:86px}.ritual-player-grid{grid-template-columns:1fr;max-height:38vh}.ritual-player-card strong{padding-right:90px}.ritual-versus{grid-template-columns:1fr 48px 1fr;padding:12px 6px}.ritual-vs-core{width:44px;height:44px}.ritual-actions{flex-direction:column}.ritual-exit{top:10px;right:10px}.duel-ritual{padding:65px 13px 25px}.ritual-stage h2{letter-spacing:-1px}}
 @media(prefers-reduced-motion:reduce){.duel-ritual,.ritual-stage,.duel-launch-button,.ritual-progress b{animation:none!important;transition:none!important}.ritual-scanlines{display:none}}
 
+
+/* RIVALS FINAL MOBILE / NAV REFINEMENT */
+.duel-welcome-panel{position:relative;overflow:hidden;margin:12px 0 18px;padding:clamp(20px,4vw,34px);border:1px solid #315782;border-radius:18px;background:radial-gradient(ellipse at 88% 8%,rgba(40,126,231,.24),transparent 38%),linear-gradient(145deg,#101f34,#07111f 76%);box-shadow:0 16px 40px #0005}
+.duel-welcome-panel h2{margin:9px 0 7px;color:#f4f8ff;font-size:clamp(26px,5vw,38px);letter-spacing:-1.3px}.duel-welcome-panel>p{max-width:650px;color:#9db2cd;font-size:13px;line-height:1.65;margin:0 0 18px}.duel-howto{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0 20px}.duel-howto>div{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px;border:1px solid #243f60;border-radius:10px;background:#0a192b;color:#c8d9ee;font-size:11px}.duel-howto b{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:7px;background:#173d68;color:#8fc5ff;font-size:10px}.duel-launch-primary{width:min(100%,420px);min-height:104px;flex-basis:auto;margin:4px 0 0;animation:challengeBreath 3s ease-in-out infinite}.duel-launch-primary:hover{transform:translateY(-3px) scale(1.01)}@keyframes challengeBreath{50%{box-shadow:0 0 38px #237bff77,inset 0 1px #ffffff55}}
+body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-module-bar{visibility:hidden!important}
+.duel-ritual{position:fixed!important;inset:0!important;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;overflow-y:auto;display:none;align-items:center;justify-content:center;padding:72px 18px 22px!important;z-index:2147483000!important}
+.duel-ritual.open{display:flex!important}.ritual-stage{width:min(850px,100%);max-height:calc(100dvh - 105px);overflow:visible;flex:0 1 auto}.ritual-stage.active{display:block}.ritual-progress{margin-bottom:clamp(14px,3vh,28px)}.ritual-stage h2{line-height:1.04}.ritual-subtitle{margin-bottom:clamp(12px,2.5vh,22px)}
+.ritual-player-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(42dvh,390px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#315d8c #091525}.ritual-player-card{min-height:94px;padding:17px 15px 14px;display:flex;flex-direction:column;justify-content:center;gap:5px}.ritual-player-card strong{padding-right:0!important;overflow-wrap:anywhere;line-height:1.25;font-size:clamp(14px,2.5vw,17px)}.ritual-player-card small,.ritual-player-card em{line-height:1.35}.ritual-player-card.selected:after{top:auto;bottom:9px;right:10px;font-size:7px}.ritual-player-card.selected strong{padding-bottom:12px!important}.ritual-search{margin-bottom:10px}.ritual-action{margin-top:12px;min-height:56px;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s,filter .22s}.ritual-action:not(:disabled):active,.ritual-back:active,.ritual-format-card:active,.ritual-quote-chips button:active,.ritual-tags button:active{transform:scale(.975)}.ritual-format-card,.ritual-back,.ritual-quote-chips button,.ritual-tags button{transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .22s,background .22s,box-shadow .22s}.ritual-format-card:hover,.ritual-quote-chips button:hover,.ritual-tags button:hover{border-color:#559eff;box-shadow:0 0 14px #287eea2c}.ritual-actions{gap:12px}.ritual-actions button{min-height:48px;cursor:pointer}.ritual-stage textarea{min-height:72px}.ritual-seal-button{transition:transform .22s,box-shadow .22s,filter .22s}.ritual-seal-button:hover{filter:brightness(1.12);box-shadow:0 0 34px #287eea77}.ritual-exit{cursor:pointer}
+@media(max-width:600px){.duel-howto{grid-template-columns:1fr 1fr;gap:7px}.duel-howto>div{font-size:10px;padding:8px;min-height:54px}.duel-launch-primary{width:100%;min-height:92px;margin-top:5px}.duel-ritual{padding:66px 14px 16px!important;align-items:center}.ritual-stage{max-height:calc(100dvh - 86px);width:100%;margin:auto}.ritual-stage h2{font-size:clamp(27px,8vw,39px);letter-spacing:-1.2px}.ritual-kicker{font-size:8px;letter-spacing:1.7px}.ritual-subtitle{font-size:12px;margin-bottom:12px}.ritual-topline{font-size:7px;letter-spacing:1.5px;margin-bottom:10px}.ritual-progress{margin-bottom:16px}.ritual-player-grid{grid-template-columns:1fr;max-height: min(43dvh,390px);gap:8px}.ritual-player-card{min-height:82px;padding:13px 14px}.ritual-player-card strong{font-size:15px;padding:0!important}.ritual-player-card.selected strong{padding-bottom:13px!important}.ritual-search{padding:12px 14px}.ritual-action{min-height:52px;padding:13px 15px;font-size:12px}.ritual-versus{margin:13px 0}.ritual-format{margin-bottom:13px}.ritual-quote-chips,.ritual-tags{gap:6px;margin:8px 0}.ritual-quote-chips button,.ritual-tags button{padding:8px 9px;font-size:9px}.ritual-stage textarea{min-height:65px;padding:11px}.ritual-seal-card{margin:14px 0;padding:18px}.ritual-exit{top:9px;right:10px;padding:8px 10px}}
+@media(max-height:700px) and (max-width:600px){.duel-ritual{align-items:flex-start;padding-top:58px!important}.ritual-stage{max-height:none}.ritual-player-grid{max-height:34dvh}.ritual-progress{margin-bottom:10px}.ritual-subtitle{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.duel-launch-primary{animation:none!important}.ritual-action,.ritual-back,.ritual-format-card,.ritual-quote-chips button,.ritual-tags button{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -588,12 +600,14 @@ border-radius:30px;background:#142744;color:#fff
   <h1 class="page-heading">Düello Merkezi ⚔️</h1>
   <p class="page-description">Bir oyuncuya meydan oku, maçını yap ve sonucu kanıtıyla bildir.</p>
   <div class="arena-sticky-countdown" id="arenaStickyCountdown"><div class="arena-count-brand"><span class="arena-live-pulse"></span><div><small>RIVALS WEEKLY LEAGUE</small><strong id="arenaStickySeason">HAFTALIK SEZON</strong></div></div><div class="arena-count-clock"><div><b id="stickyCdDays">0</b><small>GÜN</small></div><i>:</i><div><b id="stickyCdHours">00</b><small>SAAT</small></div><i>:</i><div><b id="stickyCdMinutes">00</b><small>DAKİKA</small></div><i>:</i><div><b id="stickyCdSeconds">00</b><small>SANİYE</small></div></div></div>
-  <div class="arena-module-bar" id="arenaModuleBar"><button class="arena-module-tab active" data-scene="overview" onclick="switchArenaScene('overview')">Genel Bakış</button><button class="arena-module-tab" data-scene="matches" onclick="switchArenaScene('matches')">Düellolarım</button><button class="arena-module-tab" data-scene="leaderboard" onclick="switchArenaScene('leaderboard')">Puan Tablosu</button><button class="arena-module-tab" data-scene="league" onclick="switchArenaScene('league')">Lig Merkezi</button></div>
+  <div class="arena-module-bar" id="arenaModuleBar"><button class="arena-module-tab active" data-scene="overview" onclick="switchArenaScene('overview')">Genel Bakış</button><button class="arena-module-tab" data-scene="matches" onclick="switchArenaScene('matches')">Düellolarım</button><button class="arena-module-tab" data-scene="league" onclick="switchArenaScene('league')">Lig Merkezi</button></div>
   <div class="arena-scene active" id="arenaScene-overview">
-
-  <div class="stat-grid" style="margin-bottom:22px">
-   <div class="stat"><strong id="myDuelPoints">0</strong><span class="muted">Düello Puanım</span></div>
-   <div class="stat"><strong id="myDuelCount">0</strong><span class="muted">Düellolarım</span></div>
+  <div class="duel-welcome-panel">
+   <span class="duel-eyebrow">RIVALS FC · DUEL PROTOCOL</span>
+   <h2>Arenaya hoş geldin.</h2>
+   <p>Rakibini seç, maçını oyna, sonucunu kanıtla. Her onaylı karşılaşma haftalık ligde ve genel rekabette yerini belirler.</p>
+   <div class="duel-howto"><div><b>01</b><span>Rakibini seç ve meydan oku.</span></div><div><b>02</b><span>Davet kabul edilince maçınızı oyna.</span></div><div><b>03</b><span>Skoru ve ekran görüntüsünü gönder.</span></div><div><b>04</b><span>Onaylanan sonuçla puanını kazan.</span></div></div>
+   <button class="duel-launch-button duel-launch-primary" onclick="openDuelRitual()"><span>⚔</span><strong>MEYDAN OKU</strong><small>YENİ BİR REKABET BAŞLAT</small></button>
   </div>
   <div id="duelJoinPanel" class="duel-join-panel">
    <h3 id="duelJoinTitle">Düello Arenasına Katıl</h3>
@@ -601,15 +615,6 @@ border-radius:30px;background:#142744;color:#fff
    <button id="duelJoinButton" class="duel-join-btn" onclick="joinDuelArena()">⚡ ARENAYA KATIL</button>
    <span id="duelJoinedBadge" class="arena-ready-badge hidden">Arenadasın · Hazır</span>
    <p id="duelJoinMessage" style="margin:12px 0 0"></p>
-  </div>
-  <div class="arena-roster">
-   <div class="arena-roster-head"><h3>⚔️ Arena Oyuncuları</h3><span id="arenaRosterCount" class="arena-roster-count">0 oyuncu</span></div>
-   <div id="arenaPlayerList"><div class="arena-empty">Arena oyuncuları yükleniyor...</div></div>
-  </div>
-  
-  <div class="duel-launch-card">
-   <div class="duel-launch-copy"><span class="duel-eyebrow">RIVALS CHALLENGE PROTOCOL</span><h2>Bir rakip. Bir maç. Bir hüküm.</h2><p>Arenaya çağrını gönder ve rekabeti başlat.</p></div>
-   <button class="duel-launch-button" onclick="openDuelRitual()"><span>⚔</span><strong>MEYDAN OKU</strong><small>ARENA RİTÜELİNİ BAŞLAT</small></button>
   </div>
   <div class="duel-create-panel" style="display:none" aria-hidden="true">
    <input id="duelOpponentSearch"><select id="duelOpponent"><option value="">Oyuncu seç</option></select>
@@ -658,7 +663,7 @@ border-radius:30px;background:#142744;color:#fff
    <button class="duel-filter" data-filter="rejected" onclick="filterMyDuels('rejected')">Reddedildi</button>
   </div>
   <div id="duelList" class="notice">Düellolar yükleniyor...</div>
-  </div><div class="arena-scene" id="arenaScene-leaderboard">
+  </div><div class="arena-scene" id="arenaScene-leaderboard" style="display:none!important">
   <h2 class="section-title" style="margin-top:25px">Düello Sıralaması</h2>
   <div class="duel-tabs" id="duelLeaderboardTabs">
    <button class="duel-tab active" data-mode="all" onclick="loadDuelLeaderboard('all')">Tüm Zamanlar</button>
@@ -1980,14 +1985,15 @@ document.addEventListener("input",function(event){
 });
 let ritualSelectedOpponent=null;let ritualPsychTag='İntikam Maçı';
 function openDuelRitual(){
+ const ritualRoot=el('duelRitual');if(ritualRoot&&ritualRoot.parentElement!==document.body)document.body.appendChild(ritualRoot);
  if(!currentUser){openModal();return;}
  if(!duelPlayers.some(p=>p.id===currentUser.id)){msg('duelMessage','Önce Düello Arenasına Katılmalısın.');return;}
- const root=el('duelRitual');root.classList.add('open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ const root=el('duelRitual');document.body.classList.add('duel-ritual-open');root.classList.add('open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  ritualSelectedOpponent=null;el('ritualPlayerSearch').value='';el('ritualChallengeNote').value='';el('ritualError').textContent='';el('ritualSuccess').classList.remove('show');el('ritualSealButton').style.display='';el('ritualCharge').classList.remove('charging');
  el('ritualMeName').textContent=currentProfile?.display_name||currentProfile?.username||'RIVALS';el('ritualMeTeam').textContent=currentProfile?.team_name||'Ev sahibi';
  renderRitualPlayers();ritualNext(1);
 }
-function closeDuelRitual(){const root=el('duelRitual');if(!root)return;root.classList.remove('open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function closeDuelRitual(){const root=el('duelRitual');if(!root)return;root.classList.remove('open');root.setAttribute('aria-hidden','true');document.body.classList.remove('duel-ritual-open');document.body.style.overflow='';}
 function renderRitualPlayers(){
  const box=el('ritualPlayerGrid');if(!box)return;const q=(el('ritualPlayerSearch').value||'').toLocaleLowerCase('tr');
  const rows=duelPlayers.filter(p=>p.id!==currentUser?.id&&(`${p.display_name||p.username} ${p.team_name||''}`).toLocaleLowerCase('tr').includes(q));
