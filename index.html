@@ -2638,6 +2638,199 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeModal();
 });
 
+/* ===== RIVALS ARENA TOURNAMENT CENTER REDESIGN ===== */
+(function(){
+ const style=document.createElement("style");
+ style.textContent=`
+ #rivalsTournamentStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+ .rt-stat{padding:17px;border:1px solid #263e5e;border-radius:14px;background:linear-gradient(145deg,#13243a,#0a1422)}
+ .rt-stat small{display:block;color:#8ca8c9;font-size:10px;letter-spacing:1px;font-weight:800}
+ .rt-stat strong{display:block;color:#f3f7ff;font-size:25px;margin-top:8px}
+ .rt-modal{display:none;position:fixed;inset:0;z-index:9999;background:#020711df;backdrop-filter:blur(9px);align-items:center;justify-content:center;padding:14px}
+ .rt-modal.open{display:flex}
+ .rt-window{width:min(760px,100%);max-height:92vh;overflow:auto;background:linear-gradient(145deg,#142640,#080f1b);border:1px solid #31547c;border-radius:20px;padding:22px;box-shadow:0 25px 90px #000b}
+ .rt-window-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+ .rt-window-head h2{font-size:22px;margin:5px 0}
+ .rt-close{background:#1b2d45;border:1px solid #385575;color:white;border-radius:10px;padding:9px 13px;font-size:18px}
+ .rt-password-box{max-width:430px}
+ .rt-password-box input{width:100%;padding:15px;border:1px solid #365477;background:#081525;color:white;border-radius:11px;font-size:17px;margin:12px 0}
+ .rt-password-note{color:#91a9c8;font-size:12px;line-height:1.6}
+ .rt-detail-title{font-size:25px;margin:8px 0}
+ .rt-detail-meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 20px}
+ .rt-detail-meta span{background:#102744;border:1px solid #294b70;padding:7px 10px;border-radius:9px;color:#b8d6fa;font-size:11px}
+ #tournamentList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ #tournamentList .tournament-card{min-width:0;transition:.2s}
+ #tournamentList .tournament-card:hover{border-color:#5797e4;transform:translateY(-2px)}
+ .rt-detail-button{width:100%;margin-top:10px;padding:12px;border:1px solid #3975b8;border-radius:10px;background:linear-gradient(100deg,#174b83,#17365c);color:white;font-weight:900;letter-spacing:.5px}
+ #tournamentAdminPanel{margin:0!important}
+ #tournamentAdminPanel .tournament-form-grid{gap:15px}
+ #tournamentAdminPanel .tournament-kicker{margin-bottom:7px}
+ @media(max-width:700px){
+  #rivalsTournamentStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .rt-stat{padding:13px}
+  .rt-stat strong{font-size:21px}
+  #tournamentList{grid-template-columns:1fr}
+  .rt-window{padding:16px}
+ }
+ `;
+ document.head.appendChild(style);
+
+ const page=document.querySelector("#tournaments .container");
+ if(!page)return;
+
+ const makeModal=(id,title,subtitle)=>{
+  const modal=document.createElement("div");
+  modal.id=id;modal.className="rt-modal";
+  modal.innerHTML=`<div class="rt-window"><div class="rt-window-head"><div><div class="tournament-kicker">RIVALS ARENA · ${subtitle}</div><h2>${title}</h2></div><button class="rt-close" type="button" aria-label="Kapat">✕</button></div><div class="rt-body"></div></div>`;
+  modal.addEventListener("click",e=>{if(e.target===modal||e.target.closest(".rt-close"))modal.classList.remove("open")});
+  document.body.appendChild(modal);
+  return modal;
+ };
+
+ const adminModal=makeModal("rtAdminModal","Yeni Turnuva Oluştur","ADMIN COMMAND");
+ const passModal=makeModal("rtPassModal","Turnuvaya Katıl","SECURE REGISTRATION");
+ const detailModal=makeModal("rtDetailModal","Turnuva Detayları","TOURNAMENT HQ");
+
+ const adminPanel=document.getElementById("tournamentAdminPanel");
+ const adminBody=adminModal.querySelector(".rt-body");
+ if(adminPanel)adminBody.appendChild(adminPanel);
+
+ const matchList=document.getElementById("matchList");
+ const matchParent=matchList?.parentElement;
+ const matchNext=matchList?.nextSibling;
+ const oldMatchHeading=matchList?.previousElementSibling;
+ if(oldMatchHeading)oldMatchHeading.style.display="none";
+ if(matchList)detailModal.querySelector(".rt-body").appendChild(matchList);
+
+ const championHeading=document.getElementById("championList")?.previousElementSibling;
+ if(championHeading)championHeading.style.display="none";
+ const championList=document.getElementById("championList");
+ if(championList)championList.style.display="none";
+
+ const hero=page.querySelector(".tournament-hero");
+ const stats=document.createElement("div");
+ stats.id="rivalsTournamentStats";
+ stats.innerHTML=`
+  <div class="rt-stat"><small>AKTİF TURNUVA</small><strong id="rtActive">—</strong></div>
+  <div class="rt-stat"><small>BEKLEYEN KANIT</small><strong id="rtPending">—</strong></div>
+  <div class="rt-stat"><small>SIRADAKİ MAÇ</small><strong id="rtNext">—</strong></div>
+  <div class="rt-stat"><small>SON ŞAMPİYON</small><strong id="rtChampion">—</strong></div>`;
+ if(hero)hero.after(stats);
+
+ function openModal(modal){modal.classList.add("open")}
+ window.toggleTournamentAdmin=function(){
+  if(currentUser?.id!==ADMIN_ID)return;
+  window.tournamentAdminOpen=true;
+  adminPanel?.classList.remove("hidden");
+  updateTournamentFormatFields();
+  openModal(adminModal);
+ };
+ window.registerTournament=function(id){
+  if(!currentUser){openModal(document.getElementById("authModal")||passModal);return}
+  if(currentProfile?.approval_status!=="approved"&&currentUser.id!==ADMIN_ID){
+   alert("Turnuvaya yalnızca onaylı Rivals üyeleri katılabilir.");return;
+  }
+  passModal.querySelector(".rt-body").innerHTML=`
+   <p class="rt-password-note">Bu organizasyona katılmak için yöneticinin paylaştığı turnuva şifresini gir.</p>
+   <label for="rtTournamentPassword">KATILIM ŞİFRESİ</label>
+   <input id="rtTournamentPassword" type="password" autocomplete="off" placeholder="Turnuva şifresi">
+   <p id="rtPasswordMessage" class="rt-password-note"></p>
+   <button class="primary" id="rtPasswordSubmit" style="width:100%;padding:14px">ŞİFREYİ DOĞRULA VE KATIL</button>`;
+  openModal(passModal);
+  const input=document.getElementById("rtTournamentPassword");
+  input.focus();
+  document.getElementById("rtPasswordSubmit").onclick=async()=>{
+   const password=input.value;
+   const message=document.getElementById("rtPasswordMessage");
+   if(!password){message.textContent="Lütfen turnuva şifresini gir.";return}
+   const btn=document.getElementById("rtPasswordSubmit");
+   btn.disabled=true;btn.textContent="KONTROL EDİLİYOR...";
+   const {error}=await db.rpc("register_for_tournament",{p_tournament_id:id,p_password:password});
+   if(error){
+    message.textContent="Katılım başarısız: "+error.message;
+    btn.disabled=false;btn.textContent="TEKRAR DENE";
+   }else{
+    message.textContent="Katılımın başarıyla tamamlandı!";
+    btn.textContent="KATILIM TAMAM";
+    setTimeout(()=>{passModal.classList.remove("open");loadTournaments()},900);
+   }
+  };
+ };
+ window.openTournamentDetail=async function(id,name){
+  detailModal.querySelector(".rt-window-head h2").textContent=name||"Turnuva Detayları";
+  detailModal.querySelector(".rt-body").insertAdjacentHTML("afterbegin",`
+   <div class="rt-detail-meta"><span>RIVALS ARENA</span><span>FİKSTÜR VE MAÇLAR</span></div>
+   <h3 class="rt-detail-title">${safe(name||"Turnuva")}</h3>
+   <p class="rt-password-note">Bu organizasyonun maçları, eşleşmeleri ve sonuçları burada görüntülenir.</p>`);
+  openModal(detailModal);
+  await loadTournamentMatches([id]);
+ };
+ const oldLoadTournaments=loadTournaments;
+ loadTournaments=async function(){
+  await oldLoadTournaments();
+  const {data:tournaments}=await db.from("tournaments").select("id,name,status,created_at").order("created_at",{ascending:false});
+  const rows=tournaments||[];
+  const active=rows.filter(t=>t.status==="active").length;
+  const activeEl=document.getElementById("rtActive");
+  if(activeEl)activeEl.textContent=active;
+  const {count:pending}=await db.from("tournament_matches").select("*",{count:"exact",head:true}).eq("status","pending_review");
+  const pendingEl=document.getElementById("rtPending");
+  if(pendingEl)pendingEl.textContent=pending??"—";
+  const {data:next}=await db.from("tournament_matches").select("id").eq("status","scheduled").order("deadline_at").limit(1);
+  const nextEl=document.getElementById("rtNext");
+  if(nextEl)nextEl.textContent=next?.length?"VAR":"—";
+  const {data:museum}=await db.from("tournament_museum").select("champion_id").order("completed_at",{ascending:false}).limit(1);
+  const champEl=document.getElementById("rtChampion");
+  if(champEl)champEl.textContent=museum?.length?"🏆":"—";
+
+  const cards=[...document.querySelectorAll("#tournamentList .tournament-card")];
+  cards.forEach((card,index)=>{
+   if(card.querySelector(".rt-detail-button"))return;
+   const tournament=rows[index];
+   if(!tournament)return;
+   const button=document.createElement("button");
+   button.className="rt-detail-button";
+   button.textContent="TURNUVA MERKEZİNİ AÇ →";
+   button.onclick=()=>openTournamentDetail(tournament.id,tournament.name);
+   card.appendChild(button);
+  });
+ };
+ const oldCreateTournament=createTournament;
+ createTournament=async function(){
+  await oldCreateTournament();
+  const message=document.getElementById("tournamentAdminMessage")?.textContent||"";
+  if(message.includes("oluşturuldu")){
+   adminModal.classList.remove("open");
+   adminPanel?.classList.add("hidden");
+   window.tournamentAdminOpen=false;
+  }
+ };
+ document.getElementById("tournamentAdminToggle")?.addEventListener("click",()=>{
+  if(currentUser?.id===ADMIN_ID)openModal(adminModal);
+ });
+ adminModal.addEventListener("click",e=>{
+  if(e.target===adminModal||e.target.closest(".rt-close")){
+   window.tournamentAdminOpen=false;
+   adminPanel?.classList.add("hidden");
+  }
+ });
+ detailModal.addEventListener("click",e=>{
+  if(e.target===detailModal||e.target.closest(".rt-close")){
+   const body=detailModal.querySelector(".rt-body");
+   body.innerHTML="";
+   if(matchList&&matchParent)matchParent.insertBefore(matchList,matchNext);
+   body.appendChild(matchList);
+  }
+ });
+ passModal.addEventListener("click",e=>{
+  if(e.target===passModal||e.target.closest(".rt-close"))passModal.classList.remove("open");
+ });
+ const oldMatchLoader=loadTournamentMatches;
+ loadTournamentMatches=async function(ids){
+  return oldMatchLoader(ids);
+ };
+})();
+
 initRivalsPanels();
 initializeApp();
 </script>
