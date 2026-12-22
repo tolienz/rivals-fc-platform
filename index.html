@@ -1726,19 +1726,6 @@ async function createTournament(){
  updateTournamentFormatFields();
  loadTournaments();
 }
-{
- if(currentUser?.id!==ADMIN_ID){msg('tournamentAdminMessage','Yönetici yetkisi gerekli.');return;}
- const name=el('tournamentName').value.trim(),season=el('tournamentSeason').value.trim(),capacity=Number(el('tournamentCapacity').value),password=el('tournamentPassword').value;
- if(name.length<3||!Number.isInteger(capacity)||capacity<2||capacity>256){msg('tournamentAdminMessage','Turnuva adı ve kontenjan bilgilerini kontrol et.');return;}
- if(password.length<4){msg('tournamentAdminMessage','Katılım şifresi en az 4 karakter olmalı.');return;}
- const starts=el('tournamentStart').value?new Date(el('tournamentStart').value).toISOString():null,deadline=el('tournamentDeadline').value?new Date(el('tournamentDeadline').value).toISOString():null;
- if(starts&&deadline&&new Date(deadline)>new Date(starts)){msg('tournamentAdminMessage','Kayıt son tarihi başlangıçtan sonra olamaz.');return;}
- msg('tournamentAdminMessage','Turnuva güvenli şekilde oluşturuluyor...');
- const {data,error}=await db.rpc('create_rivals_tournament',{p_name:name,p_season:season||null,p_capacity:capacity,p_format:'knockout',p_description:el('tournamentDescription').value.trim()||null,p_settings:getTournamentSettings(),p_starts_at:starts,p_registration_deadline:deadline,p_password:password,p_match_duration_hours:Number(el('tournamentMatchHours').value||48),p_round_gap_hours:Number(el('tournamentRoundGap').value||12)});
- if(error){msg('tournamentAdminMessage','Turnuva oluşturulamadı: '+error.message);return;}
- msg('tournamentAdminMessage','Turnuva oluşturuldu. Şifreyi yalnızca katılımcılarla paylaş.');
- ['tournamentName','tournamentSeason','tournamentDescription','tournamentStart','tournamentDeadline','tournamentPassword'].forEach(id=>el(id).value='');el('tournamentCapacity').value=16;loadTournaments();
-}
 async function toggleTournamentRegistration(id,isOpen){if(currentUser?.id!==ADMIN_ID)return;const {error}=await db.from('tournaments').update({registration_open:!isOpen}).eq('id',id);if(error)alert('Kayıt durumu değiştirilemedi: '+error.message);else loadTournaments();}
 async function startTournamentNow(id){if(currentUser?.id!==ADMIN_ID)return;if(!confirm('Kayıt süresi bittiyse katılımcılar sabitlenip rastgele fikstür oluşturulacak. Devam edilsin mi?'))return;const {data,error}=await db.rpc('start_rivals_tournament',{p_tournament_id:id});alert(error?'Fikstür oluşturulamadı: '+error.message:`Fikstür oluşturuldu. İlk turdaki maç sayısı: ${data}`);loadTournaments();}
 async function registerTournament(id){
