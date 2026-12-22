@@ -451,6 +451,24 @@ border-radius:30px;background:#142744;color:#fff
 .duel-evidence-form .evidence-submit{width:100%;margin-top:10px;padding:11px}
 @media(max-width:520px){.rivals-season-card{grid-template-columns:1fr}.rivals-countdown{justify-content:flex-start}.rivals-count-unit{flex:1}.rivals-count-unit strong{font-size:18px}.duel-evidence-form .evidence-grid{grid-template-columns:1fr 1fr}.duel-evidence-form{padding:11px}}
 
+
+/* RIVALS BROADCAST UI REFRESH */
+.duel-status-filters{display:flex;gap:6px;overflow-x:auto;padding:5px 0 10px;scrollbar-width:none}.duel-filter{flex:0 0 auto;padding:8px 11px;border:1px solid #263f60;border-radius:999px;background:#0b1727;color:#91a9c8;font-size:10px;font-weight:800;white-space:nowrap}.duel-filter.active{border-color:#438fff;background:rgba(43,116,206,.2);color:#e8f3ff}.duel-filter-hidden{display:none!important}
+
+.rivals-subnav{display:flex;gap:6px;overflow-x:auto;padding:5px;margin:12px 0 14px;border:1px solid #253f60;border-radius:11px;background:#081321;scrollbar-width:none}.rivals-subtab{flex:0 0 auto;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:#8fa8c8;font-size:10px;font-weight:850;white-space:nowrap}.rivals-subtab.active{background:linear-gradient(135deg,#1e5ca2,#16385f);color:#fff;box-shadow:0 3px 14px rgba(38,116,203,.25)}.rivals-panel-hidden{display:none!important}
+
+.arena-sticky-countdown{position:sticky;top:0;z-index:45;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;margin:12px 0 10px;border:1px solid rgba(66,145,255,.42);border-radius:14px;background:linear-gradient(110deg,rgba(5,15,31,.97),rgba(11,29,52,.97) 55%,rgba(5,15,31,.97));box-shadow:0 12px 32px rgba(0,0,0,.35);backdrop-filter:blur(18px)}
+.arena-count-brand{display:flex;align-items:center;gap:10px;min-width:0}.arena-count-brand small{display:block;font-size:8px;letter-spacing:1.7px;color:#75aefb;font-weight:900}.arena-count-brand strong{display:block;color:#f4f8ff;font-size:12px;letter-spacing:.6px;margin-top:3px;white-space:nowrap}.arena-live-pulse{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#39d5a2;box-shadow:0 0 0 5px rgba(57,213,162,.12),0 0 16px #39d5a2;animation:arenaPulse 1.6s infinite}@keyframes arenaPulse{50%{box-shadow:0 0 0 8px rgba(57,213,162,.02),0 0 22px #39d5a2}}
+.arena-count-clock{display:flex;align-items:center;gap:6px}.arena-count-clock>div{min-width:38px;text-align:center;padding:6px 5px;border-radius:8px;background:linear-gradient(180deg,#172d49,#091525);border:1px solid #2a4c73}.arena-count-clock b{display:block;color:#fff;font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(65,145,255,.55)}.arena-count-clock small{display:block;margin-top:4px;font-size:7px;letter-spacing:.8px;color:#8ea9ca}.arena-count-clock i{font-style:normal;color:#65a7ff;font-weight:900}
+.arena-module-bar{position:sticky;top:77px;z-index:40;display:flex;gap:5px;overflow-x:auto;padding:7px;margin:0 -2px 18px;border:1px solid rgba(53,83,119,.65);border-radius:12px;background:rgba(5,12,23,.94);backdrop-filter:blur(16px);scrollbar-width:none}.arena-module-tab{position:relative;flex:0 0 auto;border:0!important;background:transparent!important;color:#92a8c4!important;padding:11px 14px!important;border-radius:8px!important;font-size:12px!important;font-weight:800;white-space:nowrap}.arena-module-tab.active{color:#fff!important;background:rgba(39,111,214,.22)!important}.arena-module-tab.active:after{content:"";position:absolute;bottom:0;left:18%;right:18%;height:2px;background:#57a2ff;box-shadow:0 0 12px #368cff}.arena-scene{display:none;animation:arenaSceneIn .42s cubic-bezier(.22,1,.36,1) both}.arena-scene.active{display:block}@keyframes arenaSceneIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.arena-duel-card{position:relative;overflow:hidden;border:1px solid #263f60!important;border-radius:13px!important;background:linear-gradient(135deg,#101f34,#0a1423 72%)!important;padding:16px!important;margin:10px 0!important;box-shadow:0 9px 22px rgba(0,0,0,.16)}.arena-duel-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#54a4ff,#1b4e91)}.duel-card-top{display:flex;align-items:center;gap:11px}.duel-opponent-mark{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border:1px solid #37618e;border-radius:11px;background:linear-gradient(145deg,#1d4775,#0a1a2d);font-size:11px;font-weight:950;color:#b9d8ff}.duel-opponent-name{min-width:0;flex:1}.duel-opponent-name strong{display:block;color:#edf5ff;font-size:15px}.duel-opponent-name small{display:block;color:#7894b7;font-size:8px;letter-spacing:1.1px;margin-top:4px;font-weight:900}.duel-status{border:1px solid #355579!important;border-radius:999px!important;background:#132b47!important;color:#b9d6f6!important;padding:6px 10px!important;font-size:10px!important;font-weight:800;white-space:nowrap}
+.duel-challenge-note{margin-top:13px;padding:11px 13px;border-left:2px solid #428fff;border-radius:0 9px 9px 0;background:rgba(45,105,177,.10)}.duel-challenge-note strong{font-size:11px;color:#9fc9ff}.duel-challenge-note p{margin:5px 0 0;color:#d5e3f5;font-size:13px;line-height:1.5}
+.duel-evidence-details{margin-top:13px;border:1px solid #2a4a70;border-radius:11px;background:rgba(6,15,28,.65);overflow:hidden}.duel-evidence-details summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:12px 14px}.duel-evidence-details summary::-webkit-details-marker{display:none}.duel-evidence-details summary b{display:block;font-size:10px;letter-spacing:1px;color:#b9d9ff}.duel-evidence-details summary small{display:block;color:#819ab8;font-size:10px;margin-top:4px}.evidence-summary-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#18385e;color:#9bc7ff;font-size:19px;transition:transform .25s}.duel-evidence-details[open] .evidence-summary-icon{transform:rotate(45deg)}
+.duel-evidence-form{margin:0!important;padding:13px!important;border:0!important;border-top:1px solid #213c5d!important;border-radius:0!important;background:linear-gradient(145deg,#0b1728,#091321)!important}.evidence-result-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.evidence-step{font-size:9px;letter-spacing:1.4px;color:#6daeff;font-weight:900}.duel-evidence-form .evidence-grid{gap:8px}.duel-evidence-form label{margin:7px 0 5px;font-size:10px;letter-spacing:.3px}.duel-evidence-form input:not([type=file]){padding:10px 11px;border-radius:8px;font-size:13px}.evidence-scoreboard{display:grid;grid-template-columns:1fr 22px 1fr;align-items:end;gap:8px;margin-top:4px}.evidence-scoreboard>span{text-align:center;padding-bottom:10px;color:#6daeff;font-size:20px;font-weight:900}.evidence-scoreboard input{width:100%;text-align:center!important;font-size:20px!important;font-weight:900;font-variant-numeric:tabular-nums}.evidence-draw-hint{margin:7px 0 12px;color:#7f9ab9;font-size:10px}.evidence-drop{display:flex!important;align-items:center;gap:10px;padding:10px!important;border:1px dashed #41638a!important;border-radius:9px;background:rgba(28,64,105,.18)!important;cursor:pointer}.evidence-drop input[type=file]{max-width:150px;font-size:9px}.evidence-upload-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:8px;background:#17385d;color:#9ac7ff;font-size:19px}.evidence-drop b,.evidence-drop small{display:block}.evidence-drop b{font-size:11px;color:#dcecff}.evidence-drop small{font-size:9px;color:#7e9bbd;margin-top:3px}.duel-evidence-form .evidence-preview{max-height:180px;margin:10px auto;border:1px solid #29496e}.duel-evidence-form .evidence-submit{margin-top:12px;border-radius:9px;font-size:11px;letter-spacing:.8px;font-weight:900}.evidence-warning{color:#ff9c9c;font-size:11px;margin:8px 0}
+.rivals-insights .rivals-insight-panel{border:1px solid #243d5c;border-radius:14px;background:linear-gradient(145deg,#0e1b2d,#091321);box-shadow:0 10px 28px rgba(0,0,0,.14);padding:15px;margin:13px 0}.rivals-insights .rivals-season-card{border-color:#3c6ca1;box-shadow:inset 0 1px rgba(255,255,255,.04),0 10px 26px rgba(0,0,0,.22)}.rivals-table-scroll{overflow-x:auto;border-radius:10px}.rivals-league-table{min-width:640px;border-collapse:separate;border-spacing:0;width:100%;font-size:11px}.rivals-league-table th{background:#101f33;color:#83a9d5;font-size:9px;letter-spacing:.8px;padding:11px 8px}.rivals-league-table td{padding:11px 8px;border-bottom:1px solid #1e344e;color:#d5e3f4}.rivals-league-table tbody tr{cursor:pointer;transition:background .2s}.rivals-league-table tbody tr:hover{background:rgba(47,111,184,.12)}.rivals-rank-cell{font-weight:950;color:#9dcaff!important}.rivals-league-table tbody tr:nth-child(1) .rivals-rank-cell{color:#ffd56e!important}.rivals-league-table tbody tr:nth-child(2) .rivals-rank-cell{color:#d7e3f0!important}.rivals-league-table tbody tr:nth-child(3) .rivals-rank-cell{color:#d89a6a!important}
+@media(max-width:560px){.arena-sticky-countdown{top:0;padding:9px 10px;gap:7px;border-radius:0 0 12px 12px;margin:8px -12px 8px}.arena-count-brand{gap:7px}.arena-count-brand small{font-size:7px;letter-spacing:1px}.arena-count-brand strong{font-size:9px;max-width:105px;overflow:hidden;text-overflow:ellipsis}.arena-live-pulse{width:7px;height:7px;flex-basis:7px}.arena-count-clock{gap:3px}.arena-count-clock>div{min-width:30px;padding:5px 3px}.arena-count-clock b{font-size:14px}.arena-count-clock small{font-size:6px}.arena-count-clock i{font-size:10px}.arena-module-bar{top:61px;margin-left:-12px;margin-right:-12px;border-radius:0 0 10px 10px;padding:5px}.arena-module-tab{padding:9px 11px!important;font-size:10px!important}.duel-card-top{gap:8px}.duel-opponent-mark{width:34px;height:34px;flex-basis:34px}.duel-opponent-name strong{font-size:13px}.duel-status{font-size:9px!important;padding:5px 7px!important}.duel-evidence-form .evidence-grid{grid-template-columns:1fr 1fr}.evidence-drop{flex-wrap:wrap}.evidence-drop input[type=file]{max-width:100%;width:100%}.rivals-season-card{position:static}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -562,6 +580,10 @@ border-radius:30px;background:#142744;color:#fff
   <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
   <h1 class="page-heading">Düello Merkezi ⚔️</h1>
   <p class="page-description">Bir oyuncuya meydan oku, maçını yap ve sonucu kanıtıyla bildir.</p>
+  <div class="arena-sticky-countdown" id="arenaStickyCountdown"><div class="arena-count-brand"><span class="arena-live-pulse"></span><div><small>RIVALS WEEKLY LEAGUE</small><strong id="arenaStickySeason">HAFTALIK SEZON</strong></div></div><div class="arena-count-clock"><div><b id="stickyCdDays">0</b><small>GÜN</small></div><i>:</i><div><b id="stickyCdHours">00</b><small>SAAT</small></div><i>:</i><div><b id="stickyCdMinutes">00</b><small>DAKİKA</small></div><i>:</i><div><b id="stickyCdSeconds">00</b><small>SANİYE</small></div></div></div>
+  <div class="arena-module-bar" id="arenaModuleBar"><button class="arena-module-tab active" data-scene="overview" onclick="switchArenaScene('overview')">Genel Bakış</button><button class="arena-module-tab" data-scene="matches" onclick="switchArenaScene('matches')">Düellolarım</button><button class="arena-module-tab" data-scene="leaderboard" onclick="switchArenaScene('leaderboard')">Puan Tablosu</button><button class="arena-module-tab" data-scene="league" onclick="switchArenaScene('league')">Lig Merkezi</button></div>
+  <div class="arena-scene active" id="arenaScene-overview">
+
   <div class="stat-grid" style="margin-bottom:22px">
    <div class="stat"><strong id="myDuelPoints">0</strong><span class="muted">Düello Puanım</span></div>
    <div class="stat"><strong id="myDuelCount">0</strong><span class="muted">Düellolarım</span></div>
@@ -610,8 +632,18 @@ border-radius:30px;background:#142744;color:#fff
    <button class="primary" onclick="createDuel()">Meydan Oku ⚔️</button>
    <p id="duelMessage" class="muted" style="margin-top:12px"></p>
   </div>
+  </div><div class="arena-scene" id="arenaScene-matches">
   <h2 class="section-title" style="margin-top:25px">Düellolarım</h2>
+  <div class="duel-status-filters" id="duelStatusFilters">
+   <button class="duel-filter active" data-filter="all" onclick="filterMyDuels('all')">Tümü</button>
+   <button class="duel-filter" data-filter="pending" onclick="filterMyDuels('pending')">Yanıt bekleyen</button>
+   <button class="duel-filter" data-filter="accepted" onclick="filterMyDuels('accepted')">Oynanabilir</button>
+   <button class="duel-filter" data-filter="under_review" onclick="filterMyDuels('under_review')">Kanıt bekleyen</button>
+   <button class="duel-filter" data-filter="completed" onclick="filterMyDuels('completed')">Tamamlandı</button>
+   <button class="duel-filter" data-filter="rejected" onclick="filterMyDuels('rejected')">Reddedildi</button>
+  </div>
   <div id="duelList" class="notice">Düellolar yükleniyor...</div>
+  </div><div class="arena-scene" id="arenaScene-leaderboard">
   <h2 class="section-title" style="margin-top:25px">Düello Sıralaması</h2>
   <div class="duel-tabs" id="duelLeaderboardTabs">
    <button class="duel-tab active" data-mode="all" onclick="loadDuelLeaderboard('all')">Tüm Zamanlar</button>
@@ -620,12 +652,19 @@ border-radius:30px;background:#142744;color:#fff
   </div>
   <div id="duelLeaderboard" class="notice">Sıralama yükleniyor...</div>
 
+  </div><div class="arena-scene" id="arenaScene-league">
   <section class="rivals-insights" id="rivalsInsights">
    <div class="rivals-section-head">
     <div><span class="rivals-kicker">ARENA VERİLERİ</span><h2 class="section-title">Rivals Lig Merkezi</h2></div>
     <button class="secondary rivals-refresh" onclick="loadRivalsDashboard()">↻ Yenile</button>
    </div>
    <p class="muted">Yalnızca admin tarafından onaylanan maçlar lig ve istatistiklere yansır.</p>
+   <div class="rivals-subnav" id="rivalsSubnav">
+    <button class="rivals-subtab active" onclick="switchRivalsPanel('weekly')">Haftalık Lig</button>
+    <button class="rivals-subtab" onclick="switchRivalsPanel('general')">Genel Lig</button>
+    <button class="rivals-subtab" onclick="switchRivalsPanel('h2h')">Bire Bir</button>
+    <button class="rivals-subtab" onclick="switchRivalsPanel('records')">Rekorlar & Bülten</button>
+   </div>
 
    <div class="rivals-season-card">
     <div><span class="rivals-season-kicker">AKTİF HAFTALIK SEZON</span><div class="rivals-season-title" id="rivalsSeasonTitle">Haftalık Lig</div><div class="rivals-season-sub" id="rivalsSeasonDates">Pazartesi 00.00 – Pazar 23.59 · Türkiye saati</div></div>
@@ -1493,6 +1532,30 @@ async function loadDuelPlayers(){
  }
 }
 
+function initRivalsPanels(){
+ const root=el("rivalsInsights");if(!root)return;
+ const weekly=[root.querySelector(".rivals-season-card"),root.querySelector(".rivals-insight-panel")].filter(Boolean);
+ const panels={
+  weekly,
+  general:[...root.querySelectorAll(".rivals-insight-panel")].filter((x,i)=>i===1),
+  h2h:[root.querySelector(".rivals-insight-grid > .rivals-insight-panel")].filter(Boolean),
+  records:[root.querySelector(".rivals-insight-grid > .rivals-insight-panel:nth-child(2)"),root.querySelector(".rivals-insight-panel:last-child")].filter(Boolean)
+ };
+ Object.entries(panels).forEach(([key,nodes])=>nodes.forEach(node=>node.dataset.rivalsPanel=key));
+ switchRivalsPanel("weekly");
+}
+function switchRivalsPanel(panel){
+ document.querySelectorAll("[data-rivals-panel]").forEach(node=>node.classList.toggle("rivals-panel-hidden",node.dataset.rivalsPanel!==panel));
+ document.querySelectorAll(".rivals-subtab").forEach((button,index)=>button.classList.toggle("active",["weekly","general","h2h","records"][index]===panel));
+}
+function filterMyDuels(status){
+ document.querySelectorAll("#duelStatusFilters .duel-filter").forEach(button=>button.classList.toggle("active",button.dataset.filter===status));
+ document.querySelectorAll("#duelList [data-duel-status]").forEach(card=>card.classList.toggle("duel-filter-hidden",status!=="all"&&card.dataset.duelStatus!==status));
+}
+function switchArenaScene(scene){
+ document.querySelectorAll(".arena-scene").forEach(x=>x.classList.toggle("active",x.id==="arenaScene-"+scene));
+ document.querySelectorAll(".arena-module-tab").forEach(x=>x.classList.toggle("active",x.dataset.scene===scene));
+}
 function duelStatusLabel(status){
  const labels={pending:"Yanıt bekleniyor",accepted:"Maç oynanabilir",under_review:"Admin incelemesinde",completed:"Tamamlandı",rejected:"Reddedildi"};
  return labels[status]||status||"Bilinmiyor";
@@ -1548,23 +1611,22 @@ async function loadDuels(){
      <button class="primary" onclick="respondDuel('${d.id}','accept')">Kabul Et</button>
      <button class="secondary danger" onclick="respondDuel('${d.id}','reject')">Reddet</button></div>`;
    }else if(d.status==="accepted"){
-    actions=`<div class="duel-evidence-form">
-     <div class="row-between"><strong>Maç sonucunu bildir</strong><span class="duel-status">Admin onaylı</span></div>
-     <p class="muted" style="font-size:11px;margin:5px 0 9px">Kazananın bilgilerini ve maç ekran görüntüsünü ekle.</p>
-     ${evidence?.review_status==="rejected"?'<p style="color:#ff8585;font-size:11px;margin:6px 0">Önceki kanıt reddedildi. Yeni kanıt gönderebilirsin.</p>':""}
-     <div class="evidence-grid"><div class="evidence-field"><label>Kazanan takım</label><input id="winnerTeam-${d.id}" placeholder="Takım adı"></div><div class="evidence-field"><label>Rakip takım</label><input id="opponentTeam-${d.id}" placeholder="Takım adı"></div></div>
-     <div class="evidence-grid"><div class="evidence-field"><label>Kazanan skor</label><input id="winnerScore-${d.id}" type="number" min="1" step="1" placeholder="3"></div><div class="evidence-field"><label>Rakip skor</label><input id="opponentScore-${d.id}" type="number" min="0" step="1" placeholder="1"></div></div>
-     <label>Maç ekran görüntüsü</label><div class="evidence-file"><input id="duelFile-${d.id}" type="file" accept="image/*" onchange="previewDuelEvidence('${d.id}')"></div><img id="duelPreview-${d.id}" class="evidence-preview" alt="Maç ekran görüntüsü ön izlemesi">
-     <button class="primary evidence-submit" onclick="submitDuelEvidence('${d.id}')">KANITI GÖNDER</button>
-     </div>`;
+    actions=`<details class="duel-evidence-details"><summary><span><b>MAÇ SONUCUNU BİLDİR</b><small>Skorunu ve maç kanıtını gönder</small></span><span class="evidence-summary-icon">＋</span></summary>
+     <div class="duel-evidence-form"><div class="evidence-result-head"><span class="evidence-step">SONUÇ BİLDİRİMİ</span><span class="duel-status">Admin onaylı</span></div>
+      ${evidence?.review_status==="rejected"?'<p class="evidence-warning">Önceki kanıt reddedildi. Yeni kanıt gönderebilirsin.</p>':""}
+      <div class="evidence-grid"><div class="evidence-field"><label>Senin takımın</label><input id="winnerTeam-${d.id}" placeholder="Takım adı"></div><div class="evidence-field"><label>Rakip takım</label><input id="opponentTeam-${d.id}" placeholder="Takım adı"></div></div>
+      <div class="evidence-scoreboard"><div><label>Senin skorun</label><input id="winnerScore-${d.id}" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div><span>:</span><div><label>Rakip skoru</label><input id="opponentScore-${d.id}" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></div></div>
+      <p class="evidence-draw-hint">Eşit skor girersen sonuç beraberlik olarak değerlendirilir.</p>
+      <label class="evidence-upload-label">MAÇ EKRAN GÖRÜNTÜSÜ</label><label class="evidence-file evidence-drop" for="duelFile-${d.id}"><span class="evidence-upload-icon">＋</span><span><b>Görsel seç</b><small>PNG veya JPG · En fazla 8 MB</small></span><input id="duelFile-${d.id}" type="file" accept="image/*" onchange="previewDuelEvidence('${d.id}')"></label><img id="duelPreview-${d.id}" class="evidence-preview" alt="Maç ekran görüntüsü ön izlemesi">
+      <button class="primary evidence-submit" onclick="submitDuelEvidence('${d.id}')">SONUCU GÖNDER</button></div></details>`;
    }else if(d.status==="under_review"){
     actions='<p class="muted" style="margin-top:10px">Kanıt admin incelemesinde. Onaylandığında puan otomatik işlenecek.</p>';
    }else if(d.status==="completed"){
     actions='<p style="color:#48d49a;margin-top:10px">Maç tamamlandı ve sonucu onaylandı.</p>';
    }
 
-   return `<div class="duel-card">
-    <div class="row-between"><strong>${safe(opponentName)}</strong><span class="duel-status">${safe(duelStatusLabel(d.status))}</span></div>
+   return `<div class="duel-card arena-duel-card" data-duel-status="${safe(d.status)}">
+    <div class="duel-card-top"><div class="duel-opponent-mark">VS</div><div class="duel-opponent-name"><strong>${safe(opponentName)}</strong><small>${isChallenger?"MEYDAN OKUDUN":"SANA MEYDAN OKUDU"}</small></div><span class="duel-status">${safe(duelStatusLabel(d.status))}</span></div>
     <p class="muted" style="margin-top:6px">${isChallenger?"Sen meydan okudun":"Sana meydan okudu"} · ${d.reward_type==="bonus"?"Bonus Düello · 5 puan":"Klasik Düello · 3 puan"}</p>
    ${d.challenge_note?`<div class="duel-challenge-note"><strong>⚔️ Rakibinin mesajı:</strong><p>${safe(d.challenge_note)}</p></div>`:""}
     ${actions}
@@ -1600,9 +1662,11 @@ function updateRivalsCountdown(){
  const b=getIstanbulWeekBounds();const diff=Math.max(0,b.end.getTime()-Date.now());
  const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
  if(el("rivalsCdDays")){el("rivalsCdDays").textContent=days;el("rivalsCdHours").textContent=String(hours).padStart(2,"0");el("rivalsCdMinutes").textContent=String(minutes).padStart(2,"0");el("rivalsCdSeconds").textContent=String(seconds).padStart(2,"0");}
+ if(el("stickyCdDays")){el("stickyCdDays").textContent=days;el("stickyCdHours").textContent=String(hours).padStart(2,"0");el("stickyCdMinutes").textContent=String(minutes).padStart(2,"0");el("stickyCdSeconds").textContent=String(seconds).padStart(2,"0");}
  const start=b.localStart,end=b.localEnd;
  const fmt=d=>new Intl.DateTimeFormat("tr-TR",{timeZone:"UTC",day:"2-digit",month:"long"}).format(d);
  if(el("rivalsSeasonTitle"))el("rivalsSeasonTitle").textContent="Haftalık Lig · "+fmt(start);
+ if(el("arenaStickySeason"))el("arenaStickySeason").textContent="HAFTALIK SEZON · "+fmt(start).toLocaleUpperCase("tr-TR");
  if(el("rivalsSeasonDates"))el("rivalsSeasonDates").textContent=fmt(start)+" Pazartesi 00.00 – "+fmt(new Date(end.getTime()-86400000))+" Pazar 23.59 · Türkiye saati";
 }
 function previewDuelEvidence(duelId){
@@ -1629,8 +1693,8 @@ async function submitDuelEvidence(duelId){
   alert("Yalnızca görsel dosyası yükleyebilirsin. Dosya en fazla 8 MB olmalı.");
   return;
  }
- if(!Number.isInteger(winnerScore)||!Number.isInteger(opponentScore)||winnerScore<=opponentScore||opponentScore<0){
-  alert("Kazanan skoru rakibin skorundan büyük olmalı.");
+ if(!Number.isInteger(winnerScore)||!Number.isInteger(opponentScore)||winnerScore<0||opponentScore<0){
+  alert("Skorlar sıfır veya daha büyük tam sayı olmalı.");
   return;
  }
 
@@ -1643,19 +1707,22 @@ async function submitDuelEvidence(duelId){
   const {error:uploadError}=await db.storage.from("duel-evidence").upload(path,file,{upsert:false,contentType:file.type});
   if(uploadError)throw uploadError;
 
-  const {error}=await db.rpc("submit_duel_result",{
-   p_duel_id:duelId,
-   p_image_path:path,
-   p_winner_team_name:winnerTeam,
-   p_opponent_team_name:opponentTeam,
-   p_winner_score:winnerScore,
-   p_opponent_score:opponentScore
-  });
+  const isDraw=winnerScore===opponentScore;
+  const rpcName=isDraw?"submit_duel_draw_result":"submit_duel_result";
+  const myTeam=winnerTeam,otherTeam=opponentTeam,myScore=winnerScore,otherScore=opponentScore;
+  const rpcArgs=isDraw?{p_duel_id:duelId,p_image_path:path,p_my_team_name:myTeam,p_opponent_team_name:otherTeam,p_my_score:myScore,p_opponent_score:otherScore}:{
+   p_duel_id:duelId,p_image_path:path,
+   p_winner_team_name:myScore>otherScore?myTeam:otherTeam,
+   p_opponent_team_name:myScore>otherScore?otherTeam:myTeam,
+   p_winner_score:Math.max(myScore,otherScore),
+   p_opponent_score:Math.min(myScore,otherScore)
+  };
+  const {error}=await db.rpc(rpcName,rpcArgs);
   if(error){
    await db.storage.from("duel-evidence").remove([path]);
    throw error;
   }
-  alert("Kanıt gönderildi. Admin onayından sonra puanın işlenecek.");
+  alert(isDraw?"Beraberlik sonucu gönderildi. Admin onayından sonra iki oyuncuya da ligde 1 puan yazılacak.":"Kanıt gönderildi. Admin onayından sonra puanın işlenecek.");
   await loadDuels();
  }catch(error){
   alert("Kanıt gönderilemedi: "+error.message);
@@ -1707,13 +1774,13 @@ function renderRivalsFeed(rows){
  if(!box)return;
  if(!rows?.length){box.innerHTML='<div class="rivals-match-empty">Henüz onaylanmış maç bulunmuyor.</div>';return;}
  box.innerHTML=rows.map(m=>{
-  const winner=m.winner_username||"Kazanan";
-  const winnerIsChallenger=m.winner_player_id===m.challenger_id;
-  const loser=winnerIsChallenger?(m.opponent_username||"Rakip"):(m.challenger_username||"Rakip");
-  const winnerTeam=m.winner_team_name||"Takım bilgisi yok";
-  const loserTeam=m.opponent_team_name||"Takım bilgisi yok";
+  const isDraw=m.result_type==="draw";
+  const left=isDraw?(m.challenger_username||"Oyuncu"):(m.winner_username||"Kazanan");
+  const right=isDraw?(m.opponent_username||"Rakip"):(m.winner_player_id===m.challenger_id?(m.opponent_username||"Rakip"):(m.challenger_username||"Rakip"));
+  const leftTeam=m.winner_team_name||"Takım bilgisi yok";
+  const rightTeam=m.opponent_team_name||"Takım bilgisi yok";
   const date=rivalsDate(m.match_at);
-  return '<div class="rivals-match-row"><div class="rivals-match-side"><strong>'+safe(winner)+'</strong><small>'+safe(winnerTeam)+'</small></div><div><div class="rivals-match-score">'+Number(m.winner_score||0)+' - '+Number(m.opponent_score||0)+'</div><small class="rivals-match-date">'+safe(date)+'</small></div><div class="rivals-match-side right"><strong>'+safe(loser)+'</strong><small>'+safe(loserTeam)+'</small></div></div>';
+  return '<div class="rivals-match-row"><div class="rivals-match-side"><strong>'+safe(left)+'</strong><small>'+safe(leftTeam)+'</small></div><div><div class="rivals-match-score">'+Number(m.winner_score||0)+' - '+Number(m.opponent_score||0)+'</div><small class="rivals-match-date">'+(isDraw?'<b class="rivals-draw-label">BERABERLİK</b> · ':'')+safe(date)+'</small></div><div class="rivals-match-side right"><strong>'+safe(right)+'</strong><small>'+safe(rightTeam)+'</small></div></div>';
  }).join("");
 }
 function renderRivalsRecords(league,feed){
@@ -1761,7 +1828,7 @@ async function loadRivalsH2H(){
  if(!box)return;
  if(!a||!b||a===b){box.innerHTML='<div class="arena-empty">Farklı iki oyuncu seçerek karşılaştırmayı görüntüle.</div>';return;}
  box.textContent="Karşılaştırma yükleniyor...";
- const {data,error}=await db.rpc("get_rivals_h2h",{p_player_a:a,p_player_b:b});
+ const {data,error}=await db.rpc("get_rivals_h2h_v2",{p_player_a:a,p_player_b:b});
  if(error){box.textContent="Karşılaştırma yüklenemedi: "+error.message;return;}
  const h=Array.isArray(data)?data[0]:data;
  if(!h){box.textContent="Bu iki oyuncu için henüz karşılaşma verisi yok.";return;}
@@ -1777,9 +1844,9 @@ async function loadRivalsDashboard(){
  if(leagueBox)leagueBox.textContent="Lig tablosu yükleniyor...";
  if(feedBox)feedBox.textContent="Maçlar yükleniyor...";
  const [leagueResult,feedResult,weeklyResult,archiveResult]=await Promise.all([
-  db.rpc("get_rivals_league_table",{p_period:"all"}),
-  db.rpc("get_rivals_match_feed",{p_limit:50,p_offset:0}),
-  db.rpc("get_rivals_weekly_league"),
+  db.rpc("get_rivals_league_table_v2",{p_period:"all"}),
+  db.rpc("get_rivals_match_feed_v2",{p_limit:50,p_offset:0}),
+  db.rpc("get_rivals_league_table_v2",{p_period:"week"}),
   db.rpc("get_rivals_season_archive",{p_limit:8})
  ]);
  const weeklyBox=el("rivalsWeeklyLeagueTable"),archiveBox=el("rivalsSeasonArchive");
@@ -1833,11 +1900,12 @@ async function loadDuelAdminEvidence(){
   const imageUrl=signed.data?.signedUrl||"";
   const card=document.createElement("div");
   card.className="duel-admin-card";
-  card.innerHTML=`<strong>${safe(profile?.display_name||profile?.username||"Kazanan oyuncu")}</strong>
-   <p class="muted">${safe(ev.winner_team_name)} ${ev.winner_score} - ${ev.opponent_score} ${safe(ev.opponent_team_name)}</p>
+  const isDraw=ev.result_type==="draw";
+  card.innerHTML=`<strong>${isDraw?"Beraberlik sonucu":safe(profile?.display_name||profile?.username||"Kazanan oyuncu")}</strong>
+   <p class="muted">${safe(isDraw?ev.my_team_name:ev.winner_team_name)} ${isDraw?ev.my_score:ev.winner_score} - ${isDraw?ev.opponent_score_new:ev.opponent_score} ${safe(ev.opponent_team_name)}</p>
    ${imageUrl?`<a href="${safe(imageUrl)}" target="_blank" rel="noopener">Kanıt görselini aç</a>`:"<p class='muted'>Görsel bağlantısı alınamadı.</p>"}
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-    <button class="primary" onclick="reviewDuelEvidence('${ev.id}','approve')">Onayla ve Puanı Ver</button>
+    <button class="primary" onclick="reviewDuelEvidence('${ev.id}','approve')">${isDraw?"Beraberliği Onayla":"Onayla ve Puanı Ver"}</button>
     <button class="secondary danger" onclick="reviewDuelEvidence('${ev.id}','reject')">Reddet</button>
    </div>`;
   if(imageUrl){
@@ -1850,7 +1918,11 @@ async function loadDuelAdminEvidence(){
 }
 
 async function reviewDuelEvidence(evidenceId,action){
- const fn=action==="approve"?"approve_duel_evidence":"reject_duel_evidence";
+ let fn=action==="approve"?"approve_duel_evidence":"reject_duel_evidence";
+ if(action==="approve"){
+  const {data:ev}=await db.from("duel_evidence").select("result_type").eq("id",evidenceId).maybeSingle();
+  if(ev?.result_type==="draw")fn="approve_duel_draw_evidence";
+ }
  const {error}=await db.rpc(fn,{p_evidence_id:evidenceId});
  if(error){
   alert("İşlem başarısız: "+error.message);
@@ -2254,6 +2326,7 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeModal();
 });
 
+initRivalsPanels();
 initializeApp();
 </script>
 </body>
