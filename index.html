@@ -553,6 +553,10 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
 
 
 .quiz-result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:20px auto}.quiz-result-stats>div{padding:13px;border:1px solid #29476b;border-radius:12px;background:#0b1829}.quiz-result-stats strong{display:block;font-size:25px;color:#dceaff}.quiz-result-stats small{font-size:9px;letter-spacing:1px;color:#8faaca}@media(max-width:520px){.quiz-result-stats{gap:6px}.quiz-result-stats>div{padding:10px 5px}.quiz-result-stats strong{font-size:21px}}
+
+/* Tournament engine v1 */
+.tournament-match{border:1px solid #2b4567;background:linear-gradient(145deg,#12243b,#091321);border-radius:15px;padding:16px;margin:12px 0}.tournament-match-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.tournament-match-players{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:14px 0}.tournament-match-player{padding:12px;border:1px solid #29415f;border-radius:10px;background:#091525}.tournament-match-player:last-child{text-align:right}.tournament-score-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tournament-score-grid input,.tournament-match input[type=file]{width:100%;padding:10px;border:1px solid #314a6b;background:#091525;color:#fff;border-radius:9px}.tournament-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tournament-review-actions button{flex:1}.tournament-evidence{display:block;margin:10px 0;color:#8fc3ff;font-size:12px}@media(max-width:620px){.tournament-match{padding:12px}.tournament-match-players{gap:5px}.tournament-match-player{padding:8px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -625,9 +629,12 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
     <div><label>Sezon / organizasyon etiketi</label><input id="tournamentSeason" maxlength="50" placeholder="Örn. Season 1"></div>
     <div><label>Katılımcı kapasitesi</label><input id="tournamentCapacity" type="number" min="2" max="256" value="16"></div>
     <div><label>Turnuva formatı</label><select id="tournamentFormat" onchange="updateTournamentFormatFields()"><option value="league">Lig Usulü</option><option value="groups">Grup Usulü</option><option value="knockout">Eleme Usulü</option><option value="hybrid">Grup + Eleme</option></select></div>
-    <div><label>Maç düzeni</label><select id="tournamentLegs"><option value="single">Tek maç</option><option value="double">Çift maç (rövanşlı)</option></select></div>
+    <div><label>Maç düzeni</label><select id="tournamentLegs"><option value="single">Tek maç</option></select></div>
     <div><label>Başlangıç tarihi</label><input id="tournamentStart" type="datetime-local"></div>
     <div><label>Kayıt son tarihi</label><input id="tournamentDeadline" type="datetime-local"></div>
+    <div><label>Turnuva katılım şifresi</label><input id="tournamentPassword" type="password" minlength="4" placeholder="Oyunculara iletilecek şifre"></div>
+    <div><label>Her maç için süre (saat)</label><input id="tournamentMatchHours" type="number" min="1" max="720" value="48"></div>
+    <div><label>Turlar arası bekleme (saat)</label><input id="tournamentRoundGap" type="number" min="0" max="168" value="12"></div>
     <div class="wide"><div id="tournamentFormatFields" class="tournament-format-panel"></div></div>
     <div class="wide"><label>Turnuva açıklaması / kurallar</label><textarea id="tournamentDescription" rows="3" maxlength="1200" placeholder="Katılım şartları, maç ayarları ve özel kurallar..."></textarea></div>
    </div>
@@ -635,7 +642,8 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
   </div>
   <div class="tournament-card-top" style="margin:24px 0 14px"><div><div class="tournament-kicker">ACTIVE & UPCOMING</div><h2 class="section-title" style="margin:8px 0">Organizasyonlar</h2></div><button id="tournamentAdminToggle" class="secondary hidden" onclick="toggleTournamentAdmin()">＋ Yeni Turnuva</button></div>
   <div id="tournamentList" class="cards"><div class="notice">Turnuvalar yükleniyor...</div></div>
-  <h2 class="section-title" style="margin-top:32px">Maç Takvimi</h2><div id="matchList" class="notice">Maçlar yükleniyor...</div>
+  <h2 class="section-title" style="margin-top:32px">Turnuva Fikstürü ve Maçlar</h2><div id="matchList" class="notice">Maçlar yükleniyor...</div>
+  <div id="tournamentReviewPanel" class="tournament-admin hidden"><div class="tournament-kicker">ADMIN REVIEW · MATCH CONTROL</div><h2 style="margin:8px 0">Bekleyen Turnuva Sonuçları</h2><div id="tournamentReviewList" class="notice">Bekleyen kanıtlar yükleniyor...</div></div>
   <h2 class="section-title" style="margin-top:32px">Turnuva Şampiyonları</h2><div id="championList" class="notice">Şampiyon bilgileri burada gösterilecek.</div>
  </section>
 </div>
@@ -1517,71 +1525,104 @@ async function loadTournaments(){
  const isAdmin=!!currentUser&&currentUser.id===ADMIN_ID;
  el("tournamentAdminToggle")?.classList.toggle("hidden",!isAdmin);
  el("tournamentAdminPanel")?.classList.toggle("hidden",!isAdmin||!window.tournamentAdminOpen);
+ el("tournamentReviewPanel")?.classList.toggle("hidden",!isAdmin);
  if(isAdmin)updateTournamentFormatFields();
  const {data,error}=await db.from("tournaments").select("*").order("created_at",{ascending:false});
  if(error){box.innerHTML='<div class="notice">Turnuvalar yüklenemedi: '+safe(error.message)+'</div>';return;}
- const tournaments=data||[];
- let regs=[];
+ const tournaments=data||[];let regs=[];
  if(tournaments.length){const rr=await db.rpc("get_tournament_registration_counts",{p_tournament_ids:tournaments.map(t=>t.id)});if(!rr.error)regs=rr.data||[];}
- if(!tournaments.length){box.innerHTML='<div class="notice">Henüz turnuva oluşturulmadı. Yeni organizasyonlar burada görünecek.</div>';}
- else{
-  box.innerHTML=tournaments.map(t=>{
-   const counts=regs.find(r=>r.tournament_id===t.id)||{},approved=Number(counts.approved_count||0),pending=Number(counts.pending_count||0);
-   const cap=Math.max(2,Number(t.participant_limit||16)),reserved=approved+pending,pct=Math.min(100,reserved/cap*100),deadlinePassed=!!t.registration_deadline&&new Date(t.registration_deadline)<new Date(),open=t.registration_open!==false&&!deadlinePassed&&t.status!=="completed"&&t.status!=="finished";
-   const formatNames={league:"Lig Usulü",groups:"Grup Usulü",knockout:"Eleme Usulü",hybrid:"Grup + Eleme"};
-   const cfg=t.settings||{};const details=t.description||"Organizasyon detayları ve maç kuralları turnuva yönetimi tarafından duyurulacaktır.";
-   return `<article class="tournament-card"><div class="tournament-card-top"><span class="tournament-chip">${safe(formatNames[t.format]||"Özel Format")}</span><span class="tournament-chip" style="${open?'':'background:#40202a;border-color:#75404b;color:#ffc0c7'}">${open?'KAYITLAR AÇIK':'KAYITLAR KAPALI'}</span></div><h3>${safe(t.name||"Rivals Turnuvası")}</h3><p class="muted" style="font-size:12px;line-height:1.6">${safe(details)}</p><div class="tournament-stats"><div class="tournament-stat"><strong>${reserved}/${cap}</strong><small>YER AYRILDI</small></div><div class="tournament-stat"><strong>${pending}</strong><small>BEKLEYEN</small></div><div class="tournament-stat"><strong>${safe(t.season||"—")}</strong><small>SEZON</small></div></div><div class="tournament-progress"><span style="width:${pct}%"></span></div><p class="muted" style="font-size:11px">${safe(t.starts_at?rivalsDate(t.starts_at):"Başlangıç tarihi açıklanmadı")} · ${safe(t.registration_deadline?"Kayıt sonu: "+rivalsDate(t.registration_deadline):"Kayıt tarihi belirtilmedi")} · ${safe(cfg.legs==="double"?"Çift maç":"Tek maç")}</p><div class="tournament-actions">${open?`<button class="primary" ${reserved>=cap?'disabled':''} onclick="registerTournament('${safe(t.id)}')">${reserved>=cap?'KONTENJAN DOLDU':'KATILIM TALEBİ'}</button>`:'<button class="secondary" disabled>BAŞVURU KAPALI</button>'}${isAdmin?`<button class="secondary" onclick="toggleTournamentRegistration('${safe(t.id)}',${open})">${open?'Kayıtları Kapat':'Kayıtları Aç'}</button>`:''}</div></article>`;
-  }).join("");
+ if(!tournaments.length)box.innerHTML='<div class="notice">Henüz turnuva oluşturulmadı.</div>';
+ else box.innerHTML=tournaments.map(t=>{
+  const c=regs.find(r=>r.tournament_id===t.id)||{},reserved=Number(c.reserved_count||0),pending=Number(c.pending_count||0),cap=Number(t.participant_limit||16),deadlinePassed=!!t.registration_deadline&&new Date(t.registration_deadline)<=new Date(),open=t.registration_open!==false&&!deadlinePassed&&t.status==='open';
+  const names={league:'Lig Usulü',groups:'Grup Usulü',knockout:'Eleme Usulü',hybrid:'Grup + Eleme'};
+  const status=t.status==='active'?'TURNUVA DEVAM EDİYOR':t.status==='completed'?'TAMAMLANDI':open?'KAYITLAR AÇIK':'KAYITLAR KAPALI';
+  return `<article class="tournament-card"><div class="tournament-card-top"><span class="tournament-chip">${safe(names[t.format]||'Turnuva')}</span><span class="tournament-chip">${status}</span></div><h3>${safe(t.name)}</h3><p class="muted" style="font-size:12px;line-height:1.6">${safe(t.description||'Rivals Arena resmi turnuvası.')}</p><div class="tournament-stats"><div class="tournament-stat"><strong>${reserved}/${cap}</strong><small>KAYITLI</small></div><div class="tournament-stat"><strong>${pending}</strong><small>BEKLEYEN</small></div><div class="tournament-stat"><strong>${safe(t.season||'—')}</strong><small>SEZON</small></div></div><p class="muted" style="font-size:11px">${safe(t.registration_deadline?'Kayıt sonu: '+rivalsDate(t.registration_deadline):'Kayıt tarihi belirtilmedi')} · Maç süresi: ${Number(t.match_duration_hours||48)} saat</p><div class="tournament-actions">${open?`<button class="primary" ${reserved>=cap?'disabled':''} onclick="registerTournament('${t.id}')">${reserved>=cap?'KONTENJAN DOLDU':'ŞİFREYLE KATIL'}</button>`:''}${isAdmin&&t.status==='open'?`<button class="secondary" onclick="startTournamentNow('${t.id}')">FİKSTÜRÜ OLUŞTUR</button>`:''}${isAdmin?`<button class="secondary" onclick="toggleTournamentRegistration('${t.id}',${t.registration_open!==false})">${t.registration_open===false?'Kayıtları Aç':'Kayıtları Kapat'}</button>`:''}</div></article>`;
+ }).join('');
+ await loadTournamentMatches(tournaments.map(t=>t.id));
+ if(isAdmin)await loadTournamentReviews();
+ const {data:champions,error:champErr}=await db.from('tournament_museum').select('tournament_id,champion_id,finalist_id,champion_score,completed_at').order('completed_at',{ascending:false}).limit(20);
+ if(el('championList')){
+  if(champErr)el('championList').textContent='Şampiyon arşivi yüklenemedi.';
+  else if(!champions?.length)el('championList').textContent='Henüz tamamlanmış turnuva yok.';
+  else{
+   const ids=[...new Set(champions.flatMap(x=>[x.champion_id,x.finalist_id]).filter(Boolean))];
+   const {data:ps}=await db.from('profiles').select('id,username,display_name,team_name').in('id',ids);
+   const {data:ts}=await db.from('tournaments').select('id,name,season').in('id',champions.map(x=>x.tournament_id));
+   el('championList').innerHTML=champions.map(x=>{const p=ps?.find(y=>y.id===x.champion_id),t=ts?.find(y=>y.id===x.tournament_id);return `<div class="rivals-archive-row"><span><strong>🏆 ${safe(t?.name||'Turnuva')}</strong><br><small class="muted">Şampiyon: ${safe(p?.display_name||p?.username||'Oyuncu')} · ${safe(t?.season||'')}</small></span><span class="tournament-chip">${safe(x.champion_score||'ŞAMPİYON')}</span></div>`}).join('');
+  }
  }
- const {data:matches,error:matchError}=await db.from("matches").select("*").order("created_at",{ascending:false}).limit(40);
- if(matchError){el("matchList").textContent="Maç takvimi yüklenemedi.";}
- else el("matchList").innerHTML=matches?.length?matches.map(m=>`<p style="padding:10px;border-bottom:1px solid #263d5e">${safe(m.round_name||"Maç")} · ${safe(m.status||"Planlandı")}${m.home_score!==null?` · ${m.home_score} - ${m.away_score}`:""}</p>`).join(""):'Henüz planlanmış maç bulunmuyor.';
- const {data:champions,error:champErr}=await db.from("tournaments").select("id,name,season,status").in("status",["completed","finished","closed"]).order("created_at",{ascending:false}).limit(12);
- if(el("championList"))el("championList").innerHTML=champErr?'<span class="muted">Şampiyon arşivi henüz hazır değil.</span>':champions?.length?champions.map(t=>`<div class="rivals-archive-row"><span><strong>${safe(t.name)}</strong><br><small class="muted">${safe(t.season||"Sezon bilgisi yok")}</small></span><span class="tournament-chip">TAMAMLANDI</span></div>`).join(""):'Henüz tamamlanmış turnuva yok.';
 }
 window.tournamentAdminOpen=false;
-function toggleTournamentAdmin(){if(currentUser?.id!==ADMIN_ID)return;window.tournamentAdminOpen=!window.tournamentAdminOpen;el("tournamentAdminPanel").classList.toggle("hidden",!window.tournamentAdminOpen);if(window.tournamentAdminOpen)updateTournamentFormatFields();}
+function toggleTournamentAdmin(){if(currentUser?.id!==ADMIN_ID)return;window.tournamentAdminOpen=!window.tournamentAdminOpen;el('tournamentAdminPanel').classList.toggle('hidden',!window.tournamentAdminOpen);if(window.tournamentAdminOpen)updateTournamentFormatFields();}
 function updateTournamentFormatFields(){
- const f=el("tournamentFormat"),box=el("tournamentFormatFields");if(!f||!box)return;
- const format=f.value;
- if(format==="league")box.innerHTML='<p><strong>Lig usulü:</strong> Katılımcılar tek bir lig tablosunda yer alır. Her oyuncu diğer tüm oyuncularla belirlenen maç düzeninde karşılaşır. Sıralama puan, averaj ve atılan gole göre belirlenir.</p><label>Lig sistemi</label><select id="tournamentLeagueMode"><option value="round_robin">Tek devre (her rakiple 1 maç)</option><option value="double_round_robin">Çift devre (iç saha / deplasman)</option></select>';
- else if(format==="groups")box.innerHTML='<p><strong>Grup usulü:</strong> Katılımcılar gruplara ayrılır; grup içi maçlar tamamlanınca belirlenen sıra üst tura çıkar.</p><div class="tournament-form-grid"><div><label>Grup sayısı</label><input id="tournamentGroupCount" type="number" min="2" max="32" value="4"></div><div><label>Her gruptan çıkacak oyuncu</label><input id="tournamentQualifiers" type="number" min="1" max="16" value="2"></div></div>';
- else if(format==="knockout")box.innerHTML='<p><strong>Eleme usulü:</strong> Kaybeden turnuvaya veda eder. Eşleşmeler fikstür ağacında ilerler.</p><div class="tournament-form-grid"><div><label>Eleme düzeni</label><select id="tournamentKnockoutMode"><option value="single">Tek maç eleme</option><option value="home_away">Çift maçlı eleme</option></select></div><div><label>Üçüncülük maçı</label><select id="tournamentThirdPlace"><option value="false">Oynanmayacak</option><option value="true">Oynanacak</option></select></div></div>';
- else box.innerHTML='<p><strong>Grup + Eleme:</strong> Önce gruplarda lig usulü mücadele, ardından üst tura çıkan oyuncular arasında eleme ağacı.</p><div class="tournament-form-grid"><div><label>Grup sayısı</label><input id="tournamentGroupCount" type="number" min="2" max="32" value="4"></div><div><label>Her gruptan çıkacak oyuncu</label><input id="tournamentQualifiers" type="number" min="1" max="16" value="2"></div><div><label>Eleme aşaması</label><select id="tournamentKnockoutMode"><option value="single">Tek maç</option><option value="home_away">Çift maç</option></select></div></div>';
+ const f=el('tournamentFormat'),box=el('tournamentFormatFields');if(!f||!box)return;
+ box.innerHTML='<p><strong>Otomatik Eleme Sistemi:</strong> Kayıt süresi bittiğinde katılımcılar rastgele eşleşir. Tek maçlı eleme oynanır; kazananlar otomatik olarak sonraki tura taşınır. Bu motor sürümünde yalnızca Eleme Usulü aktiftir.</p>';
+ f.value='knockout';
 }
-function getTournamentSettings(){
- const format=el("tournamentFormat").value,legs=el("tournamentLegs").value,settings={legs};
- if(format==="league")settings.league_mode=el("tournamentLeagueMode")?.value||"round_robin";
- if(format==="groups"||format==="hybrid"){settings.group_count=Math.max(2,Number(el("tournamentGroupCount")?.value||4));settings.qualifiers_per_group=Math.max(1,Number(el("tournamentQualifiers")?.value||2));}
- if(format==="knockout"||format==="hybrid"){settings.knockout_mode=el("tournamentKnockoutMode")?.value||"single";settings.third_place=el("tournamentThirdPlace")?.value==="true";}
- return settings;
-}
+function getTournamentSettings(){return {legs:'single',knockout_mode:'single',randomized:true};}
 async function createTournament(){
- if(currentUser?.id!==ADMIN_ID){msg("tournamentAdminMessage","Bu işlem için yönetici yetkisi gerekli.");return;}
- const name=el("tournamentName").value.trim(),season=el("tournamentSeason").value.trim(),capacity=Number(el("tournamentCapacity").value),format=el("tournamentFormat").value;
- if(name.length<3||!Number.isInteger(capacity)||capacity<2||capacity>256){msg("tournamentAdminMessage","Turnuva adı en az 3 karakter, kapasite 2–256 arasında olmalı.");return;}
- const starts=el("tournamentStart").value?new Date(el("tournamentStart").value).toISOString():null,deadline=el("tournamentDeadline").value?new Date(el("tournamentDeadline").value).toISOString():null;
- if(starts&&deadline&&new Date(deadline)>new Date(starts)){msg("tournamentAdminMessage","Kayıt son tarihi başlangıç tarihinden sonra olamaz.");return;}
- msg("tournamentAdminMessage","Turnuva oluşturuluyor...");
- const payload={name,season:season||null,status:"open",participant_limit:capacity,format,description:el("tournamentDescription").value.trim()||null,settings:getTournamentSettings(),starts_at:starts,registration_deadline:deadline,registration_open:true};
- const {data,error}=await db.from("tournaments").insert(payload).select("id").single();
- if(error){msg("tournamentAdminMessage","Turnuva kaydedilemedi: "+error.message+" · Gerekli SQL kurulumunu uyguladığından emin ol.");return;}
- msg("tournamentAdminMessage","Turnuva başarıyla oluşturuldu.");["tournamentName","tournamentSeason","tournamentDescription","tournamentStart","tournamentDeadline"].forEach(id=>el(id).value="");el("tournamentCapacity").value=16;loadTournaments();
+ if(currentUser?.id!==ADMIN_ID){msg('tournamentAdminMessage','Yönetici yetkisi gerekli.');return;}
+ const name=el('tournamentName').value.trim(),season=el('tournamentSeason').value.trim(),capacity=Number(el('tournamentCapacity').value),password=el('tournamentPassword').value;
+ if(name.length<3||!Number.isInteger(capacity)||capacity<2||capacity>256){msg('tournamentAdminMessage','Turnuva adı ve kontenjan bilgilerini kontrol et.');return;}
+ if(password.length<4){msg('tournamentAdminMessage','Katılım şifresi en az 4 karakter olmalı.');return;}
+ const starts=el('tournamentStart').value?new Date(el('tournamentStart').value).toISOString():null,deadline=el('tournamentDeadline').value?new Date(el('tournamentDeadline').value).toISOString():null;
+ if(starts&&deadline&&new Date(deadline)>new Date(starts)){msg('tournamentAdminMessage','Kayıt son tarihi başlangıçtan sonra olamaz.');return;}
+ msg('tournamentAdminMessage','Turnuva güvenli şekilde oluşturuluyor...');
+ const {data,error}=await db.rpc('create_rivals_tournament',{p_name:name,p_season:season||null,p_capacity:capacity,p_format:'knockout',p_description:el('tournamentDescription').value.trim()||null,p_settings:getTournamentSettings(),p_starts_at:starts,p_registration_deadline:deadline,p_password:password,p_match_duration_hours:Number(el('tournamentMatchHours').value||48),p_round_gap_hours:Number(el('tournamentRoundGap').value||12)});
+ if(error){msg('tournamentAdminMessage','Turnuva oluşturulamadı: '+error.message);return;}
+ msg('tournamentAdminMessage','Turnuva oluşturuldu. Şifreyi yalnızca katılımcılarla paylaş.');
+ ['tournamentName','tournamentSeason','tournamentDescription','tournamentStart','tournamentDeadline','tournamentPassword'].forEach(id=>el(id).value='');el('tournamentCapacity').value=16;loadTournaments();
 }
-async function toggleTournamentRegistration(id,isOpen){
- if(currentUser?.id!==ADMIN_ID)return;
- const {error}=await db.from("tournaments").update({registration_open:!isOpen}).eq("id",id);
- if(error){alert("Kayıt durumu değiştirilemedi: "+error.message);return;}loadTournaments();
-}
-
-async function registerTournament(tournamentId){
+async function toggleTournamentRegistration(id,isOpen){if(currentUser?.id!==ADMIN_ID)return;const {error}=await db.from('tournaments').update({registration_open:!isOpen}).eq('id',id);if(error)alert('Kayıt durumu değiştirilemedi: '+error.message);else loadTournaments();}
+async function startTournamentNow(id){if(currentUser?.id!==ADMIN_ID)return;if(!confirm('Kayıt süresi bittiyse katılımcılar sabitlenip rastgele fikstür oluşturulacak. Devam edilsin mi?'))return;const {data,error}=await db.rpc('start_rivals_tournament',{p_tournament_id:id});alert(error?'Fikstür oluşturulamadı: '+error.message:`Fikstür oluşturuldu. İlk turdaki maç sayısı: ${data}`);loadTournaments();}
+async function registerTournament(id){
  if(!currentUser){openModal();return;}
- const {data:t,error:te}=await db.from("tournaments").select("id,participant_limit,registration_open,status").eq("id",tournamentId).single();
- if(te||!t){alert("Turnuva bilgisi alınamadı.");return;}
- if(t.registration_open===false||["completed","finished","closed"].includes(t.status)){alert("Bu turnuvanın kayıtları kapalı.");return;}
- const {error}=await db.rpc("register_for_tournament",{p_tournament_id:tournamentId});
- alert(error?"Başvuru yapılamadı: "+error.message:"Katılım talebin gönderildi.");if(!error)loadTournaments();
+ if(currentProfile?.approval_status!=='approved'&&currentUser.id!==ADMIN_ID){alert('Turnuvaya yalnızca onaylı Rivals üyeleri katılabilir.');return;}
+ const password=prompt('Turnuvanın katılım şifresini gir:');if(password===null)return;
+ const {error}=await db.rpc('register_for_tournament',{p_tournament_id:id,p_password:password});
+ alert(error?'Katılım başarısız: '+error.message:'Turnuvaya kaydın başarıyla tamamlandı.');if(!error)loadTournaments();
 }
+async function loadTournamentMatches(tournamentIds){
+ const box=el('matchList');if(!box)return;
+ if(!tournamentIds.length){box.innerHTML='<div class="notice">Henüz maç bulunmuyor.</div>';return;}
+ const {data:matches,error}=await db.from('tournament_matches').select('*').in('tournament_id',tournamentIds).order('round_no').order('match_no');
+ if(error){box.innerHTML='<div class="notice">Fikstür yüklenemedi: '+safe(error.message)+'</div>';return;}
+ if(!matches?.length){box.innerHTML='<div class="notice">Kayıt süresi tamamlanınca otomatik fikstür burada görünecek.</div>';return;}
+ const ids=[...new Set(matches.flatMap(m=>[m.player_a_id,m.player_b_id,m.winner_id]).filter(Boolean))];
+ const [{data:profiles},{data:tournaments}]=await Promise.all([db.from('profiles').select('id,username,display_name,team_name').in('id',ids),db.from('tournaments').select('id,name').in('id',tournamentIds)]);
+ box.innerHTML=matches.map(m=>{
+  const a=profiles?.find(p=>p.id===m.player_a_id),b=profiles?.find(p=>p.id===m.player_b_id),t=tournaments?.find(x=>x.id===m.tournament_id),winner=profiles?.find(p=>p.id===m.winner_id);
+  const an=a?.display_name||a?.username||'Oyuncu',bn=b?.display_name||b?.username||(m.player_b_id?'Oyuncu':'BYE');
+  const mine=currentUser&&(currentUser.id===m.player_a_id||currentUser.id===m.player_b_id),canReport=mine&&m.status==='scheduled';
+  const state=m.status==='pending_review'?'YÖNETİCİ ONAYI BEKLİYOR':m.status==='completed'?'TAMAMLANDI':'OYNANABİLİR';
+  const form=canReport?`<div class="tournament-score-grid"><div><label>${safe(an)} skoru</label><input id="ta-${m.id}" type="number" min="0" max="99" placeholder="0"></div><div><label>${safe(bn)} skoru</label><input id="tb-${m.id}" type="number" min="0" max="99" placeholder="0"></div></div><label class="muted">Maç ekran görüntüsü</label><input id="te-${m.id}" type="file" accept="image/png,image/jpeg,image/webp"><div class="tournament-review-actions"><button class="primary" onclick="submitTournamentReport('${m.id}',false)">SKORU VE KANITI GÖNDER</button>${new Date(m.deadline_at)<=new Date()?`<button class="secondary" onclick="submitTournamentReport('${m.id}',true)">HÜKMEN GALİBİYET TALEBİ</button>`:''}</div>`:'';
+  return `<article class="tournament-match"><div class="tournament-match-head"><strong>${safe(t?.name||'Turnuva')} · ${m.round_no}. TUR / MAÇ ${m.match_no}</strong><span class="tournament-chip">${state}</span></div><div class="tournament-match-players"><div class="tournament-match-player"><strong>${safe(an)}</strong><br><small class="muted">${safe(a?.team_name||'')}</small></div><strong style="color:#8ebeff">${m.score_a===null?'VS':`${m.score_a} - ${m.score_b}`}</strong><div class="tournament-match-player"><strong>${safe(bn)}</strong><br><small class="muted">${safe(b?.team_name||'')}</small></div></div><p class="muted" style="font-size:11px">Son bildirim zamanı: ${safe(rivalsDate(m.deadline_at))}${winner?' · Kazanan: '+safe(winner.display_name||winner.username):''}</p>${m.status==='pending_review'?'<p style="color:#eacb8b;font-size:12px">Sonuç gönderildi. Yönetici incelemesi bekleniyor.</p>':''}${form}</article>`;
+ }).join('');
+}
+async function submitTournamentReport(id,forfeit){
+ if(!currentUser){openModal();return;}
+ const file=el('te-'+id)?.files?.[0];if(!file){alert('Maç ekran görüntüsünü seçmelisin.');return;}
+ if(file.size>8*1024*1024){alert('Görsel en fazla 8 MB olabilir.');return;}
+ const path=`${currentUser.id}/${id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
+ const {error:upErr}=await db.storage.from('tournament-evidence').upload(path,file,{upsert:false,contentType:file.type});
+ if(upErr){alert('Kanıt yüklenemedi: '+upErr.message);return;}
+ const sa=forfeit?0:Number(el('ta-'+id)?.value),sb=forfeit?0:Number(el('tb-'+id)?.value);
+ const {error}=await db.rpc('submit_tournament_match_report',{p_match_id:id,p_score_a:sa,p_score_b:sb,p_evidence_path:path,p_forfeit:forfeit});
+ if(error){alert('Sonuç gönderilemedi: '+error.message);return;}
+ alert(forfeit?'Hükmen galibiyet talebin yöneticiye gönderildi.':'Maç sonucu ve kanıtı yöneticiye gönderildi.');loadTournaments();
+}
+async function loadTournamentReviews(){
+ const box=el('tournamentReviewList');if(!box)return;
+ const {data:rows,error}=await db.from('tournament_matches').select('*').eq('status','pending_review').order('created_at');
+ if(error){box.textContent='Onay kuyruğu yüklenemedi: '+error.message;return;}
+ if(!rows?.length){box.innerHTML='<div class="notice">Bekleyen turnuva sonucu yok.</div>';return;}
+ const ids=[...new Set(rows.flatMap(m=>[m.player_a_id,m.player_b_id,m.winner_id,m.submitted_by]).filter(Boolean))];
+ const [{data:ps},{data:ts}]=await Promise.all([db.from('profiles').select('id,username,display_name,team_name').in('id',ids),db.from('tournaments').select('id,name').in('id',[...new Set(rows.map(m=>m.tournament_id))])]);
+ const cards=[];
+ for(const m of rows){const a=ps?.find(p=>p.id===m.player_a_id),b=ps?.find(p=>p.id===m.player_b_id),w=ps?.find(p=>p.id===m.winner_id),t=ts?.find(x=>x.id===m.tournament_id);const {data:signed}=await db.storage.from('tournament-evidence').createSignedUrl(m.evidence_path,300);cards.push(`<article class="tournament-match"><div class="tournament-match-head"><strong>${safe(t?.name||'Turnuva')} · ${m.round_no}. Tur / ${m.match_no}. Maç</strong><span class="tournament-chip">${m.is_forfeit?'HÜKMEN TALEBİ':'SONUÇ İNCELEMESİ'}</span></div><p>${safe(a?.display_name||a?.username||'Oyuncu')} <strong>${m.score_a}-${m.score_b}</strong> ${safe(b?.display_name||b?.username||'Oyuncu')}</p><p class="muted" style="font-size:12px">Bildirimi gönderen: ${safe(ps?.find(p=>p.id===m.submitted_by)?.display_name||ps?.find(p=>p.id===m.submitted_by)?.username||'Oyuncu')} · Kazanan: ${safe(w?.display_name||w?.username||'—')}</p>${signed?.signedUrl?`<a class="tournament-evidence" href="${signed.signedUrl}" target="_blank" rel="noopener">KANIT GÖRSELİNİ AÇ ↗</a>`:'<small class="muted">Kanıt bağlantısı üretilemedi.</small>'}<div class="tournament-review-actions"><button class="primary" onclick="reviewTournamentMatch('${m.id}',true)">ONAYLA</button><button class="secondary" onclick="reviewTournamentMatch('${m.id}',false)">REDDET / YENİDEN GÖNDER</button></div></article>`);}
+ box.innerHTML=cards.join('');
+}
+async function reviewTournamentMatch(id,approve){if(currentUser?.id!==ADMIN_ID)return;const note=approve?'':(prompt('Oyuncuya iletilecek ret açıklaması:')||'Kanıtı kontrol edip yeniden gönder.');const {error}=await db.rpc('review_tournament_match',{p_match_id:id,p_approve:approve,p_note:note});alert(error?'İşlem başarısız: '+error.message:(approve?'Sonuç onaylandı.':'Sonuç reddedildi; oyuncu yeniden gönderebilir.'));if(!error)loadTournaments();}
 
 async function joinDuelArena(){
  if(!currentUser){openModal();return;}
