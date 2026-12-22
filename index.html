@@ -469,6 +469,13 @@ border-radius:30px;background:#142744;color:#fff
 @media(max-width:560px){.arena-sticky-countdown{top:0;padding:9px 10px;gap:7px;border-radius:0 0 12px 12px;margin:8px -12px 8px}.arena-count-brand{gap:7px}.arena-count-brand small{font-size:7px;letter-spacing:1px}.arena-count-brand strong{font-size:9px;max-width:105px;overflow:hidden;text-overflow:ellipsis}.arena-live-pulse{width:7px;height:7px;flex-basis:7px}.arena-count-clock{gap:3px}.arena-count-clock>div{min-width:30px;padding:5px 3px}.arena-count-clock b{font-size:14px}.arena-count-clock small{font-size:6px}.arena-count-clock i{font-size:10px}.arena-module-bar{top:61px;margin-left:-12px;margin-right:-12px;border-radius:0 0 10px 10px;padding:5px}.arena-module-tab{padding:9px 11px!important;font-size:10px!important}.duel-card-top{gap:8px}.duel-opponent-mark{width:34px;height:34px;flex-basis:34px}.duel-opponent-name strong{font-size:13px}.duel-status{font-size:9px!important;padding:5px 7px!important}.duel-evidence-form .evidence-grid{grid-template-columns:1fr 1fr}.evidence-drop{flex-wrap:wrap}.evidence-drop input[type=file]{max-width:100%;width:100%}.rivals-season-card{position:static}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* CINEMATIC DUEL RITUAL */
+.duel-launch-card{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:22px;margin:26px 0;padding:clamp(22px,5vw,38px);border:1px solid #294a75;border-radius:20px;background:radial-gradient(ellipse at 82% 40%,rgba(28,105,220,.28),transparent 42%),linear-gradient(115deg,#071323,#10243e 58%,#09182a);box-shadow:0 18px 50px #0006}.duel-launch-card:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#66aaff0c 50%,transparent 65%);pointer-events:none}.duel-launch-copy{position:relative;z-index:1}.duel-eyebrow,.ritual-kicker{font-size:10px;letter-spacing:2.5px;font-weight:900;color:#73b5ff}.duel-launch-copy h2{margin:10px 0;font-size:clamp(22px,4vw,34px);letter-spacing:-1px;color:#f3f7ff}.duel-launch-copy p{margin:0;color:#9fb2cb;font-size:13px}.duel-launch-button{position:relative;z-index:1;flex:0 0 190px;min-height:105px;border:1px solid #66aaff;border-radius:14px;background:linear-gradient(135deg,#1767d5,#0b3b83);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 0 28px #237bff55,inset 0 1px #ffffff44;cursor:pointer;transition:.25s}.duel-launch-button:hover{transform:translateY(-3px);box-shadow:0 0 42px #237bff88}.duel-launch-button span{font-size:23px}.duel-launch-button strong{font-size:14px;letter-spacing:1.5px}.duel-launch-button small{font-size:8px;letter-spacing:1.5px;color:#d3e6ff}
+.duel-ritual{display:none;position:fixed;inset:0;z-index:9999;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 50% 38%,#10223b 0%,#070d18 55%,#03060d 100%);color:#f2f6ff;padding:76px 18px 35px;opacity:0;transition:opacity .35s ease;isolation:isolate}.duel-ritual.open{display:block;opacity:1}.ritual-scanlines{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#8dbdff22 4px,transparent 5px)}.ritual-frame{position:fixed;inset:15px;z-index:-1;pointer-events:none;border:1px solid #4679ad33;clip-path:polygon(0 0,90px 0,90px 1px,1px 1px,1px 90px,0 90px,0 0,100% 0,calc(100% - 90px) 0,calc(100% - 90px) 1px,calc(100% - 1px) 1px,calc(100% - 1px) 90px,100% 90px,100% 0,100% 100%,calc(100% - 90px) 100%,calc(100% - 90px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 90px),100% calc(100% - 90px),100% 100%,0 100%,90px 100%,90px calc(100% - 1px),1px calc(100% - 1px),1px calc(100% - 90px),0 calc(100% - 90px))}.ritual-exit{position:fixed;top:18px;right:20px;border:1px solid #536780;background:#111e30;color:#dce8f7;padding:10px 14px;border-radius:8px;font-size:10px;letter-spacing:1px;z-index:3}.ritual-topline{display:flex;align-items:center;justify-content:center;gap:12px;color:#7188a7;font-size:9px;letter-spacing:3px;margin:0 auto 18px}.ritual-topline i{width:35px;height:1px;background:#387fd5}.ritual-progress{max-width:850px;height:2px;margin:0 auto 35px;background:#1d3048}.ritual-progress b{display:block;height:100%;width:33.33%;background:#4b9cff;box-shadow:0 0 12px #4b9cff;transition:width .4s}.ritual-stage{display:none;max-width:850px;margin:0 auto;animation:ritualEnter .45s cubic-bezier(.22,1,.36,1)}.ritual-stage.active{display:block}@keyframes ritualEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}.ritual-stage h2{font-size:clamp(30px,7vw,54px);letter-spacing:-2px;margin:9px 0 3px;font-weight:950}.ritual-subtitle{color:#91a5c0;margin:0 0 24px;font-size:14px}.ritual-search{width:100%;padding:14px 16px;border:1px solid #2c4565;border-radius:10px;background:#0b1728;color:#fff;margin-bottom:14px}.ritual-player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:42vh;overflow:auto;padding:2px}.ritual-player-card{position:relative;text-align:left;padding:15px;border:1px solid #243a56;border-radius:12px;background:linear-gradient(135deg,#102039,#0a1422);color:#eaf2ff;cursor:pointer;transition:.22s}.ritual-player-card.selected{border-color:#58a5ff;box-shadow:0 0 0 1px #58a5ff,0 0 24px #287eea33;background:linear-gradient(135deg,#17345a,#0c1c31)}.ritual-player-card.selected:after{content:'TARGET LOCKED';position:absolute;right:10px;top:10px;color:#8bc3ff;font-size:8px;letter-spacing:1px}.ritual-player-card strong{display:block;font-size:15px;padding-right:80px}.ritual-player-card small{display:block;color:#91a8c4;margin-top:5px}.ritual-player-card em{display:block;font-style:normal;color:#70b2ff;font-size:11px;margin-top:10px}.ritual-empty{padding:20px;color:#91a5c0}.ritual-action,.ritual-seal-button{border:1px solid #5aa7ff;background:linear-gradient(110deg,#1767d5,#0c3b83);color:white;border-radius:10px;padding:16px 20px;font-weight:900;letter-spacing:1.2px;cursor:pointer;box-shadow:0 0 24px #1e72d944}.ritual-action{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:18px}.ritual-action:disabled{opacity:.35;cursor:not-allowed}.ritual-versus{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:10px;margin:22px 0;padding:18px;border:1px solid #263e5c;border-radius:14px;background:#0b1728}.ritual-player-side{text-align:center;min-width:0}.ritual-player-side small{display:block;color:#7e9cbd;font-size:9px;letter-spacing:2px}.ritual-player-side strong{display:block;font-size:clamp(14px,3vw,20px);overflow-wrap:anywhere;margin:7px 0}.ritual-player-side span{font-size:11px;color:#91a5c0}.ritual-vs-core{display:grid;place-items:center;width:60px;height:60px;border:1px solid #3989e9;border-radius:50%;color:#9bcaff;font-weight:1000;font-style:italic;box-shadow:0 0 24px #237bff44}.ritual-format{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.ritual-format-card{padding:15px 10px;border:1px solid #2b405b;border-radius:10px;background:#0c192a;color:#eaf2ff;text-align:left}.ritual-format-card.selected{border-color:#4d9eff;background:#10294a;box-shadow:inset 0 0 0 1px #4d9eff33}.ritual-format-card b,.ritual-format-card span{display:block}.ritual-format-card b{font-size:11px}.ritual-format-card span{font-size:11px;color:#75b8ff;margin-top:6px}.ritual-label{display:flex;justify-content:space-between;color:#d9e7f8;font-size:10px;letter-spacing:1.3px;font-weight:900;margin-bottom:9px}.ritual-label small{color:#7188a7;font-weight:500}.ritual-quote-chips,.ritual-tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.ritual-quote-chips button,.ritual-tags button{border:1px solid #2b4563;background:#101f32;color:#a9c2df;border-radius:20px;padding:8px 11px;font-size:10px}.ritual-stage textarea{width:100%;min-height:85px;resize:vertical;background:#091524;color:#fff;border:1px solid #2b4563;border-radius:10px;padding:13px}.ritual-tags{align-items:center}.ritual-tags span{font-size:9px;color:#7188a7;letter-spacing:1px;margin-right:4px}.ritual-tags button.selected{border-color:#b85d68;color:#ffb2ba;background:#351820}.ritual-actions{display:flex;gap:10px;margin-top:20px}.ritual-actions .ritual-action{margin:0;flex:1}.ritual-back{border:1px solid #344a64;background:#101d2d;color:#b9c9dc;border-radius:9px;padding:13px 15px;font-size:10px;letter-spacing:.7px}.ritual-seal-card{padding:25px;border:1px solid #345578;border-radius:15px;background:radial-gradient(ellipse at center,#17365a,#0b1728 70%);text-align:center;margin:25px 0}.ritual-seal-card>span{font-size:9px;letter-spacing:3px;color:#7e9fc5}.ritual-seal-card strong{display:block;font-size:clamp(24px,6vw,38px);margin:14px 0}.ritual-seal-card div{font-size:11px;color:#7db8ff;letter-spacing:1.5px}.ritual-seal-card p{color:#a9bad0;font-style:italic}.ritual-seal-button{width:100%;min-height:60px;font-size:13px}.seal-symbol{margin-right:8px}.ritual-charge{height:3px;background:#17263a;margin-top:12px;overflow:hidden;opacity:0}.ritual-charge b{display:block;width:0;height:100%;background:#7bbaff;box-shadow:0 0 14px #4e9eff}.ritual-charge.charging{opacity:1}.ritual-charge.charging b{width:100%;transition:width .8s linear}.ritual-error{color:#ff9ca8;font-size:12px}.ritual-error-actions{display:flex;gap:8px;margin:10px 0}.ritual-error-actions button{border:1px solid #63414a;background:#27151d;color:#ffc0c7;border-radius:7px;padding:8px 11px;font-size:10px}.ritual-tech-details{margin-top:8px;color:#9fb0c5;font-size:11px}.ritual-tech-details code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px;color:#ffb8bf}.ritual-success{display:none;text-align:center;padding:25px;border:1px solid #287e69;background:#0c2928;border-radius:14px;margin:18px 0}.ritual-success.show{display:block;animation:ritualEnter .45s}.ritual-success>span{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#176c57;color:#b7ffe9;font-size:22px}.ritual-success h3{color:#a5f5d9;letter-spacing:1.5px}.ritual-success p{color:#b3cbbf}.ritual-success button{background:#176c57;border:0;color:white;border-radius:8px;padding:12px 18px;font-weight:800}
+@media(max-width:600px){.duel-launch-card{display:block}.duel-launch-button{width:100%;margin-top:22px;min-height:86px}.ritual-player-grid{grid-template-columns:1fr;max-height:38vh}.ritual-player-card strong{padding-right:90px}.ritual-versus{grid-template-columns:1fr 48px 1fr;padding:12px 6px}.ritual-vs-core{width:44px;height:44px}.ritual-actions{flex-direction:column}.ritual-exit{top:10px;right:10px}.duel-ritual{padding:65px 13px 25px}.ritual-stage h2{letter-spacing:-1px}}
+@media(prefers-reduced-motion:reduce){.duel-ritual,.ritual-stage,.duel-launch-button,.ritual-progress b{animation:none!important;transition:none!important}.ritual-scanlines{display:none}}
+
 </style>
 </head>
 <body>
@@ -600,37 +607,45 @@ border-radius:30px;background:#142744;color:#fff
    <div id="arenaPlayerList"><div class="arena-empty">Arena oyuncuları yükleniyor...</div></div>
   </div>
   
-  <div class="panel duel-create-panel">
-   <h3 class="duel-create-heading">⚔️ Yeni Meydan Okuma</h3>
-
-   <label class="duel-field-label">Rakibini seç</label>
-   <input id="duelOpponentSearch" type="text" placeholder="Oyuncu ara..." oninput="filterDuelOpponents()">
-   <select id="duelOpponent">
-    <option value="">Oyuncu seç</option>
-   </select>
-
-   <label class="duel-field-label">Düello türünü seç</label>
-   <div class="duel-type-grid">
-    <button type="button" class="duel-type-card selected" onclick="chooseDuelReward('classic')">
-     <strong>KLASİK DÜELLO</strong>
-     <span>+3 puan</span>
-    </button>
-    <button type="button" class="duel-type-card" onclick="chooseDuelReward('bonus')">
-     <strong>BONUS DÜELLO</strong>
-     <span>+5 puan</span>
-    </button>
-   </div>
-   <select id="duelReward" style="display:none">
-    <option value="classic">Klasik</option>
-    <option value="bonus">Bonus</option>
-   </select>
-
-   <label class="duel-field-label">Rakibine mesajın</label>
-   <textarea id="duelChallengeNote" maxlength="300" placeholder="Rakibine meydan okuma mesajını yaz..."></textarea>
-   <p id="duelNoteCount">0/300</p>
-
-   <button class="primary" onclick="createDuel()">Meydan Oku ⚔️</button>
-   <p id="duelMessage" class="muted" style="margin-top:12px"></p>
+  <div class="duel-launch-card">
+   <div class="duel-launch-copy"><span class="duel-eyebrow">RIVALS CHALLENGE PROTOCOL</span><h2>Bir rakip. Bir maç. Bir hüküm.</h2><p>Arenaya çağrını gönder ve rekabeti başlat.</p></div>
+   <button class="duel-launch-button" onclick="openDuelRitual()"><span>⚔</span><strong>MEYDAN OKU</strong><small>ARENA RİTÜELİNİ BAŞLAT</small></button>
+  </div>
+  <div class="duel-create-panel" style="display:none" aria-hidden="true">
+   <input id="duelOpponentSearch"><select id="duelOpponent"><option value="">Oyuncu seç</option></select>
+   <select id="duelReward"><option value="classic">Klasik</option><option value="bonus">Bonus</option></select>
+   <textarea id="duelChallengeNote" maxlength="300"></textarea><p id="duelNoteCount">0/300</p>
+   <p id="duelMessage" class="muted"></p>
+  </div>
+  <div id="duelRitual" class="duel-ritual" aria-hidden="true">
+   <div class="ritual-scanlines"></div><div class="ritual-frame"></div>
+   <button class="ritual-exit" onclick="closeDuelRitual()">ESC <span> / GERİ ÇEKİL</span></button>
+   <div class="ritual-topline"><i></i> RIVALS FC · TARGET ACQUISITION <i></i></div>
+   <div class="ritual-progress"><b id="ritualProgress"></b></div>
+   <section class="ritual-stage active" id="ritualStage1">
+    <span class="ritual-kicker">01 / HEDEF KİLİTLEME</span><h2>KURBANINI SEÇ</h2><p class="ritual-subtitle">Bu ligde kimin tahtını sallayacaksın?</p>
+    <input id="ritualPlayerSearch" class="ritual-search" placeholder="Oyuncu veya takım ara..." oninput="renderRitualPlayers()">
+    <div id="ritualPlayerGrid" class="ritual-player-grid"><div class="ritual-empty">Oyuncular yükleniyor...</div></div>
+    <button id="ritualLockButton" class="ritual-action" disabled onclick="ritualNext(2)">HEDEFİ KİLİTLE <span>→</span></button>
+   </section>
+   <section class="ritual-stage" id="ritualStage2">
+    <span class="ritual-kicker">02 / GERİLİM KATMANI</span><h2>KOŞULLARI BELİRLE</h2><p class="ritual-subtitle">Sahaya çıkmadan önce kurallarını koy.</p>
+    <div class="ritual-versus"><div class="ritual-player-side"><small>SEN</small><strong id="ritualMeName">RIVALS</strong><span id="ritualMeTeam">Ev sahibi</span></div><div class="ritual-vs-core">VS</div><div class="ritual-player-side enemy"><small>HEDEF</small><strong id="ritualEnemyName">RAKİP</strong><span id="ritualEnemyTeam">Deplasman</span></div></div>
+    <div class="ritual-format"><button class="ritual-format-card selected" type="button" onclick="ritualReward('classic',this)"><b>KLASİK DÜELLO</b><span>+3 PUAN</span></button><button class="ritual-format-card" type="button" onclick="ritualReward('bonus',this)"><b>BONUS DÜELLO</b><span>+5 PUAN</span></button></div>
+    <label class="ritual-label">TEHDİT MESAJI <small>OPSİYONEL · 300 KARAKTER</small></label>
+    <div class="ritual-quote-chips"><button type="button" onclick="ritualQuote('Sahada konuşuruz.')">Sahada konuşuruz.</button><button type="button" onclick="ritualQuote('Bu kez kaçış yok.')">Bu kez kaçış yok.</button><button type="button" onclick="ritualQuote('Tahtını almaya geliyorum.')">Tahtını almaya geliyorum.</button></div>
+    <textarea id="ritualChallengeNote" maxlength="300" placeholder="Kendi mesajını yaz..."></textarea>
+    <div class="ritual-tags"><span>PSİKOLOJİK KOZ</span><button type="button" class="selected" onclick="ritualTag(this,'İntikam Maçı')">İNTİKAM MAÇI</button><button type="button" onclick="ritualTag(this,'Zirve Kapışması')">ZİRVE KAPIŞMASI</button><button type="button" onclick="ritualTag(this,'Tek Celse')">TEK CELSE</button></div>
+    <div class="ritual-actions"><button class="ritual-back" onclick="ritualNext(1)">← HEDEFİ DEĞİŞTİR</button><button class="ritual-action" onclick="ritualNext(3)">MÜHÜRLEMEYE GEÇ <span>→</span></button></div>
+   </section>
+   <section class="ritual-stage" id="ritualStage3">
+    <span class="ritual-kicker">03 / SON ONAY</span><h2>MÜHÜRLE & FIRLAT</h2><p class="ritual-subtitle">Kararın verildi. Çağrını arenaya gönder.</p>
+    <div class="ritual-seal-card"><span>OFFICIAL CHALLENGE</span><strong id="ritualSealOpponent">RAKİP</strong><div id="ritualSealMeta">KLASİK DÜELLO · +3 PUAN</div><p id="ritualSealQuote">Sahada konuşuruz.</p></div>
+    <button id="ritualSealButton" class="ritual-seal-button" onclick="createDuel()"><span class="seal-symbol">✦</span> MEYDAN OKUMAYI MÜHÜRLE</button>
+    <div id="ritualCharge" class="ritual-charge"><b></b></div><p id="ritualError" class="ritual-error"></p>
+    <div id="ritualSuccess" class="ritual-success"><span>✓</span><h3>DÜELLO İLAN EDİLDİ</h3><p id="ritualSuccessText"></p><button onclick="closeDuelRitual();switchArenaScene('matches')">DÜELLOLARIMA GİT →</button></div>
+    <button class="ritual-back" onclick="ritualNext(2)">← KOŞULLARA DÖN</button>
+   </section>
   </div>
   </div><div class="arena-scene" id="arenaScene-matches">
   <h2 class="section-title" style="margin-top:25px">Düellolarım</h2>
@@ -1963,46 +1978,49 @@ document.addEventListener("input",function(event){
   if(count)count.textContent=event.target.value.length+"/300";
  }
 });
+let ritualSelectedOpponent=null;let ritualPsychTag='İntikam Maçı';
+function openDuelRitual(){
+ if(!currentUser){openModal();return;}
+ if(!duelPlayers.some(p=>p.id===currentUser.id)){msg('duelMessage','Önce Düello Arenasına Katılmalısın.');return;}
+ const root=el('duelRitual');root.classList.add('open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+ ritualSelectedOpponent=null;el('ritualPlayerSearch').value='';el('ritualChallengeNote').value='';el('ritualError').textContent='';el('ritualSuccess').classList.remove('show');el('ritualSealButton').style.display='';el('ritualCharge').classList.remove('charging');
+ el('ritualMeName').textContent=currentProfile?.display_name||currentProfile?.username||'RIVALS';el('ritualMeTeam').textContent=currentProfile?.team_name||'Ev sahibi';
+ renderRitualPlayers();ritualNext(1);
+}
+function closeDuelRitual(){const root=el('duelRitual');if(!root)return;root.classList.remove('open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function renderRitualPlayers(){
+ const box=el('ritualPlayerGrid');if(!box)return;const q=(el('ritualPlayerSearch').value||'').toLocaleLowerCase('tr');
+ const rows=duelPlayers.filter(p=>p.id!==currentUser?.id&&(`${p.display_name||p.username} ${p.team_name||''}`).toLocaleLowerCase('tr').includes(q));
+ if(!rows.length){box.innerHTML='<div class="ritual-empty">Uygun rakip bulunamadı.</div>';return;}
+ box.innerHTML=rows.map(p=>`<button type="button" class="ritual-player-card ${ritualSelectedOpponent?.id===p.id?'selected':''}" onclick="selectRitualOpponent('${p.id}')"><strong>${safe(p.display_name||p.username||'Oyuncu')}</strong><small>${safe(p.team_name||'Takımsız')} · ${p.player_status==='busy'?'Maçta':p.player_status==='waiting'?'Beklemede':'Hazır'}</small><em>${Number(p.points)||0} PUAN · ${Number(p.matches_played)||0} MAÇ</em></button>`).join('');
+ el('ritualLockButton').disabled=!ritualSelectedOpponent;
+}
+function selectRitualOpponent(id){ritualSelectedOpponent=duelPlayers.find(p=>p.id===id)||null;renderRitualPlayers();if(ritualSelectedOpponent){el('ritualEnemyName').textContent=ritualSelectedOpponent.display_name||ritualSelectedOpponent.username;el('ritualEnemyTeam').textContent=ritualSelectedOpponent.team_name||'Takımsız';}}
+function ritualNext(n){if(n===2&&!ritualSelectedOpponent)return;document.querySelectorAll('.ritual-stage').forEach(x=>x.classList.remove('active'));el('ritualStage'+n).classList.add('active');el('ritualProgress').style.width=(n*33.333)+'%';if(n===3){el('ritualSealOpponent').textContent=ritualSelectedOpponent?.display_name||ritualSelectedOpponent?.username||'RAKİP';const reward=el('duelReward').value;el('ritualSealMeta').textContent=(reward==='bonus'?'BONUS DÜELLO · +5 PUAN':'KLASİK DÜELLO · +3 PUAN')+' · '+(ritualPsychTag||'ARENA DÜELLOSU');el('ritualSealQuote').textContent=el('ritualChallengeNote').value.trim()||'Sahada konuşuruz.';}}
+function ritualReward(type,button){el('duelReward').value=type;document.querySelectorAll('.ritual-format-card').forEach(x=>x.classList.toggle('selected',x===button));}
+function ritualQuote(value){el('ritualChallengeNote').value=value;}
+function ritualTag(button,value){ritualPsychTag=value;document.querySelectorAll('.ritual-tags button').forEach(x=>x.classList.toggle('selected',x===button));}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('duelRitual')?.classList.contains('open'))closeDuelRitual();});
+function copyRitualError(){const value=window.lastRitualError||'Düello gönderim hatası';if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>{el('ritualError').insertAdjacentHTML('beforeend','<small> · Kopyalandı</small>');}).catch(()=>prompt('Hata detayını kopyala:',value));}else{prompt('Hata detayını kopyala:',value);}}
 async function createDuel(){
- if(!currentUser){
-  openModal();
-  return;
- }
+ if(!currentUser){openModal();return;}
  const joined=duelPlayers.some(p=>p.id===currentUser.id);
- if(!joined){
-  msg("duelMessage","Önce Düello Arenasına Katıl butonuna basmalısın.");
-  return;
- }
- const opponentId=el("duelOpponent").value;
- const rewardType=el("duelReward").value;
- const note=el("duelChallengeNote").value.trim();
- if(!opponentId){
-  msg("duelMessage","Önce düello arenasına katılmış bir rakip seçmelisin.");
-  return;
- }
- if(opponentId===currentUser.id){
-  msg("duelMessage","Kendine meydan okuyamazsın.");
-  return;
- }
-
- const button=document.querySelector('#duels button[onclick="createDuel()"]');
- button.disabled=true;
- button.textContent="GÖNDERİLİYOR...";
+ if(!joined){el('ritualError').textContent='Önce Düello Arenasına Katılmalısın.';return;}
+ const opponentId=ritualSelectedOpponent?.id||el('duelOpponent').value;
+ const rewardType=el('duelReward').value;
+ const rawNote=el('ritualChallengeNote').value.trim();
+ const note=((ritualPsychTag?`[${ritualPsychTag}] `:'')+rawNote).slice(0,300);
+ if(!opponentId||opponentId===currentUser.id){el('ritualError').textContent='Geçerli bir rakip seçmelisin.';return;}
+ const button=el('ritualSealButton');button.disabled=true;button.innerHTML='<span class="seal-symbol">✦</span> HEDEF KİLİTLENİYOR...';el('ritualError').textContent='';el('ritualCharge').classList.add('charging');
  try{
-  const {data,error}=await db.rpc("create_duel_with_note",{
- p_opponent_id:opponentId,
- p_reward_type:rewardType,
- p_challenge_note:note||null
-});
+  await new Promise(resolve=>setTimeout(resolve,850));
+  const {data,error}=await db.rpc('create_duel_with_note',{p_opponent_id:opponentId,p_reward_type:rewardType,p_challenge_note:note||null});
   if(error)throw error;
-  msg("duelMessage","Meydan okuman başarıyla gönderildi! ⚔️");
-  await loadDuels();
+  el('ritualCharge').classList.remove('charging');button.style.display='none';el('ritualSuccessText').textContent=(ritualSelectedOpponent?.display_name||ritualSelectedOpponent?.username||'Rakibin')+' · '+new Date().toLocaleString('tr-TR')+' · '+(rewardType==='bonus'?'Bonus Düello · 5 puan':'Klasik Düello · 3 puan');el('ritualSuccess').classList.add('show');
+  msg('duelMessage','Meydan okuman başarıyla gönderildi!');await loadDuels();
  }catch(error){
-  msg("duelMessage","Düello oluşturulamadı: "+error.message);
- }finally{
-  button.disabled=false;
-  button.textContent="Meydan Oku";
- }
+  el('ritualCharge').classList.remove('charging');el('ritualError').innerHTML='Meydan okuma gönderilemedi. Bağlantını kontrol edip tekrar dene.';const actions=document.createElement('div');actions.className='ritual-error-actions';actions.innerHTML='<button type="button" onclick="createDuel()">TEKRAR DENE</button><button type="button" onclick="copyRitualError()">HATAYI KOPYALA</button>';const details=document.createElement('details');details.className='ritual-tech-details';details.innerHTML='<summary>Teknik detayı gör</summary><code></code>';details.querySelector('code').textContent=error?.message||String(error);el('ritualError').append(actions,details);window.lastRitualError=error?.message||String(error);
+ }finally{button.disabled=false;if(!el('ritualSuccess').classList.contains('show'))button.innerHTML='<span class="seal-symbol">✦</span> MEYDAN OKUMAYI MÜHÜRLE';}
 }
 async function respondDuel(duelId,action){
  if(!currentUser)return;
