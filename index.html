@@ -786,9 +786,9 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
    <div class="quiz-meta"><span>10 Soru</span><span>4 Gerçek Seçenek</span><span>100 Maksimum Puan</span><span>Her doğru +10</span></div>
   </div>
   <div class="quiz-rank-grid">
-   <div class="quiz-level-card"><div class="level-tag">01 · ISINMA TURU</div><h3>🟢 Akademi</h3><p>10 soru · 30 saniye / soru</p><button class="primary" onclick="startQuiz('kolay')">Arenaya Gir →</button></div>
-   <div class="quiz-level-card"><div class="level-tag">02 · REKABET</div><h3>🟡 Profesyonel</h3><p>10 soru · 25 saniye / soru</p><button class="primary" onclick="startQuiz('orta')">Arenaya Gir →</button></div>
-   <div class="quiz-level-card"><div class="level-tag">03 · ELİT SEVİYE</div><h3>🔴 Efsane</h3><p>10 soru · 20 saniye / soru</p><button class="primary" onclick="startQuiz('zor')">Arenaya Gir →</button></div>
+   <div class="quiz-level-card"><div class="level-tag">01 · ISINMA TURU</div><h3>🟢 Akademi</h3><p>10 soru · 30 saniye / soru</p><button class="primary" onclick="startQuiz('kolay')">QUIZE BAŞLA →</button></div>
+   <div class="quiz-level-card"><div class="level-tag">02 · REKABET</div><h3>🟡 Profesyonel</h3><p>10 soru · 25 saniye / soru</p><button class="primary" onclick="startQuiz('orta')">QUIZE BAŞLA →</button></div>
+   <div class="quiz-level-card"><div class="level-tag">03 · ELİT SEVİYE</div><h3>🔴 Efsane</h3><p>10 soru · 20 saniye / soru</p><button class="primary" onclick="startQuiz('zor')">QUIZE BAŞLA →</button></div>
   </div>
   <div id="quizGame" class="quiz-box hidden">
    <div class="quiz-top"><span id="questionCount">Soru 1/10</span><span id="timer" class="quiz-countdown">30</span><span id="score">Puan: 0</span></div>
@@ -2103,15 +2103,59 @@ const quizTypeHints={classic:"Klasik eFootball bilgisi sorusu. Dört seçenek ge
 function updateQuizTypeHelp(){const t=el("newQuestionType")?.value||"classic";msg("quizTypeHelp",quizTypeHints[t]||quizTypeHints.classic)}
 function levelTime(level){return level==="kolay"?30:level==="orta"?25:20}
 function quizLevelName(level){return level==="kolay"?"Akademi":level==="orta"?"Profesyonel":"Efsane"}
+// Yerleşik eFootball soru havuzu: veritabanında yeterli yayınlanmış soru yoksa oyun buradan devam eder.
+const builtInQuizBank={
+ kolay:[
+  {question:"eFootball'da POTW kısaltması neyi ifade eder?",options:["Player of the Week","Power of The Winner","Player On The Way","Position of The Week"],correct_option:0,explanation:"POTW, haftanın oyuncusu temalı kart serisidir."},
+  {question:"Epic kart serisi ağırlıklı olarak hangi oyuncu grubunu temsil eder?",options:["Yalnızca genç yetenekler","Efsanevi ve unutulmaz futbolcular","Sadece kaleciler","Sadece aktif kaptanlar"],correct_option:1,explanation:"Epic serisi futbol tarihinin öne çıkan efsane oyuncularına odaklanır."},
+  {question:"Big Time kartları genellikle neyi vurgular?",options:["Bir oyuncunun ikonik performansını","Oyuncunun forma numarasını","Sadece kulüp değişikliğini","Antrenörlük kariyerini"],correct_option:0,explanation:"Big Time, oyuncuların unutulmaz performanslarıyla ilişkilendirilen kart serisidir."},
+  {question:"Show Time kart serisinin ayırt edici yönü hangisidir?",options:["Özel beceri ve özellik vurgusu","Yalnızca emekli oyuncular","Sadece  genç oyuncular","Sadece milli takım kartları"],correct_option:0,explanation:"Show Time kartları özel beceri/özellik vurgusuyla sunulur."},
+  {question:"Bir oyuncunun OVR değeri neyi gösterir?",options:["Forma numarasını","Genel oyuncu reytingini","Sözleşme süresini","Takım bütçesini"],correct_option:1,explanation:"OVR, oyuncunun genel reytingini ifade eder."},
+  {question:"Oyuncu Gelişimi bölümünde temel olarak ne yapılır?",options:["Oyuncu gelişim puanları dağıtılır","Stadyum kapasitesi artırılır","Rakip seçilir","Maç sonucu onaylanır"],correct_option:0,explanation:"Gelişim puanları oyuncunun özelliklerini geliştirmek için kullanılır."},
+  {question:"eFootball'da GP ve eFootball Coin aynı şey midir?",options:["Evet, tamamen aynıdır","Hayır, farklı oyun içi kaynaklardır","GP yalnızca maç süresidir","Coin oyuncu mevkisidir"],correct_option:1,explanation:"GP ve eFootball Coin farklı kullanım alanlarına sahip oyun içi kaynaklardır."},
+  {question:"Bir oyuncunun ana mevkisi neyi belirtir?",options:["Sahada oynadığı temel pozisyonu","Kartın çıkış tarihini","Takımın ligini","Oyuncunun yaşını"],correct_option:0,explanation:"Ana mevki oyuncunun temel pozisyon bilgisidir."},
+  {question:"POTW kartlarının teması genellikle neye dayanır?",options:["Haftanın öne çıkan performanslarına","Oyuncuların forma renklerine","Sadece transfer ücretlerine","Stadyum tasarımlarına"],correct_option:0,explanation:"POTW seçimleri haftalık futbol performansları etrafında hazırlanır."},
+  {question:"Oyuncu becerileri (Player Skills) ne sağlar?",options:["Oyuncuya belirli oyun içi hareket ve yetenekler kazandırır","Takım adını değiştirir","Maç süresini uzatır","Liderlik puanını otomatik artırır"],correct_option:0,explanation:"Oyuncu becerileri sahadaki teknik aksiyonları etkiler."}
+ ],
+ orta:[
+  {question:"'One-touch Pass' becerisi neye yardımcı olur?",options:["Topu kontrol etmeden tek dokunuşla pas vermeye","Uzaktan şut çekmeye","Kalecinin topu tutmasına","Kayarak müdahaleye"],correct_option:0,explanation:"One-touch Pass, tek dokunuş pasların isabetine yardımcı olur."},
+  {question:"'Through Passing' becerisi en çok hangi pas türüyle ilişkilidir?",options:["Ara pas","Taç atışı","Korner","Geri pas"],correct_option:0,explanation:"Through Passing, savunma arkasına gönderilen ara pasları destekler."},
+  {question:"'First-time Shot' becerisi hangi aksiyonu geliştirir?",options:["İlk dokunuşta şut çekmeyi","Top sürerken hızlanmayı","Kafa vuruşunu savunmayı","Serbest vuruş kullanmayı"],correct_option:0,explanation:"First-time Shot, topu bekletmeden çekilen şutlarla ilgilidir."},
+  {question:"'Interception' becerisinin temel işlevi nedir?",options:["Pas aralarını kesmek","Topu sektirerek kontrol etmek","Şut falso oranını artırmak","Kaleciyi öne çıkarmak"],correct_option:0,explanation:"Interception, rakip paslarını kesmeye yardımcı olur."},
+  {question:"'Super-sub' becerisi hangi durumda etkisini gösterir?",options:["Oyuncu ikinci yarıda oyuna girdiğinde","Oyuncu kaptan olduğunda","Maç penaltılara gittiğinde","Oyuncu ilk 11 başladığında"],correct_option:0,explanation:"Super-sub, yedekten oyuna giren oyuncunun performansıyla ilişkilidir."},
+  {question:"'Man Marking' becerisi savunmada neyi destekler?",options:["Rakip oyuncuyu yakın takip etmeyi","Alan savunmasında ofsayt kurmayı","Kalecinin degajını","Hücumda duvar pasını"],correct_option:0,explanation:"Man Marking, rakip oyuncuyu adam adama takip etmeye yardımcı olur."},
+  {question:"'Track Back' becerisi hangi davranışla ilgilidir?",options:["Oyuncunun savunmaya geri yardım etmesi","Forvetin sürekli ofsaytta kalması","Kalecinin penaltı kullanması","Oyuncunun taç atması"],correct_option:0,explanation:"Track Back, oyuncunun savunma görevine geri dönmesini destekler."},
+  {question:"'Fighting Spirit' becerisi hangi alanlarda katkı sağlar?",options:["Baskı altında performans ve dayanıklılık","Sadece kafa vuruşu","Sadece duran top kullanımı","Takım kimyası"],correct_option:0,explanation:"Fighting Spirit, baskı ve yorgunluk koşullarında oyuncuya katkı sağlar."},
+  {question:"'Pinpoint Crossing' hangi aksiyonla ilgilidir?",options:["Kanattan isabetli orta açmak","Ceza sahası dışından şut","Top kapma","Kaleciyle bire bir"],correct_option:0,explanation:"Pinpoint Crossing, isabetli ortaları destekler."},
+  {question:"'Acrobatic Finishing' hangi tür bitirişlerle ilişkilidir?",options:["Zor ve akrobatik vuruşlar","Sadece penaltılar","Kısa paslar","Kaleci degajları"],correct_option:0,explanation:"Acrobatic Finishing, zor pozisyonlardaki akrobatik bitirişleri kapsar."}
+ ],
+ zor:[
+  {question:"'Phenomenal Finishing' becerisinin odak noktası hangisidir?",options:["Zor pozisyonlarda bitiricilik","Kısa mesafe dripling","Hava topu savunması","Uzun taç"],correct_option:0,explanation:"Phenomenal Finishing, zor koşullardaki şut ve bitiriş kalitesini vurgular."},
+  {question:"'Blitz Curler' hangi vuruş özelliğiyle öne çıkar?",options:["Özel kavisli şutlar","Yerden sert pas","Kayarak müdahale","Kaleci yumruklaması"],correct_option:0,explanation:"Blitz Curler, belirli koşullarda etkili kavisli şutlarla ilişkilidir."},
+  {question:"'Visionary Pass' becerisinin temel odağı nedir?",options:["Özel pas kalitesi ve takım arkadaşını pozisyona sokmak","Kalecinin refleksi","Savunma çizgisini öne almak","Kafa vuruşu gücü"],correct_option:0,explanation:"Visionary Pass, pasın alıcısının sonraki aksiyonuna katkı sağlayan özel pas becerisidir."},
+  {question:"'Momentum Dribbling' en çok hangi oyun alanını hedefler?",options:["Top sürerken ivme ve hareket akıcılığı","Hava topu mücadelesi","Penaltı kurtarışı","Duran top savunması"],correct_option:0,explanation:"Momentum Dribbling, top sürüşte ivme ve hareket kabiliyetiyle ilgilidir."},
+  {question:"'Edged Crossing' hangi hücum aksiyonuyla ilişkilidir?",options:["Keskin ve etkili orta gönderme","Ceza sahası dışı vole","Geriye pas","Top saklama"],correct_option:0,explanation:"Edged Crossing, özel orta açma niteliğini ifade eder."},
+  {question:"'Aerial Superiority' hangi mücadelede avantaj sağlar?",options:["Hava topu mücadelelerinde","Yerden ara paslarda","Dar alanda driplingde","Penaltı vuruşunda"],correct_option:0,explanation:"Aerial Superiority, hava toplarındaki etkinlikle ilgilidir."},
+  {question:"'GK Low Punt' hangi oyuncu rolüne ait bir beceridir?",options:["Kaleci","Santrafor","Merkez orta saha","Bek"],correct_option:0,explanation:"GK öneki kaleci becerilerini belirtir; Low Punt kaleci dağıtımıyla ilgilidir."},
+  {question:"'Long-Range Shooting' becerisi hangi şutları destekler?",options:["Uzaktan şutları","Sadece kafa şutlarını","Sadece penaltıları","Yakın mesafe pasları"],correct_option:0,explanation:"Long-Range Shooting, ceza sahası dışından şutlarla ilgilidir."},
+  {question:"'Weighted Pass' becerisi hangi pas niteliğini hedefler?",options:["Pasın ağırlığını ve uygun hızını","Pas sonrası oyuncu değişimini","Taç atışının mesafesini","Kaleci çıkışını"],correct_option:0,explanation:"Weighted Pass, özellikle uzun ve havadan pasların ağırlığını/ölçüsünü destekler."},
+  {question:"eFootball'da oyuncu oyun tarzı (Playing Style) neyi etkiler?",options:["Oyuncunun sahadaki hareket ve pozisyon alma eğilimlerini","Kartın rengini","Takımın forma numaralarını","Maçın devre sayısını"],correct_option:0,explanation:"Playing Style, oyuncunun sahadaki hareket alışkanlıklarını ve konumlanmasını etkiler."}
+ ]
+};
 async function startQuiz(level){
  clearInterval(timerInterval);
- if(!currentUser){msg("answerFeedback","Quiz oynamak için giriş yapmalısın.");openModal();return}
  quizLevel=level;el("quizResult").classList.add("hidden");el("quizGame").classList.remove("hidden");msg("answerFeedback","Sorular hazırlanıyor...");el("answerOptions").innerHTML="";
+ let published=[];let loadError=null;
  const {data,error}=await db.from("quiz_questions").select("*").eq("level",level).eq("published",true);
- if(error){msg("answerFeedback","Sorular yüklenemedi. Yöneticiye bildir.");return}
- if(!data||data.length<10){msg("answerFeedback",`${quizLevelName(level)} seviyesinde 10 yayınlanmış soru bulunmuyor. Şu an ${data?.length||0} soru var.`);return}
- quizQuestions=data.sort(()=>Math.random()-.5).slice(0,10);currentIndex=0;quizScore=0;quizAnswers=[];showQuestion();
+ if(error){loadError=error;console.warn("Quiz soru bankası erişilemedi; yerleşik sorular kullanılacak.",error)}
+ published=(data||[]).filter(q=>Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct_option)));
+ // Veritabanındaki sorularla yerleşik havuzu birleştir; her seviye en az 10 soruyla açılır.
+ const fallback=builtInQuizBank[level].map((q,i)=>({...q,id:`builtin-${level}-${i}`,level,image_url:null,explanation:q.explanation||""}));
+ const combined=[...published,...fallback];
+ if(combined.length<10){el("quizGame").classList.add("hidden");msg("answerFeedback","Bu seviyede yeterli soru bulunamadı. Daha sonra tekrar dene.");return}
+ quizQuestions=combined.sort(()=>Math.random()-.5).slice(0,10);currentIndex=0;quizScore=0;quizAnswers=[];showQuestion();
 }
+
 function showQuestion(){
  clearInterval(timerInterval);answered=false;const q=quizQuestions[currentIndex];
  msg("questionCount",`${currentIndex+1} / 10`);msg("score","PUAN · "+quizScore);el("progress").style.width=(currentIndex/10*100)+"%";msg("questionText",q.question);
@@ -2128,6 +2172,8 @@ function chooseAnswer(index){
  msg("answerFeedback",correct?"DOĞRU CEVAP · +10 PUAN":index===-1?"SÜRE DOLDU · CEVAP GELMEDİ":"YANLIŞ CEVAP · DOĞRU ŞIK İŞARETLENDİ");msg("score","PUAN · "+quizScore);el("nextQuestion").classList.remove("hidden");el("nextQuestion").textContent=currentIndex===9?"Sonuçları Gör →":"Sonraki Soru →";
 }
 async function saveQuizResult(){
+ // Misafir oyuncular da quiz oynayabilir; liderlik kaydı için oturum gerekir.
+ if(!currentUser?.id)return false;
  // Eski quiz_results şemalarıyla uyumlu, başarısız olursa oyun sonucu yine gösterilir.
  const base={user_id:currentUser.id,score:quizScore,level:quizLevel};
  const variants=[{...base,total_questions:10,correct_answers:quizScore/10},{...base,total_questions:10},{...base}];
@@ -2139,7 +2185,7 @@ async function nextQuestion(){
  currentIndex++;if(currentIndex<10){showQuestion();return}
  clearInterval(timerInterval);el("quizGame").classList.add("hidden");el("quizResult").classList.remove("hidden");
  const saved=await saveQuizResult();const title=quizScore>=90?"EFSANE PERFORMANS":quizScore>=70?"GÜÇLÜ OYUN":quizScore>=50?"İYİ MÜCADELE":"BİR SONRAKİNE DAHA GÜÇLÜ";
- el("quizResult").innerHTML=`<div class="quiz-result-hero"><div class="quiz-kicker">RIVALS QUIZ · ${quizLevelName(quizLevel).toUpperCase()}</div><h2 style="margin:12px 0">${title}</h2><div class="quiz-result-score">${quizScore}<span style="font-size:20px;color:#9db8d8"> / 100</span></div><p style="color:#a9bdd6;margin-top:8px">${quizScore/10} doğru cevap · ${10-quizScore/10} yanlış veya boş</p><p style="color:${saved?'#65d6a8':'#e7b96b'};font-size:12px;margin-top:8px">${saved?'Sonucun liderlik tablosuna kaydedildi.':'Sonuç gösterildi; kayıt tablosuna yazılamadı. Yönetici veritabanı ayarını kontrol etmeli.'}</p><button class="primary" style="margin-top:18px" onclick="resetQuizView()">Quiz Merkezine Dön</button></div><div class="quiz-review"><h3 style="margin:16px 0 6px">Cevapların</h3>${quizAnswers.map((a,i)=>`<div class="quiz-review-item"><strong>${i+1}. ${safe(a.question)}</strong><small>${a.isCorrect?'✓ Doğru':'✕ Yanlış / Boş'}${a.explanation?' · '+safe(a.explanation.replace(/^\[\[RIVALS_TYPE:[^\]]+\]\]\s*/,'')):''}</small></div>`).join('')}</div>`;
+ el("quizResult").innerHTML=`<div class="quiz-result-hero"><div class="quiz-kicker">RIVALS QUIZ · ${quizLevelName(quizLevel).toUpperCase()}</div><h2 style="margin:12px 0">${title}</h2><div class="quiz-result-score">${quizScore}<span style="font-size:20px;color:#9db8d8"> / 100</span></div><p style="color:#a9bdd6;margin-top:8px">${quizScore/10} doğru cevap · ${10-quizScore/10} yanlış veya boş</p><p style="color:${saved?'#65d6a8':'#e7b96b'};font-size:12px;margin-top:8px">${saved?'Sonucun liderlik tablosuna kaydedildi.':(currentUser?'Sonuç gösterildi; liderlik kaydı yapılamadı.':'Sonucun liderlik tablosuna kaydedilmesi için giriş yapmalısın.')}</p><button class="primary" style="margin-top:18px" onclick="resetQuizView()">Quiz Merkezine Dön</button></div><div class="quiz-review"><h3 style="margin:16px 0 6px">Cevapların</h3>${quizAnswers.map((a,i)=>`<div class="quiz-review-item"><strong>${i+1}. ${safe(a.question)}</strong><small>${a.isCorrect?'✓ Doğru':'✕ Yanlış / Boş'}${a.explanation?' · '+safe(a.explanation.replace(/^\[\[RIVALS_TYPE:[^\]]+\]\]\s*/,'')):''}</small></div>`).join('')}</div>`;
  loadQuizLeaderboard('all');
 }
 function resetQuizView(){clearInterval(timerInterval);el("quizGame").classList.add("hidden");el("quizResult").classList.add("hidden");el("progress").style.width="0%"}
