@@ -1554,13 +1554,179 @@ async function loadTournaments(){
 }
 window.tournamentAdminOpen=false;
 function toggleTournamentAdmin(){if(currentUser?.id!==ADMIN_ID)return;window.tournamentAdminOpen=!window.tournamentAdminOpen;el('tournamentAdminPanel').classList.toggle('hidden',!window.tournamentAdminOpen);if(window.tournamentAdminOpen)updateTournamentFormatFields();}
+
 function updateTournamentFormatFields(){
- const f=el('tournamentFormat'),box=el('tournamentFormatFields');if(!f||!box)return;
- box.innerHTML='<p><strong>Otomatik Eleme Sistemi:</strong> Kayıt süresi bittiğinde katılımcılar rastgele eşleşir. Tek maçlı eleme oynanır; kazananlar otomatik olarak sonraki tura taşınır. Bu motor sürümünde yalnızca Eleme Usulü aktiftir.</p>';
- f.value='knockout';
+ const f=el('tournamentFormat');
+ const box=el('tournamentFormatFields');
+ if(!f||!box)return;
+
+ const format=f.value;
+ let html='';
+
+ if(format==='league'){
+  html=`
+   <p><strong>🏆 Lig Usulü</strong></p>
+   <p>Oyuncular rastgele belirlenen farklı rakiplerle karşılaşır. Bütün oyuncular aynı puan tablosunda sıralanır.</p>
+   <div>
+    <label>Oyuncu başına maç sayısı</label>
+    <input id="leagueMatchesPerPlayer" type="number" min="2" step="2" value="4">
+   </div>
+   <div>
+    <label>Eleme aşamasına geçecek oyuncu sayısı</label>
+    <input id="leagueQualifiers" type="number" min="2" value="8">
+   </div>
+   <p class="muted">Galibiyet 3, beraberlik 1, mağlubiyet 0 puan.</p>`;
+ }
+ else if(format==='groups'||format==='hybrid'){
+  html=`
+   <p><strong>⚔️ ${format==='hybrid'?'Grup + Eleme':'Grup Usulü'}</strong></p>
+   <p>Oyuncular rastgele gruplara dağıtılır. Her grup kendi puan tablosuna sahip olur. Grup aşamasından sonra eleme eşleşmeleri oluşturulur.</p>
+   <div>
+    <label>Grup başına oyuncu sayısı</label>
+    <input id="groupSize" type="number" min="2" value="4">
+   </div>
+   <div>
+    <label>Her gruptan çıkacak oyuncu sayısı</label>
+    <input id="qualifiersPerGroup" type="number" min="1" value="2">
+   </div>
+   <p class="muted">Galibiyet 3, beraberlik 1, mağlubiyet 0 puan.</p>`;
+ }
+ else{
+  html=`
+   <p><strong>🏆 Eleme Usulü</strong></p>
+   <p>Oyuncular rastgele eşleşir. Kaybeden elenir, kazanan sonraki tura geçer. Tek oyunculu BYE geçişleri otomatik yapılır.</p>`;
+ }
+
+ box.innerHTML=html;
 }
-function getTournamentSettings(){return {legs:'single',knockout_mode:'single',randomized:true};}
+
+function getTournamentSettings(){
+ const format=el('tournamentFormat').value;
+
+ const settings={
+  legs:'single',
+  knockout_mode:'single',
+  randomized:true
+ };
+
+ if(format==='league'){
+  settings.league_matches_per_player=
+   Number(el('leagueMatchesPerPlayer')?.value||4);
+
+  settings.qualifiers=
+   Number(el('leagueQualifiers')?.value||8);
+ }
+
+ if(format==='groups'||format==='hybrid'){
+  settings.group_size=
+   Number(el('groupSize')?.value||4);
+
+  settings.qualifiers_per_group=
+   Number(el('qualifiersPerGroup')?.value||2);
+ }
+
+ return settings;
+}
+
 async function createTournament(){
+ if(currentUser?.id!==ADMIN_ID){
+  msg('tournamentAdminMessage','Yönetici yetkisi gerekli.');
+  return;
+ }
+
+ const name=el('tournamentName').value.trim();
+ const season=el('tournamentSeason').value.trim();
+ const capacity=Number(el('tournamentCapacity').value);
+ const password=el('tournamentPassword').value;
+ const format=el('tournamentFormat').value;
+ const settings=getTournamentSettings();
+
+ if(name.length<3||!Number.isInteger(capacity)||capacity<2||capacity>256){
+  msg('tournamentAdminMessage','Turnuva adı ve kontenjan bilgilerini kontrol et.');
+  return;
+ }
+
+ if(password.length<4){
+  msg('tournamentAdminMessage','Katılım şifresi en az 4 karakter olmalı.');
+  return;
+ }
+
+ if(format==='league'){
+  const matches=settings.league_matches_per_player;
+  const qualifiers=settings.qualifiers;
+
+  if(!Number.isInteger(matches)||matches<2||matches%2!==0||matches>=capacity){
+   msg('tournamentAdminMessage','Lig maç sayısı çift olmalı ve kontenjandan küçük olmalı.');
+   return;
+  }
+
+  if(!Number.isInteger(qualifiers)||qualifiers<2){
+   msg('tournamentAdminMessage','Eleme aşamasına geçecek oyuncu sayısı en az 2 olmalı.');
+   return;
+  }
+ }
+
+ if(format==='groups'||format==='hybrid'){
+  if(!Number.isInteger(settings.group_size)||settings.group_size<2||settings.group_size>capacity){
+   msg('tournamentAdminMessage','Grup oyuncu sayısını kontrol et.');
+   return;
+  }
+
+  if(!Number.isInteger(settings.qualifiers_per_group)||settings.qualifiers_per_group<1||settings.qualifiers_per_group>settings.group_size){
+   msg('tournamentAdminMessage','Gruptan çıkacak oyuncu sayısını kontrol et.');
+   return;
+  }
+ }
+
+ const starts=el('tournamentStart').value
+  ?new Date(el('tournamentStart').value).toISOString():null;
+
+ const deadline=el('tournamentDeadline').value
+  ?new Date(el('tournamentDeadline').value).toISOString():null;
+
+ if(starts&&deadline&&new Date(deadline)>new Date(starts)){
+  msg('tournamentAdminMessage','Kayıt son tarihi başlangıçtan sonra olamaz.');
+  return;
+ }
+
+ msg('tournamentAdminMessage','Turnuva güvenli şekilde oluşturuluyor...');
+
+ const {data,error}=await db.rpc('create_rivals_tournament',{
+  p_name:name,
+  p_season:season||null,
+  p_capacity:capacity,
+  p_format:format,
+  p_description:el('tournamentDescription').value.trim()||null,
+  p_settings:settings,
+  p_starts_at:starts,
+  p_registration_deadline:deadline,
+  p_password:password,
+  p_match_duration_hours:Number(el('tournamentMatchHours').value||48),
+  p_round_gap_hours:Number(el('tournamentRoundGap').value||12)
+ });
+
+ if(error){
+  msg('tournamentAdminMessage','Turnuva oluşturulamadı: '+error.message);
+  return;
+ }
+
+ msg('tournamentAdminMessage','Turnuva oluşturuldu. Şifreyi yalnızca katılımcılarla paylaş.');
+
+ [
+  'tournamentName',
+  'tournamentSeason',
+  'tournamentDescription',
+  'tournamentStart',
+  'tournamentDeadline',
+  'tournamentPassword'
+ ].forEach(id=>el(id).value='');
+
+ el('tournamentCapacity').value=16;
+ el('tournamentFormat').value='league';
+ updateTournamentFormatFields();
+ loadTournaments();
+}
+{
  if(currentUser?.id!==ADMIN_ID){msg('tournamentAdminMessage','Yönetici yetkisi gerekli.');return;}
  const name=el('tournamentName').value.trim(),season=el('tournamentSeason').value.trim(),capacity=Number(el('tournamentCapacity').value),password=el('tournamentPassword').value;
  if(name.length<3||!Number.isInteger(capacity)||capacity<2||capacity>256){msg('tournamentAdminMessage','Turnuva adı ve kontenjan bilgilerini kontrol et.');return;}
