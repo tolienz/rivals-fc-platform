@@ -538,6 +538,21 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
 #quizPlayOverlay .quiz-feedback{font-size:16px;min-height:28px}
 @media(max-width:650px){#quizPlayOverlay{padding:12px 12px 28px}.quiz-play-head{align-items:flex-start;flex-direction:column}#quizPlayOverlay .quiz-options{grid-template-columns:1fr}#quizPlayOverlay .quiz-options .option{min-height:58px}}
 
+
+/* RIVALS ARENA 2026: Museum, tournament command and clan wars */
+.museum-hero,.tournament-hero,.clan-hero{position:relative;overflow:hidden;border:1px solid #294d78;border-radius:22px;padding:28px;background:radial-gradient(circle at 85% 0%,#1c4d87aa,transparent 35%),linear-gradient(135deg,#132944,#080f1d 75%);box-shadow:0 18px 55px #0005;margin:18px 0 24px}
+.museum-hero h2,.tournament-hero h2,.clan-hero h2{font-size:clamp(27px,4vw,40px);margin:8px 0;color:#f4f8ff}
+.museum-kicker,.tournament-kicker,.clan-kicker{font-size:10px;letter-spacing:2px;color:#83baff;font-weight:900}
+.museum-season{border:1px solid #2b4668;border-radius:17px;background:linear-gradient(145deg,#12243b,#0a1423);padding:18px;margin:14px 0;box-shadow:0 12px 30px #0003}
+.museum-season-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.museum-champion{display:flex;align-items:center;gap:12px;border:1px solid #8c733a66;background:linear-gradient(110deg,#3b2d12aa,#17243a);padding:14px;border-radius:13px;margin:10px 0 14px}
+.museum-crown{font-size:30px}.museum-table{width:100%;border-collapse:collapse;min-width:580px;font-size:12px}.museum-table th{padding:10px;text-align:left;color:#91baff;background:#0d1a2c}.museum-table td{padding:10px;border-bottom:1px solid #243b59}.museum-table tr:first-child td{color:#ffe09a}.museum-scroll{overflow-x:auto;border:1px solid #233d5d;border-radius:12px}
+.tournament-admin{border:1px solid #31547d;border-radius:18px;background:linear-gradient(145deg,#10223a,#091321);padding:20px;margin:20px 0}.tournament-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.tournament-form-grid .wide{grid-column:1/-1}.tournament-form-grid label{display:block;color:#a9bdd6;font-size:12px;margin-bottom:6px}.tournament-form-grid input,.tournament-form-grid select,.tournament-form-grid textarea{width:100%;padding:12px;border:1px solid #314a6b;background:#091525;color:#fff;border-radius:9px}.tournament-format-panel{padding:14px;border:1px solid #2a4567;background:#0b1829;border-radius:12px}.tournament-format-panel p{font-size:12px;color:#9db1ca;line-height:1.5;margin:0 0 10px}.tournament-card{border:1px solid #2b4567;border-radius:18px;padding:20px;background:linear-gradient(145deg,#142640,#0b1525);box-shadow:0 12px 32px #0003}.tournament-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.tournament-card h3{font-size:20px;margin:8px 0}.tournament-chip{display:inline-flex;padding:6px 9px;border-radius:20px;background:#17345a;border:1px solid #315d91;color:#a9ceff;font-size:10px;font-weight:800}.tournament-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.tournament-stat{padding:10px;background:#091525;border:1px solid #233b59;border-radius:10px}.tournament-stat strong{display:block;font-size:18px}.tournament-stat small{font-size:9px;color:#8fa7c5;letter-spacing:.8px}.tournament-progress{height:6px;border-radius:10px;background:#263c59;overflow:hidden;margin:10px 0}.tournament-progress span{display:block;height:100%;background:linear-gradient(90deg,#2678ff,#6bb5ff)}.tournament-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tournament-actions button{flex:1;min-width:120px}
+.clan-feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}.clan-feature{border:1px solid #294766;border-radius:16px;padding:18px;background:linear-gradient(145deg,#14263e,#0b1524)}.clan-feature .symbol{font-size:27px;margin-bottom:10px}.clan-status{display:inline-block;border:1px solid #876d38;color:#f1d28c;background:#47351566;padding:6px 10px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:1px}
+@media(max-width:620px){.tournament-form-grid{grid-template-columns:1fr}.tournament-form-grid .wide{grid-column:auto}.tournament-stats{grid-template-columns:repeat(3,1fr)}.museum-season{padding:13px}.museum-hero,.tournament-hero,.clan-hero{padding:20px}}
+
+
+.quiz-result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:520px;margin:20px auto}.quiz-result-stats>div{padding:13px;border:1px solid #29476b;border-radius:12px;background:#0b1829}.quiz-result-stats strong{display:block;font-size:25px;color:#dceaff}.quiz-result-stats small{font-size:9px;letter-spacing:1px;color:#8faaca}@media(max-width:520px){.quiz-result-stats{gap:6px}.quiz-result-stats>div{padding:10px 5px}.quiz-result-stats strong{font-size:21px}}
 </style>
 </head>
 <body>
@@ -563,6 +578,8 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
   <a href="#" onclick="showPage('quiz');return false">Quizler</a>
   <a href="#" onclick="showPage('players');return false">Oyuncular</a>
   <a href="#" onclick="showPage('duels');return false">Düellolar</a>
+  <a href="#" onclick="showPage('museum');return false">Müze</a>
+  <a href="#" onclick="showPage('clanwars');return false">Klan Savaşları</a>
   <a href="#" onclick="showPage('announcements');return false">Duyurular</a>
   <a href="#" id="authNav" onclick="openModal();return false">Giriş / Kayıt</a>
  </nav>
@@ -576,6 +593,7 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
   <div class="home-quick-actions">
    <button class="primary" onclick="showPage('tournaments')">🏆 TURNUVALARA GİR</button>
    <button class="secondary" onclick="showPage('duels')">⚔️ DÜELLO ARENASI</button>
+   <button class="secondary" onclick="showPage('clanwars')">🛡️ KLAN SAVAŞLARI</button>
   </div>
  </section>
  <section class="container">
@@ -585,6 +603,8 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
    <div class="card" onclick="showPage('quiz')"><div class="symbol">🧠</div><h3>Quiz Merkezi</h3><p>eFootball kart bilgini test et ve puan kazan.</p><button class="card-action" onclick="event.stopPropagation();showPage('quiz')">BÖLÜME GİR <span>→</span></button></div>
    <div class="card" onclick="showPage('players')"><div class="symbol">👥</div><h3>Oyuncular</h3><p>Rivals oyuncularını ve profillerini keşfet.</p><button class="card-action" onclick="event.stopPropagation();showPage('players')">BÖLÜME GİR <span>→</span></button></div>
    <div class="card" onclick="showPage('duels')"><div class="symbol">⚔️</div><h3>Düello Merkezi</h3><p>Oyunculara meydan oku ve sonuçlarını kaydet.</p><button class="card-action" onclick="event.stopPropagation();showPage('duels')">BÖLÜME GİR <span>→</span></button></div>
+   <div class="card" onclick="showPage('museum')"><div class="symbol">🏛️</div><h3>Rivals Müzesi</h3><p>Haftalık lig şampiyonlarını ve sezon sıralamalarını keşfet.</p><button class="card-action" onclick="event.stopPropagation();showPage('museum')">MÜZEYE GİR <span>→</span></button></div>
+   <div class="card" onclick="showPage('clanwars')"><div class="symbol">🛡️</div><h3>Klan Savaşları</h3><p>Rivals FC ile diğer klanlar arasındaki rekabetin yeni merkezi.</p><button class="card-action" onclick="event.stopPropagation();showPage('clanwars')">ARENA'YI KEŞFET <span>→</span></button></div>
    <div class="card" onclick="showPage('announcements')"><div class="symbol">📢</div><h3>Duyurular</h3><p>Organizasyon haberlerini takip et.</p><button class="card-action" onclick="event.stopPropagation();showPage('announcements')">BÖLÜME GİR <span>→</span></button></div>
   </div>
  </section>
@@ -597,16 +617,28 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
 <div id="tournaments" class="page">
  <section class="container">
   <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
-  <h1 class="page-heading">Turnuva Merkezi</h1>
-  <p class="page-description">Organizasyonları, maçları ve turnuva sonuçlarını takip et.</p>
+  <div class="tournament-hero"><div class="tournament-kicker">RIVALS ARENA · COMPETITION CONTROL</div><h2>Turnuva Merkezi</h2><p class="muted">Organizasyonları keşfet, kadronu kur ve kupaya giden yolu takip et. Her turnuva kendi formatı ve kurallarıyla yönetilir.</p><div class="quiz-meta"><span>Lig Usulü</span><span>Grup Aşaması</span><span>Eleme Ağacı</span><span>Admin Yönetimi</span></div></div>
+  <div id="tournamentAdminPanel" class="tournament-admin hidden">
+   <div class="tournament-kicker">ADMIN COMMAND · ORGANIZATION BUILDER</div><h2 style="margin:8px 0 5px">Yeni Turnuva Oluştur</h2><p class="muted" style="font-size:12px;margin-bottom:16px">Turnuva kimliğini, katılımcı limitini ve organizasyon formatını belirle. Format ayarları turnuva kaydına eklenir.</p>
+   <div class="tournament-form-grid">
+    <div class="wide"><label>Turnuva adı</label><input id="tournamentName" maxlength="80" placeholder="Örn. Rivals Champions League"></div>
+    <div><label>Sezon / organizasyon etiketi</label><input id="tournamentSeason" maxlength="50" placeholder="Örn. Season 1"></div>
+    <div><label>Katılımcı kapasitesi</label><input id="tournamentCapacity" type="number" min="2" max="256" value="16"></div>
+    <div><label>Turnuva formatı</label><select id="tournamentFormat" onchange="updateTournamentFormatFields()"><option value="league">Lig Usulü</option><option value="groups">Grup Usulü</option><option value="knockout">Eleme Usulü</option><option value="hybrid">Grup + Eleme</option></select></div>
+    <div><label>Maç düzeni</label><select id="tournamentLegs"><option value="single">Tek maç</option><option value="double">Çift maç (rövanşlı)</option></select></div>
+    <div><label>Başlangıç tarihi</label><input id="tournamentStart" type="datetime-local"></div>
+    <div><label>Kayıt son tarihi</label><input id="tournamentDeadline" type="datetime-local"></div>
+    <div class="wide"><div id="tournamentFormatFields" class="tournament-format-panel"></div></div>
+    <div class="wide"><label>Turnuva açıklaması / kurallar</label><textarea id="tournamentDescription" rows="3" maxlength="1200" placeholder="Katılım şartları, maç ayarları ve özel kurallar..."></textarea></div>
+   </div>
+   <div class="tournament-actions"><button class="primary" onclick="createTournament()">🏆 TURNAVAYI OLUŞTUR</button></div><p id="tournamentAdminMessage" class="muted" style="margin-top:10px"></p>
+  </div>
+  <div class="tournament-card-top" style="margin:24px 0 14px"><div><div class="tournament-kicker">ACTIVE & UPCOMING</div><h2 class="section-title" style="margin:8px 0">Organizasyonlar</h2></div><button id="tournamentAdminToggle" class="secondary hidden" onclick="toggleTournamentAdmin()">＋ Yeni Turnuva</button></div>
   <div id="tournamentList" class="cards"><div class="notice">Turnuvalar yükleniyor...</div></div>
-  <h2 class="section-title" style="margin-top:30px">Maç Takvimi</h2>
-  <div id="matchList" class="notice">Maçlar yükleniyor...</div>
-  <h2 class="section-title" style="margin-top:30px">Şampiyonlar</h2>
-  <div id="championList" class="notice">Şampiyon bilgileri burada gösterilecek.</div>
+  <h2 class="section-title" style="margin-top:32px">Maç Takvimi</h2><div id="matchList" class="notice">Maçlar yükleniyor...</div>
+  <h2 class="section-title" style="margin-top:32px">Turnuva Şampiyonları</h2><div id="championList" class="notice">Şampiyon bilgileri burada gösterilecek.</div>
  </section>
 </div>
-
 <div id="players" class="page">
  <section class="container">
   <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
@@ -778,6 +810,28 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
  </section>
 </div>
 
+<div id="museum" class="page">
+ <section class="container">
+  <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="museum-hero"><div class="museum-kicker">RIVALS FC · HALL OF HONOUR</div><h2>Rivals Müzesi</h2><p class="muted">Her hafta yeni bir sezon, her sezon yeni bir hikâye. Şampiyonları ve tüm oyuncuların sezonu kaçıncı sırada bitirdiğini burada gör.</p></div>
+  <div id="museumSeasons"><div class="notice">Sezon arşivi yükleniyor...</div></div>
+ </section>
+</div>
+
+<div id="clanwars" class="page">
+ <section class="container">
+  <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
+  <div class="clan-hero"><div class="clan-kicker">RIVALS FC · INTER-CLAN COMPETITION</div><h2>Klan Savaşları</h2><p class="muted">Rivals FC'nin diğer klanlarla karşı karşıya geleceği yeni rekabet alanı. Klan mücadeleleri, kadrolar, maç sonuçları ve güç sıralaması bu merkezde toplanacak.</p><div class="clan-status">YAKINDA · GELİŞTİRME AŞAMASINDA</div></div>
+  <div class="clan-feature-grid">
+   <div class="clan-feature"><div class="symbol">⚔️</div><h3>Klan Mücadeleleri</h3><p class="muted">Diğer klanlarla resmi karşılaşma serileri ve meydan okumalar.</p></div>
+   <div class="clan-feature"><div class="symbol">👥</div><h3>Klan Kadroları</h3><p class="muted">Rivals FC oyuncu kadrosu, rakip klanlar ve oyuncu eşleşmeleri.</p></div>
+   <div class="clan-feature"><div class="symbol">📊</div><h3>Klan Sıralaması</h3><p class="muted">Galibiyetler, mağlubiyetler, puanlar ve sezon performansı.</p></div>
+   <div class="clan-feature"><div class="symbol">🏆</div><h3>Klan Kupaları</h3><p class="muted">Tamamlanan savaşların sezon arşivi ve şampiyonluk geçmişi.</p></div>
+  </div>
+  <div class="notice"><strong>İlk aşama:</strong> Klan oluşturma, rakip klana meydan okuma ve maç kadrosu sistemi bir sonraki geliştirme adımında kurulacak. Bu sayfa şimdilik yeni modun ana merkezi olarak hazırlandı.</div>
+ </section>
+</div>
+
 <div id="announcements" class="page">
  <section class="container">
   <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
@@ -803,7 +857,7 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
    <div class="quiz-level-card"><div class="level-tag">03 · ELİT SEVİYE</div><h3>🔴 Efsane</h3><p>10 soru · 20 saniye / soru</p><button class="primary" onclick="startQuiz('zor')">QUIZE BAŞLA →</button></div>
   </div>
   <div id="quizGame" class="quiz-box hidden">
-   <div class="quiz-top"><span id="questionCount">Soru 1/10</span><span id="timer" class="quiz-countdown">30</span><span id="score">Puan: 0</span></div>
+   <div class="quiz-top"><span id="questionCount">Soru 1/10</span><span id="timer" class="quiz-countdown">35</span><span id="score">Puan: 0</span></div>
    <div class="quiz-progress"><div id="progress"></div></div>
    <img id="questionImage" class="quiz-image hidden" alt="eFootball kart görseli">
    <h2 id="questionText" style="margin:8px 0 18px"></h2>
@@ -942,6 +996,7 @@ let quizLevel="kolay";
 let timeLeft=35;
 let timerInterval=null;
 let answered=false;
+let quizFinished=false;
 let allPlayers=[];
 let pendingSignupEmail="";
 let pendingSignupMeta=null;
@@ -974,6 +1029,7 @@ function showPage(id){
  if(id==="players")loadPlayers();
  if(id==="profile")loadProfile();
  if(id==="tournaments")loadTournaments();
+ if(id==="museum")loadMuseum();
  if(id==="duels"){loadDuels();updateRivalsCountdown();}
  if(id==="announcements")loadAnnouncements();
 }
@@ -1456,63 +1512,75 @@ function filterPlayers(){
   (p.team_name||"").toLowerCase().includes(q)
  ));
 }
- async function loadTournaments(){
- const box=el("tournamentList");
- box.textContent="Turnuvalar yükleniyor...";
-
- const {data,error}=await db.from("tournaments")
-  .select("*").order("created_at",{ascending:false});
-
- if(error){
-  box.textContent="Turnuvalar yüklenemedi: "+error.message;
-  return;
+async function loadTournaments(){
+ const box=el("tournamentList");if(!box)return;box.innerHTML='<div class="notice">Organizasyonlar hazırlanıyor...</div>';
+ const isAdmin=!!currentUser&&currentUser.id===ADMIN_ID;
+ el("tournamentAdminToggle")?.classList.toggle("hidden",!isAdmin);
+ el("tournamentAdminPanel")?.classList.toggle("hidden",!isAdmin||!window.tournamentAdminOpen);
+ if(isAdmin)updateTournamentFormatFields();
+ const {data,error}=await db.from("tournaments").select("*").order("created_at",{ascending:false});
+ if(error){box.innerHTML='<div class="notice">Turnuvalar yüklenemedi: '+safe(error.message)+'</div>';return;}
+ const tournaments=data||[];
+ let regs=[];
+ if(tournaments.length){const rr=await db.rpc("get_tournament_registration_counts",{p_tournament_ids:tournaments.map(t=>t.id)});if(!rr.error)regs=rr.data||[];}
+ if(!tournaments.length){box.innerHTML='<div class="notice">Henüz turnuva oluşturulmadı. Yeni organizasyonlar burada görünecek.</div>';}
+ else{
+  box.innerHTML=tournaments.map(t=>{
+   const counts=regs.find(r=>r.tournament_id===t.id)||{},approved=Number(counts.approved_count||0),pending=Number(counts.pending_count||0);
+   const cap=Math.max(2,Number(t.participant_limit||16)),reserved=approved+pending,pct=Math.min(100,reserved/cap*100),deadlinePassed=!!t.registration_deadline&&new Date(t.registration_deadline)<new Date(),open=t.registration_open!==false&&!deadlinePassed&&t.status!=="completed"&&t.status!=="finished";
+   const formatNames={league:"Lig Usulü",groups:"Grup Usulü",knockout:"Eleme Usulü",hybrid:"Grup + Eleme"};
+   const cfg=t.settings||{};const details=t.description||"Organizasyon detayları ve maç kuralları turnuva yönetimi tarafından duyurulacaktır.";
+   return `<article class="tournament-card"><div class="tournament-card-top"><span class="tournament-chip">${safe(formatNames[t.format]||"Özel Format")}</span><span class="tournament-chip" style="${open?'':'background:#40202a;border-color:#75404b;color:#ffc0c7'}">${open?'KAYITLAR AÇIK':'KAYITLAR KAPALI'}</span></div><h3>${safe(t.name||"Rivals Turnuvası")}</h3><p class="muted" style="font-size:12px;line-height:1.6">${safe(details)}</p><div class="tournament-stats"><div class="tournament-stat"><strong>${reserved}/${cap}</strong><small>YER AYRILDI</small></div><div class="tournament-stat"><strong>${pending}</strong><small>BEKLEYEN</small></div><div class="tournament-stat"><strong>${safe(t.season||"—")}</strong><small>SEZON</small></div></div><div class="tournament-progress"><span style="width:${pct}%"></span></div><p class="muted" style="font-size:11px">${safe(t.starts_at?rivalsDate(t.starts_at):"Başlangıç tarihi açıklanmadı")} · ${safe(t.registration_deadline?"Kayıt sonu: "+rivalsDate(t.registration_deadline):"Kayıt tarihi belirtilmedi")} · ${safe(cfg.legs==="double"?"Çift maç":"Tek maç")}</p><div class="tournament-actions">${open?`<button class="primary" ${reserved>=cap?'disabled':''} onclick="registerTournament('${safe(t.id)}')">${reserved>=cap?'KONTENJAN DOLDU':'KATILIM TALEBİ'}</button>`:'<button class="secondary" disabled>BAŞVURU KAPALI</button>'}${isAdmin?`<button class="secondary" onclick="toggleTournamentRegistration('${safe(t.id)}',${open})">${open?'Kayıtları Kapat':'Kayıtları Aç'}</button>`:''}</div></article>`;
+  }).join("");
  }
-
- box.innerHTML="";
- if(!data?.length){
-  box.textContent="Henüz turnuva bulunmuyor.";
-  return;
- }
-
- data.forEach(t=>{
-  const card=document.createElement("div");
-  card.className="card";
-  card.innerHTML=`
-   <div class="symbol">🏆</div>
-   <h3>${safe(t.name)}</h3>
-   <p>Sezon: ${safe(t.season||"-")}</p>
-   <p>Durum: ${safe(t.status||"-")}</p>
-   <button class="primary">Katılım Talebi</button>`;
-  card.querySelector("button").onclick=()=>registerTournament(t.id);
-  box.appendChild(card);
- });
-
- const {data:matches,error:matchError}=await db.from("matches")
-  .select("*").order("created_at",{ascending:false});
-
- if(matchError){
-  el("matchList").textContent="Maçlar yüklenemedi.";
-  return;
- }
-
- el("matchList").innerHTML=matches?.length?matches.map(m=>
-  `<p style="padding:9px;border-bottom:1px solid #263d5e">
-  ${safe(m.round_name||"Maç")} · ${safe(m.status||"Planlandı")}
-  ${m.home_score!==null?` · ${m.home_score} - ${m.away_score}`:""}
-  </p>`).join(""):"Henüz maç bulunmuyor.";
+ const {data:matches,error:matchError}=await db.from("matches").select("*").order("created_at",{ascending:false}).limit(40);
+ if(matchError){el("matchList").textContent="Maç takvimi yüklenemedi.";}
+ else el("matchList").innerHTML=matches?.length?matches.map(m=>`<p style="padding:10px;border-bottom:1px solid #263d5e">${safe(m.round_name||"Maç")} · ${safe(m.status||"Planlandı")}${m.home_score!==null?` · ${m.home_score} - ${m.away_score}`:""}</p>`).join(""):'Henüz planlanmış maç bulunmuyor.';
+ const {data:champions,error:champErr}=await db.from("tournaments").select("id,name,season,status").in("status",["completed","finished","closed"]).order("created_at",{ascending:false}).limit(12);
+ if(el("championList"))el("championList").innerHTML=champErr?'<span class="muted">Şampiyon arşivi henüz hazır değil.</span>':champions?.length?champions.map(t=>`<div class="rivals-archive-row"><span><strong>${safe(t.name)}</strong><br><small class="muted">${safe(t.season||"Sezon bilgisi yok")}</small></span><span class="tournament-chip">TAMAMLANDI</span></div>`).join(""):'Henüz tamamlanmış turnuva yok.';
+}
+window.tournamentAdminOpen=false;
+function toggleTournamentAdmin(){if(currentUser?.id!==ADMIN_ID)return;window.tournamentAdminOpen=!window.tournamentAdminOpen;el("tournamentAdminPanel").classList.toggle("hidden",!window.tournamentAdminOpen);if(window.tournamentAdminOpen)updateTournamentFormatFields();}
+function updateTournamentFormatFields(){
+ const f=el("tournamentFormat"),box=el("tournamentFormatFields");if(!f||!box)return;
+ const format=f.value;
+ if(format==="league")box.innerHTML='<p><strong>Lig usulü:</strong> Katılımcılar tek bir lig tablosunda yer alır. Her oyuncu diğer tüm oyuncularla belirlenen maç düzeninde karşılaşır. Sıralama puan, averaj ve atılan gole göre belirlenir.</p><label>Lig sistemi</label><select id="tournamentLeagueMode"><option value="round_robin">Tek devre (her rakiple 1 maç)</option><option value="double_round_robin">Çift devre (iç saha / deplasman)</option></select>';
+ else if(format==="groups")box.innerHTML='<p><strong>Grup usulü:</strong> Katılımcılar gruplara ayrılır; grup içi maçlar tamamlanınca belirlenen sıra üst tura çıkar.</p><div class="tournament-form-grid"><div><label>Grup sayısı</label><input id="tournamentGroupCount" type="number" min="2" max="32" value="4"></div><div><label>Her gruptan çıkacak oyuncu</label><input id="tournamentQualifiers" type="number" min="1" max="16" value="2"></div></div>';
+ else if(format==="knockout")box.innerHTML='<p><strong>Eleme usulü:</strong> Kaybeden turnuvaya veda eder. Eşleşmeler fikstür ağacında ilerler.</p><div class="tournament-form-grid"><div><label>Eleme düzeni</label><select id="tournamentKnockoutMode"><option value="single">Tek maç eleme</option><option value="home_away">Çift maçlı eleme</option></select></div><div><label>Üçüncülük maçı</label><select id="tournamentThirdPlace"><option value="false">Oynanmayacak</option><option value="true">Oynanacak</option></select></div></div>';
+ else box.innerHTML='<p><strong>Grup + Eleme:</strong> Önce gruplarda lig usulü mücadele, ardından üst tura çıkan oyuncular arasında eleme ağacı.</p><div class="tournament-form-grid"><div><label>Grup sayısı</label><input id="tournamentGroupCount" type="number" min="2" max="32" value="4"></div><div><label>Her gruptan çıkacak oyuncu</label><input id="tournamentQualifiers" type="number" min="1" max="16" value="2"></div><div><label>Eleme aşaması</label><select id="tournamentKnockoutMode"><option value="single">Tek maç</option><option value="home_away">Çift maç</option></select></div></div>';
+}
+function getTournamentSettings(){
+ const format=el("tournamentFormat").value,legs=el("tournamentLegs").value,settings={legs};
+ if(format==="league")settings.league_mode=el("tournamentLeagueMode")?.value||"round_robin";
+ if(format==="groups"||format==="hybrid"){settings.group_count=Math.max(2,Number(el("tournamentGroupCount")?.value||4));settings.qualifiers_per_group=Math.max(1,Number(el("tournamentQualifiers")?.value||2));}
+ if(format==="knockout"||format==="hybrid"){settings.knockout_mode=el("tournamentKnockoutMode")?.value||"single";settings.third_place=el("tournamentThirdPlace")?.value==="true";}
+ return settings;
+}
+async function createTournament(){
+ if(currentUser?.id!==ADMIN_ID){msg("tournamentAdminMessage","Bu işlem için yönetici yetkisi gerekli.");return;}
+ const name=el("tournamentName").value.trim(),season=el("tournamentSeason").value.trim(),capacity=Number(el("tournamentCapacity").value),format=el("tournamentFormat").value;
+ if(name.length<3||!Number.isInteger(capacity)||capacity<2||capacity>256){msg("tournamentAdminMessage","Turnuva adı en az 3 karakter, kapasite 2–256 arasında olmalı.");return;}
+ const starts=el("tournamentStart").value?new Date(el("tournamentStart").value).toISOString():null,deadline=el("tournamentDeadline").value?new Date(el("tournamentDeadline").value).toISOString():null;
+ if(starts&&deadline&&new Date(deadline)>new Date(starts)){msg("tournamentAdminMessage","Kayıt son tarihi başlangıç tarihinden sonra olamaz.");return;}
+ msg("tournamentAdminMessage","Turnuva oluşturuluyor...");
+ const payload={name,season:season||null,status:"open",participant_limit:capacity,format,description:el("tournamentDescription").value.trim()||null,settings:getTournamentSettings(),starts_at:starts,registration_deadline:deadline,registration_open:true};
+ const {data,error}=await db.from("tournaments").insert(payload).select("id").single();
+ if(error){msg("tournamentAdminMessage","Turnuva kaydedilemedi: "+error.message+" · Gerekli SQL kurulumunu uyguladığından emin ol.");return;}
+ msg("tournamentAdminMessage","Turnuva başarıyla oluşturuldu.");["tournamentName","tournamentSeason","tournamentDescription","tournamentStart","tournamentDeadline"].forEach(id=>el(id).value="");el("tournamentCapacity").value=16;loadTournaments();
+}
+async function toggleTournamentRegistration(id,isOpen){
+ if(currentUser?.id!==ADMIN_ID)return;
+ const {error}=await db.from("tournaments").update({registration_open:!isOpen}).eq("id",id);
+ if(error){alert("Kayıt durumu değiştirilemedi: "+error.message);return;}loadTournaments();
 }
 
 async function registerTournament(tournamentId){
- if(!currentUser){
-  openModal();
-  return;
- }
- const {error}=await db.from("tournament_registrations").insert({
-  tournament_id:tournamentId,
-  user_id:currentUser.id,
-  status:"pending"
- });
- alert(error?"Başvuru yapılamadı: "+error.message:"Katılım talebin gönderildi.");
+ if(!currentUser){openModal();return;}
+ const {data:t,error:te}=await db.from("tournaments").select("id,participant_limit,registration_open,status").eq("id",tournamentId).single();
+ if(te||!t){alert("Turnuva bilgisi alınamadı.");return;}
+ if(t.registration_open===false||["completed","finished","closed"].includes(t.status)){alert("Bu turnuvanın kayıtları kapalı.");return;}
+ const {error}=await db.rpc("register_for_tournament",{p_tournament_id:tournamentId});
+ alert(error?"Başvuru yapılamadı: "+error.message:"Katılım talebin gönderildi.");if(!error)loadTournaments();
 }
 
 async function joinDuelArena(){
@@ -1912,6 +1980,26 @@ async function loadRivalsH2H(){
  const pa=duelPlayers.find(p=>p.id===a),pb=duelPlayers.find(p=>p.id===b);
  box.innerHTML='<div class="rivals-h2h-score"><div><strong>'+Number(h.player_a_wins||0)+'</strong><span>'+safe(rivalsName(pa||{}))+' galibiyet</span></div><div class="rivals-h2h-mid">VS</div><div><strong>'+Number(h.player_b_wins||0)+'</strong><span>'+safe(rivalsName(pb||{}))+' galibiyet</span></div></div><div class="rivals-h2h-meta"><div><strong>'+Number(h.matches_played||0)+'</strong><span>MAÇ</span></div><div><strong>'+Number(h.draws||0)+'</strong><span>BERABERLİK</span></div><div><strong>'+Number(h.player_a_goals||0)+' - '+Number(h.player_b_goals||0)+'</strong><span>TOPLAM GOL</span></div></div><p class="muted" style="font-size:10px;margin-top:10px">Son karşılaşma: '+safe(rivalsDate(h.last_match_at))+' · Son form (A): '+safe(h.recent_form_a||"—")+'</p>';
 }
+async function loadMuseum(){
+ const box=el("museumSeasons");if(!box)return;box.innerHTML='<div class="notice">Sezon kayıtları yükleniyor...</div>';
+ const {data:seasons,error}=await db.rpc("get_rivals_season_archive",{p_limit:30});
+ if(error){box.innerHTML='<div class="notice">Müze verileri alınamadı: '+safe(error.message)+'. Sezon sıralaması için müze SQL kurulumunu çalıştır.</div>';return;}
+ if(!seasons?.length){box.innerHTML='<div class="notice">Henüz tamamlanmış haftalık sezon bulunmuyor. İlk sezon kapandığında şampiyon ve sıralama burada sergilenecek.</div>';return;}
+ box.innerHTML='';
+ for(const season of seasons){
+  const section=document.createElement("section");section.className="museum-season";
+  const champion=safe(season.champion_name||"Şampiyon belirlenmedi");
+  section.innerHTML=`<div class="museum-season-head"><div><div class="museum-kicker">WEEKLY LEAGUE ARCHIVE</div><h3 style="font-size:21px;margin:5px 0">${safe(season.season_label||"Haftalık sezon")}</h3><small class="muted">${safe(rivalsDate(season.starts_at))} – ${safe(rivalsDate(season.ends_at))}</small></div><span class="tournament-chip">SEZON TAMAMLANDI</span></div><div class="museum-champion"><div class="museum-crown">🏆</div><div><small class="museum-kicker">SEZON ŞAMPİYONU</small><strong style="display:block;font-size:18px">${champion}</strong><small class="muted">${Number(season.champion_points||0)} puan</small></div></div><div class="notice">Sezon sıralaması yükleniyor...</div>`;
+  box.appendChild(section);
+  const result=await db.rpc("get_rivals_season_standings",{p_season_id:season.season_id});
+  const tableBox=section.querySelector(".notice");
+  if(result.error){tableBox.textContent="Bu sezonun sıralaması yüklenemedi: "+result.error.message;continue;}
+  const rows=result.data||[];
+  if(!rows.length){tableBox.textContent="Bu sezona ait sıralama bulunamadı.";continue;}
+  tableBox.outerHTML='<div class="museum-scroll"><table class="museum-table"><thead><tr><th>#</th><th>OYUNCU</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AV</th><th>PUAN</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><strong>${Number(r.rank_no)}</strong></td><td><strong>${safe(r.display_name||r.username||"Oyuncu")}</strong><br><small class="muted">${safe(r.team_name||"Takımsız")}</small></td><td>${Number(r.matches_played||0)}</td><td>${Number(r.wins||0)}</td><td>${Number(r.draws||0)}</td><td>${Number(r.losses||0)}</td><td>${Number(r.goal_difference||0)>0?"+":""}${Number(r.goal_difference||0)}</td><td><strong>${Number(r.league_points||0)}</strong></td></tr>`).join("")+'</tbody></table></div>';
+ }
+}
+
 async function loadRivalsDashboard(){
  if(!currentUser){
   ["rivalsLeagueTable","rivalsMatchFeed","rivalsRecords","rivalsH2HResult"].forEach(id=>msg(id,"Verileri görüntülemek için giriş yap."));
@@ -2235,7 +2323,7 @@ async function startQuiz(level){
   const pairs=q.options.map((label,i)=>({label,correct:i===Number(q.correct_option)})).sort(()=>Math.random()-.5);
   return {...q,options:pairs.map(x=>x.label),correct_option:pairs.findIndex(x=>x.correct)};
  });
- currentIndex=0;quizScore=0;quizAnswers=[];showQuestion();
+ currentIndex=0;quizScore=0;quizAnswers=[];quizFinished=false;el("progress").style.width="0%";showQuestion();
 }
 function exitQuizPlay(){clearInterval(timerInterval);const mount=el("quizPlayMount");el("quizGame").classList.add("hidden");el("quizResult").classList.add("hidden");if(mount){if(el("quizGame"))el("quiz").querySelector(".container").append(el("quizGame"));if(el("quizResult"))el("quiz").querySelector(".container").append(el("quizResult"));}el("quizPlayOverlay").classList.add("hidden");}
 
@@ -2257,7 +2345,7 @@ function chooseAnswer(index){
  msg("score","PUAN · "+quizScore);el("nextQuestion").classList.add("hidden");
  // Cevap ve kısa açıklama için nefes aralığı; ardından otomatik geçiş.
  if(q.explanation){const clean=q.explanation.replace(/^\[\[RIVALS_TYPE:[^\]]+\]\]\s*/,"");if(clean)msg("answerFeedback",(correct?"✓ DOĞRU · +10 PUAN — ":index===-1?"SÜRE DOLDU · ":"✕ YANLIŞ · DOĞRU: "+correctText+" — ")+clean)}
- setTimeout(()=>{if(currentIndex<9){currentIndex++;showQuestion()}else finishQuiz()},1700);
+ setTimeout(()=>{if(currentIndex<9){currentIndex++;showQuestion()}else finishQuiz()},350);
 }
 async function saveQuizResult(){
  // Misafir oyuncular da quiz oynayabilir; liderlik kaydı için oturum gerekir.
@@ -2269,13 +2357,25 @@ async function saveQuizResult(){
  for(const payload of variants){const {error}=await db.from("quiz_results").insert(payload);if(!error)return true;lastError=error;if(!/column .* does not exist|schema cache|Could not find/i.test(error.message||""))break}
  console.warn("Quiz sonucu kaydedilemedi:",lastError);return false;
 }
-async function nextQuestion(){
- currentIndex++;if(currentIndex<10){showQuestion();return}
- clearInterval(timerInterval);el("quizGame").classList.add("hidden");el("quizResult").classList.remove("hidden");
- const saved=await saveQuizResult();const title=quizScore>=90?"EFSANE PERFORMANS":quizScore>=70?"GÜÇLÜ OYUN":quizScore>=50?"İYİ MÜCADELE":"BİR SONRAKİNE DAHA GÜÇLÜ";
- el("quizResult").innerHTML=`<div class="quiz-result-hero"><div class="quiz-kicker">RIVALS QUIZ · ${quizLevelName(quizLevel).toUpperCase()}</div><h2 style="margin:12px 0">${title}</h2><div class="quiz-result-score">${quizScore}<span style="font-size:20px;color:#9db8d8"> / 100</span></div><p style="color:#a9bdd6;margin-top:8px">${quizScore/10} doğru cevap · ${10-quizScore/10} yanlış veya boş</p><p style="color:${saved?'#65d6a8':'#e7b96b'};font-size:12px;margin-top:8px">${saved?'Sonucun liderlik tablosuna kaydedildi.':(currentUser?'Sonuç gösterildi; liderlik kaydı yapılamadı.':'Sonucun liderlik tablosuna kaydedilmesi için giriş yapmalısın.')}</p><button class="primary" style="margin-top:18px" onclick="resetQuizView();exitQuizPlay()">Quiz Merkezine Dön</button></div><div class="quiz-review"><h3 style="margin:16px 0 6px">Cevapların</h3>${quizAnswers.map((a,i)=>`<div class="quiz-review-item"><strong>${i+1}. ${safe(a.question)}</strong><small>${a.isCorrect?'✓ Doğru':'✕ Yanlış / Boş'}${a.explanation?' · '+safe(a.explanation.replace(/^\[\[RIVALS_TYPE:[^\]]+\]\]\s*/,'')):''}</small></div>`).join('')}</div>`;
+async function finishQuiz(){
+ if(quizFinished)return;quizFinished=true;
+ clearInterval(timerInterval);
+ el("quizGame").classList.add("hidden");el("quizResult").classList.remove("hidden");
+ el("progress").style.width="100%";
+ const correct=quizAnswers.filter(a=>a.isCorrect).length;
+ const title=quizScore>=90?"EFSANE PERFORMANS":quizScore>=70?"GÜÇLÜ OYUN":quizScore>=50?"İYİ MÜCADELE":"BİR SONRAKİNE DAHA GÜÇLÜ";
+ const rank=quizScore===100?"RIVALS LEGEND":quizScore>=80?"ELİT OYUNCU":quizScore>=60?"GÜÇLÜ RAKİP":quizScore>=40?"GELİŞEN OYUNCU":"AKADEMİ ADAYI";
+ el("quizResult").innerHTML=`<div class="quiz-result-hero"><div class="quiz-kicker">RIVALS QUIZ · ${quizLevelName(quizLevel).toUpperCase()} · SONUÇ RAPORU</div><h2 style="margin:12px 0">${title}</h2><div class="quiz-result-score">${quizScore}<span style="font-size:20px;color:#9db8d8"> / 100</span></div><p style="color:#a9bdd6;margin-top:8px">${rank}</p><div class="quiz-result-stats"><div><strong>${correct}</strong><small>DOĞRU</small></div><div><strong>${10-correct}</strong><small>YANLIŞ / BOŞ</small></div><div><strong>10</strong><small>SORU</small></div></div><p id="quizSaveStatus" style="color:#e7b96b;font-size:12px;margin-top:12px">Sonucun kaydediliyor...</p><div class="tournament-actions" style="justify-content:center;margin-top:18px"><button class="primary" onclick="startQuiz('${quizLevel}')">TEKRAR OYNA ↻</button><button class="secondary" onclick="resetQuizView();exitQuizPlay()">QUIZ MERKEZİNE DÖN</button></div></div><div class="quiz-review"><h3 style="margin:18px 0 8px">Cevap raporu</h3>${quizAnswers.map((a,i)=>`<div class="quiz-review-item"><strong>${i+1}. ${safe(a.question)}</strong><small>${a.isCorrect?'✓ Doğru':'✕ Yanlış / Boş'}${a.explanation?' · '+safe(a.explanation.replace(/^\\[\\[RIVALS_TYPE:[^\\]]+\\]\\]\\s*/,'')):''}</small></div>`).join('')}</div>`;
+ const saved=await saveQuizResult();
+ const status=el("quizSaveStatus");if(status){status.textContent=saved?'Sonucun liderlik tablosuna kaydedildi.':(currentUser?'Sonuç ekranda gösterildi; liderlik kaydı yapılamadı.':'Skorun kaydedilmesi için giriş yapmalısın.');status.style.color=saved?'#65d6a8':'#e7b96b';}
  loadQuizLeaderboard('all');
 }
+
+async function nextQuestion(){
+ // Eski arayüz uyumluluğu; sorular otomatik ilerler.
+ if(currentIndex<9){currentIndex++;showQuestion();}else await finishQuiz();
+}
+
 function resetQuizView(){clearInterval(timerInterval);el("quizGame").classList.add("hidden");el("quizResult").classList.add("hidden");el("progress").style.width="0%"}
 async function loadQuizLeaderboard(period='all',button=null){
  document.querySelectorAll('.quiz-board-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.period===period));const box=el('quizLeaderboard');box.innerHTML='<p class="muted">Sıralama yükleniyor...</p>';
