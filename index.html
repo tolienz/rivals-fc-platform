@@ -427,6 +427,30 @@ border-radius:30px;background:#142744;color:#fff
   .duel-type-grid{gap:8px;}
   .duel-type-card{padding:12px 8px;}
 }
+
+/* HAFTALIK LIG SEZONU */
+.rivals-season-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px;border:1px solid #29476b;border-radius:14px;background:linear-gradient(135deg,#10223a,#0a1423);margin:14px 0 18px}
+.rivals-season-kicker{font-size:10px;letter-spacing:1.4px;color:#8fbaff;font-weight:800}
+.rivals-season-title{font-size:19px;font-weight:850;margin:5px 0}
+.rivals-season-sub{font-size:12px;color:#9aabc2}
+.rivals-countdown{display:flex;gap:7px;align-items:center}
+.rivals-count-unit{min-width:48px;padding:9px 7px;text-align:center;border:1px solid #2d4c72;border-radius:9px;background:#091321}
+.rivals-count-unit strong{display:block;font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+.rivals-count-unit small{font-size:9px;color:#91a5c0;text-transform:uppercase}
+.rivals-season-archive{margin-top:12px}
+.rivals-archive-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid #263d5e;font-size:12px}
+.rivals-archive-row strong{color:#dceaff}
+.duel-evidence-form{padding:13px;margin-top:12px;border:1px solid #2b4566;border-radius:12px;background:#0a1422}
+.duel-evidence-form .evidence-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.duel-evidence-form .evidence-field{min-width:0}
+.duel-evidence-form label{display:block;margin:7px 0 5px;font-size:11px;color:#aebed3}
+.duel-evidence-form input:not([type=file]){width:100%;min-width:0;padding:10px 11px;border:1px solid #304765;border-radius:8px;background:#070e19;color:#fff;font-size:13px}
+.duel-evidence-form .evidence-file{display:flex;align-items:center;gap:10px;padding:10px;border:1px dashed #3a5b83;border-radius:9px;background:#0c1b2e}
+.duel-evidence-form input[type=file]{width:100%;font-size:11px;color:#aebed3}
+.duel-evidence-form .evidence-preview{display:none;max-width:100%;max-height:150px;object-fit:contain;margin:10px auto 0;border-radius:8px;background:#050a12}
+.duel-evidence-form .evidence-submit{width:100%;margin-top:10px;padding:11px}
+@media(max-width:520px){.rivals-season-card{grid-template-columns:1fr}.rivals-countdown{justify-content:flex-start}.rivals-count-unit{flex:1}.rivals-count-unit strong{font-size:18px}.duel-evidence-form .evidence-grid{grid-template-columns:1fr 1fr}.duel-evidence-form{padding:11px}}
+
 </style>
 </head>
 <body>
@@ -603,8 +627,17 @@ border-radius:30px;background:#142744;color:#fff
    </div>
    <p class="muted">Yalnızca admin tarafından onaylanan maçlar lig ve istatistiklere yansır.</p>
 
+   <div class="rivals-season-card">
+    <div><span class="rivals-season-kicker">AKTİF HAFTALIK SEZON</span><div class="rivals-season-title" id="rivalsSeasonTitle">Haftalık Lig</div><div class="rivals-season-sub" id="rivalsSeasonDates">Pazartesi 00.00 – Pazar 23.59 · Türkiye saati</div></div>
+    <div><div class="rivals-season-kicker" style="text-align:center;margin-bottom:7px">SEZONUN BİTİŞİNE</div><div class="rivals-countdown"><div class="rivals-count-unit"><strong id="rivalsCdDays">0</strong><small>Gün</small></div><div class="rivals-count-unit"><strong id="rivalsCdHours">00</strong><small>Saat</small></div><div class="rivals-count-unit"><strong id="rivalsCdMinutes">00</strong><small>Dakika</small></div><div class="rivals-count-unit"><strong id="rivalsCdSeconds">00</strong><small>Saniye</small></div></div></div>
+   </div>
    <div class="rivals-insight-panel">
-    <div class="rivals-panel-title"><div><span class="rivals-kicker">RESMÎ SIRALAMA</span><h3>Lig Tablosu</h3></div><span class="rivals-live-dot">ONAYLI MAÇLAR</span></div>
+    <div class="rivals-panel-title"><div><span class="rivals-kicker">BU HAFTANIN SIRALAMASI</span><h3>Haftalık Lig Tablosu</h3></div><span class="rivals-live-dot">AKTİF SEZON</span></div>
+    <div id="rivalsWeeklyLeagueTable" class="notice">Haftalık tablo yükleniyor...</div>
+    <div class="rivals-season-archive"><div class="rivals-panel-title"><div><span class="rivals-kicker">ÖNCEKİ SEZONLAR</span><h3>Sezon Arşivi</h3></div></div><div id="rivalsSeasonArchive" class="notice">Sezon arşivi yükleniyor...</div></div>
+   </div>
+   <div class="rivals-insight-panel">
+    <div class="rivals-panel-title"><div><span class="rivals-kicker">TÜM ZAMANLAR</span><h3>Genel Lig Tablosu</h3></div><span class="rivals-live-dot">KALICI SIRALAMA</span></div>
     <div id="rivalsLeagueTable" class="notice">Lig tablosu yükleniyor...</div>
    </div>
 
@@ -825,7 +858,7 @@ function showPage(id){
  if(id==="players")loadPlayers();
  if(id==="profile")loadProfile();
  if(id==="tournaments")loadTournaments();
- if(id==="duels")loadDuels();
+ if(id==="duels"){loadDuels();updateRivalsCountdown();}
  if(id==="announcements")loadAnnouncements();
 }
 
@@ -1516,17 +1549,13 @@ async function loadDuels(){
      <button class="secondary danger" onclick="respondDuel('${d.id}','reject')">Reddet</button></div>`;
    }else if(d.status==="accepted"){
     actions=`<div class="duel-evidence-form">
-     <strong>Maç Sonucu Kanıtı</strong>
-     <p class="muted" style="margin-top:6px">Maçı kazanan oyuncu ekran görüntüsünü ve skor bilgilerini göndermelidir. Puan, admin onayından sonra eklenir.</p>
-     ${evidence?.review_status==="rejected"?'<p style="color:#ff8585;margin-top:8px">Önceki kanıt reddedildi. Yeni kanıt gönderebilirsin.</p>':""}
-     <label>Kazanan takım adı</label><input id="winnerTeam-${d.id}" placeholder="Kazananın takım adı">
-     <label>Rakip takım adı</label><input id="opponentTeam-${d.id}" placeholder="Rakibin takım adı">
-     <div class="score-fields">
-      <div><label>Kazanan skor</label><input id="winnerScore-${d.id}" type="number" min="1" step="1" placeholder="3"></div>
-      <div><label>Rakip skor</label><input id="opponentScore-${d.id}" type="number" min="0" step="1" placeholder="1"></div>
-     </div>
-     <label>Maç ekran görüntüsü</label><input id="duelFile-${d.id}" type="file" accept="image/*">
-     <button class="primary" style="margin-top:12px" onclick="submitDuelEvidence('${d.id}')">KANITI GÖNDER</button>
+     <div class="row-between"><strong>Maç sonucunu bildir</strong><span class="duel-status">Admin onaylı</span></div>
+     <p class="muted" style="font-size:11px;margin:5px 0 9px">Kazananın bilgilerini ve maç ekran görüntüsünü ekle.</p>
+     ${evidence?.review_status==="rejected"?'<p style="color:#ff8585;font-size:11px;margin:6px 0">Önceki kanıt reddedildi. Yeni kanıt gönderebilirsin.</p>':""}
+     <div class="evidence-grid"><div class="evidence-field"><label>Kazanan takım</label><input id="winnerTeam-${d.id}" placeholder="Takım adı"></div><div class="evidence-field"><label>Rakip takım</label><input id="opponentTeam-${d.id}" placeholder="Takım adı"></div></div>
+     <div class="evidence-grid"><div class="evidence-field"><label>Kazanan skor</label><input id="winnerScore-${d.id}" type="number" min="1" step="1" placeholder="3"></div><div class="evidence-field"><label>Rakip skor</label><input id="opponentScore-${d.id}" type="number" min="0" step="1" placeholder="1"></div></div>
+     <label>Maç ekran görüntüsü</label><div class="evidence-file"><input id="duelFile-${d.id}" type="file" accept="image/*" onchange="previewDuelEvidence('${d.id}')"></div><img id="duelPreview-${d.id}" class="evidence-preview" alt="Maç ekran görüntüsü ön izlemesi">
+     <button class="primary evidence-submit" onclick="submitDuelEvidence('${d.id}')">KANITI GÖNDER</button>
      </div>`;
    }else if(d.status==="under_review"){
     actions='<p class="muted" style="margin-top:10px">Kanıt admin incelemesinde. Onaylandığında puan otomatik işlenecek.</p>';
@@ -1555,6 +1584,33 @@ async function loadDuels(){
  }else{
   el("duelAdminPanel").classList.add("hidden");
  }
+}
+
+function getIstanbulWeekBounds(now=new Date()){
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(now);
+ const v=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+ const local=new Date(Date.UTC(Number(v.year),Number(v.month)-1,Number(v.day),Number(v.hour),Number(v.minute),Number(v.second)));
+ const day=(local.getUTCDay()+6)%7;
+ const monday=new Date(local);monday.setUTCDate(local.getUTCDate()-day);monday.setUTCHours(0,0,0,0);
+ const nextMonday=new Date(monday);nextMonday.setUTCDate(monday.getUTCDate()+7);
+ const offset=3*60*60*1000;
+ return {start:new Date(monday.getTime()-offset),end:new Date(nextMonday.getTime()-offset),localStart:monday,localEnd:nextMonday};
+}
+function updateRivalsCountdown(){
+ const b=getIstanbulWeekBounds();const diff=Math.max(0,b.end.getTime()-Date.now());
+ const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),minutes=Math.floor(diff%3600000/60000),seconds=Math.floor(diff%60000/1000);
+ if(el("rivalsCdDays")){el("rivalsCdDays").textContent=days;el("rivalsCdHours").textContent=String(hours).padStart(2,"0");el("rivalsCdMinutes").textContent=String(minutes).padStart(2,"0");el("rivalsCdSeconds").textContent=String(seconds).padStart(2,"0");}
+ const start=b.localStart,end=b.localEnd;
+ const fmt=d=>new Intl.DateTimeFormat("tr-TR",{timeZone:"UTC",day:"2-digit",month:"long"}).format(d);
+ if(el("rivalsSeasonTitle"))el("rivalsSeasonTitle").textContent="Haftalık Lig · "+fmt(start);
+ if(el("rivalsSeasonDates"))el("rivalsSeasonDates").textContent=fmt(start)+" Pazartesi 00.00 – "+fmt(new Date(end.getTime()-86400000))+" Pazar 23.59 · Türkiye saati";
+}
+function previewDuelEvidence(duelId){
+ const file=el("duelFile-"+duelId)?.files?.[0],img=el("duelPreview-"+duelId);
+ if(!img)return;
+ if(!file){img.removeAttribute("src");img.style.display="none";return;}
+ if(!file.type.startsWith("image/")){alert("Lütfen bir görsel dosyası seç.");return;}
+ img.src=URL.createObjectURL(file);img.style.display="block";
 }
 
 async function submitDuelEvidence(duelId){
@@ -1625,6 +1681,7 @@ async function loadDuelLeaderboard(mode="all"){
 
 
 let rivalsLeagueRows=[];
+setInterval(updateRivalsCountdown,1000);
 let rivalsFeedRows=[];
 
 function rivalsName(row){
@@ -1635,8 +1692,8 @@ function rivalsDate(value){
  const date=new Date(value);
  return Number.isNaN(date.getTime())?"Tarih bilgisi yok":date.toLocaleDateString("tr-TR",{day:"2-digit",month:"short",year:"numeric"});
 }
-function renderRivalsLeague(rows){
- const box=el("rivalsLeagueTable");
+function renderRivalsLeague(rows,targetId="rivalsLeagueTable"){
+ const box=el(targetId);
  if(!box)return;
  if(!rows?.length){box.innerHTML='<div class="arena-empty">Henüz onaylanmış maç verisi bulunmuyor.</div>';return;}
  box.innerHTML='<div class="rivals-table-scroll"><table class="rivals-league-table"><thead><tr><th>#</th><th>OYUNCU</th><th>O</th><th>G</th><th>B</th><th>M</th><th>AG</th><th>YG</th><th>AV</th><th>PUAN</th><th>FORM</th></tr></thead><tbody>'+
@@ -1719,10 +1776,18 @@ async function loadRivalsDashboard(){
  const leagueBox=el("rivalsLeagueTable"),feedBox=el("rivalsMatchFeed");
  if(leagueBox)leagueBox.textContent="Lig tablosu yükleniyor...";
  if(feedBox)feedBox.textContent="Maçlar yükleniyor...";
- const [leagueResult,feedResult]=await Promise.all([
+ const [leagueResult,feedResult,weeklyResult,archiveResult]=await Promise.all([
   db.rpc("get_rivals_league_table",{p_period:"all"}),
-  db.rpc("get_rivals_match_feed",{p_limit:50,p_offset:0})
+  db.rpc("get_rivals_match_feed",{p_limit:50,p_offset:0}),
+  db.rpc("get_rivals_weekly_league"),
+  db.rpc("get_rivals_season_archive",{p_limit:8})
  ]);
+ const weeklyBox=el("rivalsWeeklyLeagueTable"),archiveBox=el("rivalsSeasonArchive");
+ if(weeklyResult.error){if(weeklyBox)weeklyBox.textContent="Haftalık tablo için SQL kurulumu gerekli: "+weeklyResult.error.message;}
+ else if(weeklyBox){renderRivalsLeague(weeklyResult.data||[],"rivalsWeeklyLeagueTable");}
+ if(archiveResult.error){if(archiveBox)archiveBox.textContent="Sezon arşivi yüklenemedi: "+archiveResult.error.message;}
+ else if(archiveBox){const seasons=archiveResult.data||[];archiveBox.innerHTML=seasons.length?seasons.map(x=>'<div class="rivals-archive-row"><span><strong>'+safe(x.season_label||"Haftalık sezon")+'</strong><br><small class="muted">'+safe(rivalsDate(x.starts_at))+' – '+safe(rivalsDate(x.ends_at))+'</small></span><span style="text-align:right"><strong>'+safe(x.champion_name||"Şampiyon belirlenmedi")+'</strong><br><small class="muted">'+Number(x.champion_points||0)+' puan</small></span></div>').join(""):'<div class="arena-empty">Henüz tamamlanmış sezon yok.</div>';}
+ updateRivalsCountdown();
  if(leagueResult.error){
   if(leagueBox)leagueBox.textContent="Lig tablosu yüklenemedi: "+leagueResult.error.message;
   rivalsLeagueRows=[];
