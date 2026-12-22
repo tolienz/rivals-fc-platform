@@ -782,8 +782,8 @@ body.duel-ritual-open .arena-sticky-countdown,body.duel-ritual-open .arena-modul
   <div class="quiz-hero">
    <div class="quiz-kicker">RIVALS ARENA · eFOOTBALL KNOWLEDGE TEST</div>
    <h2>Kartları ne kadar iyi tanıyorsun?</h2>
-   <p>Gerçek eFootball kartları, dört seçenek ve zamana karşı mücadele. Her doğru cevap 10 puan. En yüksek skorunu liderlik tablosuna taşı.</p>
-   <div class="quiz-meta"><span>10 Soru</span><span>4 Gerçek Seçenek</span><span>100 Maksimum Puan</span><span>Her doğru +10</span></div>
+   <p>eFootball bilgini, becerilerini ve taktik zekânı test et. Her oyunda geniş soru havuzundan farklı sorular seçilir; cevap seçenekleri de karıştırılır. Her doğru cevap 10 puan.</p>
+   <div class="quiz-meta"><span>10 Soru</span><span>200+ Soru Havuzu</span><span>4 Seçenek</span><span>100 Maksimum Puan</span><span>Her doğru +10</span></div>
   </div>
   <div class="quiz-rank-grid">
    <div class="quiz-level-card"><div class="level-tag">01 · ISINMA TURU</div><h3>🟢 Akademi</h3><p>10 soru · 30 saniye / soru</p><button class="primary" onclick="startQuiz('kolay')">QUIZE BAŞLA →</button></div>
@@ -2142,6 +2142,135 @@ const builtInQuizBank={
   {question:"eFootball'da oyuncu oyun tarzı (Playing Style) neyi etkiler?",options:["Oyuncunun sahadaki hareket ve pozisyon alma eğilimlerini","Kartın rengini","Takımın forma numaralarını","Maçın devre sayısını"],correct_option:0,explanation:"Playing Style, oyuncunun sahadaki hareket alışkanlıklarını ve konumlanmasını etkiler."}
  ]
 };
+
+// Rivals Arena genişletilmiş, çevrimdışı soru havuzu.
+// Kaynak: KONAMI eFootball rehberi ve v6.0.0 notları; beceri açıklamaları için güncel beceri rehberleri.
+const rivalsSkillFacts = [
+{name:"Blitz Curler",desc:"%50 ve üzeri güçte kontrollü şutlarda daha keskin kavis ve isabet sağlar.",scenario:"Ceza sahası dışından kavisli kontrollü şutlarla kaleyi tehdit etmek isteyen oyuncu için hangi özel beceri öne çıkar?"},
+{name:"Low Screamer",desc:"%50 güçte Stunning Shot ile güçlü ve alçak şut yapmayı sağlar.",scenario:"Oyuncu, uygun koşulda sert ve alçak bir Stunning Shot göndermek istiyor. Hangi beceri gerekir?"},
+{name:"Momentum Dribbling",desc:"Hücum bölgesinde top sürerken dripling özelliklerini geliştirir.",scenario:"Rakip yarı sahada top sürerek adam eksiltmek isteyen hücumcu için hangi özel beceri uygundur?"},
+{name:"Visionary Pass",desc:"Pas alan takım arkadaşının ilk kontrol, tek pas ve ilk vuruş kalitesine katkı sağlar.",scenario:"Pas veren orta saha, pası alan takım arkadaşının ilk kontrolünü ve tek dokunuş aksiyonunu desteklemek istiyor. Hangi beceri?"},
+{name:"Phenomenal Pass",desc:"Alışılmadık vücut pozisyonlarından verilen pasların kalitesini artırır.",scenario:"Dengesiz veya ters vücut pozisyonunda pas çıkarması gereken oyun kurucu için hangi beceri öne çıkar?"},
+{name:"Phenomenal Finishing",desc:"Dengesiz veya uygun olmayan vücut pozisyonlarından yapılan bitirişleri güçlendirir.",scenario:"Forvet, yüzü kaleye dönük değilken veya dengesizken şut çekiyor. Hangi özel beceri bu duruma yöneliktir?"},
+{name:"Aerial Fort",desc:"Hava mücadelelerindeki etkinliği artırır.",scenario:"Stoperin kendi ceza sahasında hava toplarında daha etkili olması isteniyor. Hangi beceri seçilmelidir?"},
+{name:"Bullet Header",desc:"Kafa vuruşlarının gücünü ve isabetini artırır.",scenario:"Santraforun ortalarda daha güçlü ve isabetli kafa vuruşu yapması hedefleniyor. Hangi beceri?"},
+{name:"Edged Crossing",desc:"Orta açma isabetini artırır.",scenario:"Bekin kanattan gönderdiği ortaların isabetini artırmaya yönelik özel beceri hangisidir?"},
+{name:"Fortress",desc:"Devre arasında takım öndeyken savunma performansını artırır.",scenario:"Takım devre arasında önde ve savunma oyuncusunun savunma performansını destekleyen koşullu beceri aranıyor. Hangisi?"},
+{name:"Game-Changing Pass",desc:"Devre arasında takım önde değilken pas performansını artırır.",scenario:"Takım devre arasında berabere veya gerideyken pas kalitesine katkı sağlayan özel beceri hangisidir?"},
+{name:"GK Directing Defense",desc:"Kalecinin savunma hattının performansını destekler.",scenario:"Kalecinin arkasındaki savunma hattına katkı sağlayan kaleci özel becerisi hangisidir?"},
+{name:"GK Spirit Roar",desc:"Kalecinin takım arkadaşlarının fiziksel mücadelesini destekler.",scenario:"Kalecinin takım arkadaşlarının fiziksel mücadele gücünü desteklemesi için hangi beceri kullanılır?"},
+{name:"Long-Reach Tackle",desc:"Ayakta müdahalelerin erişim mesafesini ve başarı ihtimalini artırır.",scenario:"Savunmacının ayakta müdahalede daha geniş erişim alanına ihtiyaç duyduğu durumda hangi beceri öne çıkar?"},
+{name:"Magnetic Feet",desc:"Yakın markaj altında top kontrolünü korumaya yardımcı olur.",scenario:"Dar alanda rakip yakın markaj yaparken topu kontrol altında tutmak isteyen oyuncu için hangi beceri uygundur?"},
+{name:"Acceleration Burst",desc:"Topla driplingden çıkıştaki hızlanmayı artırır.",scenario:"Oyuncu kısa bir yön değişiminin ardından topla aniden hızlanmak istiyor. Hangi beceri?"},
+{name:"Attack Trigger",desc:"Top takımdayken takım arkadaşlarının hücum farkındalığını artırır.",scenario:"Topa sahipken takım arkadaşlarının hücuma katılma farkındalığını destekleyen özel beceri hangisidir?"},
+{name:"Attacking Surge",desc:"Rakip yarı sahadaki oyuncuların hızını artırır.",scenario:"Rakip yarı sahada bulunan takım arkadaşlarının hızına katkı sağlayan özel beceri hangisidir?"},
+{name:"Acrobatic Finishing",desc:"Zor ve akrobatik vuruşlarla yapılan bitirişleri destekler.",scenario:"Oyuncu zor pozisyonda akrobatik bir vuruşla şut çekiyor. Hangi beceri bu aksiyonla ilişkilidir?"},
+{name:"One-touch Pass",desc:"Tek dokunuşla yapılan pasların kalitesini destekler.",scenario:"Orta sahada topu bekletmeden hızlı pas bağlantısı kurmak isteyen oyuncu için hangi beceri önemlidir?"},
+{name:"Through Passing",desc:"Ara pasların isabetini destekler.",scenario:"Savunma arkasına koşu yapan forvete ara pas atacak oyun kurucu için hangi beceri uygundur?"},
+{name:"First-time Shot",desc:"Topu kontrol etmeden yapılan ilk vuruş şutlarını destekler.",scenario:"Ceza sahasında gelen pası kontrol etmeden şutlamak isteyen forvet için hangi beceri?"},
+{name:"Interception",desc:"Rakibin paslarını kesmeye yardımcı olur.",scenario:"DMF'nin rakip pas kanallarını okuyup pas aralarını kesmesi hedefleniyor. Hangi beceri?"},
+{name:"Man Marking",desc:"Rakip oyuncuyu adam adama takip etmeyi destekler.",scenario:"Bir savunmacının belirli rakip hücumcuyu yakından takip etmesi için hangi beceri?"},
+{name:"Track Back",desc:"Oyuncunun savunmaya geri dönerek yardım etmesini destekler.",scenario:"Hücumdan sonra savunmaya geri koşup takımına yardım etmesi istenen oyuncu için hangi beceri?"},
+{name:"Fighting Spirit",desc:"Baskı ve yorgunluk koşullarında oyuncunun performansını destekler.",scenario:"Maçın ilerleyen bölümünde baskı altında ve yorulmuşken performansını koruması beklenen oyuncu için hangi beceri?"},
+{name:"Pinpoint Crossing",desc:"Kanattan gönderilen ortaların isabetini destekler.",scenario:"Kanat oyuncusu veya bek, hedef oyuncuya daha isabetli orta göndermek istiyor. Hangi beceri?"},
+{name:"Aerial Superiority",desc:"Hava topu mücadelelerindeki üstünlüğü destekler.",scenario:"Hava topu mücadelesinde daha etkili olmak isteyen stoper için hangi beceri?"},
+{name:"Weighted Pass",desc:"Özellikle uzun ve havadan pasların uygun ağırlıkta gönderilmesini destekler.",scenario:"Takım arkadaşının koşu yoluna ölçülü uzun veya havadan pas göndermek isteyen oyuncu için hangi beceri?"},
+{name:"Long-Range Shooting",desc:"Uzak mesafeden çekilen şutları destekler.",scenario:"Ceza sahası dışından şut tehdidi oluşturmak isteyen orta saha için hangi beceri?"},
+{name:"Super-sub",desc:"Oyuncu ikinci yarıda yedekten oyuna girdiğinde performansına katkı sağlar.",scenario:"Oyuna ikinci yarıda yedekten girecek oyuncunun etkisini artırmak için hangi beceri aranır?"},
+{name:"Blocker",desc:"Savunma oyuncusunun şut ve pasları bloklamasına yardımcı olur.",scenario:"Savunmacının şut ve pas yollarını kapatıp blok yapma becerisini destekleyen yetenek hangisidir?"},
+{name:"Sliding Tackle",desc:"Kayarak müdahalelerin etkinliğini destekler.",scenario:"Topa kayarak müdahale etmeyi daha etkili kullanmak isteyen savunmacı hangi beceriye ihtiyaç duyar?"},
+{name:"Double Touch",desc:"Çift dokunuş çalım hareketini yapabilmeyi sağlar.",scenario:"Dar alanda rakibi çift dokunuş hareketiyle geçmek isteyen oyuncu için hangi beceri gerekir?"},
+{name:"Outside Curler",desc:"Ayağın dışıyla yapılan vuruş ve pasları destekler.",scenario:"Oyuncunun ayağının dışıyla şut veya pas çıkarması için hangi beceri gerekir?"},
+{name:"No Look Pass",desc:"Bakış yönünü farklı göstererek pas vermeyi destekler.",scenario:"Rakibi yanıltmak amacıyla bakış yönünü farklı göstererek pas atmak isteyen oyuncu hangi beceriyi kullanır?"},
+{name:"GK High Punt",desc:"Kalecinin yüksek ve uzun degaj yapmasını destekler.",scenario:"Kalecinin topu eliyle yüksek ve uzak mesafeye göndermesi için hangi beceri gerekir?"},
+{name:"GK Low Punt",desc:"Kalecinin alçak ve hızlı degaj yapmasını destekler.",scenario:"Kaleci topu alçak ve hızlı şekilde takım arkadaşına göndermek istiyor. Hangi beceri?"},
+{name:"Captaincy",desc:"Kaptanlık özelliğiyle takımın maç içi dayanıklılık etkisini destekler.",scenario:"Takım kaptanının saha içindeki liderlik etkisiyle ilişkilendirilen beceri hangisidir?"},
+{name:"Heading",desc:"Kafa vuruşlarının etkinliğini destekler.",scenario:"Bir oyuncunun kafa vuruşu becerisini geliştirmeye yönelik temel yetenek hangisidir?"}
+];
+function makeRivalsQ(id,level,type,question,answer,wrong,explanation){
+ const opts=[answer,...wrong.slice(0,3)];
+ return {id,level,type,question,options:opts,correct_option:0,explanation};
+}
+const rivalsExtraQuizBank=[];
+const skillNames=rivalsSkillFacts.map(x=>x.name);
+const skillDescriptions=rivalsSkillFacts.map(x=>x.desc);
+rivalsSkillFacts.forEach((f,i)=>{
+ const distractNames=[skillNames[(i+5)%skillNames.length],skillNames[(i+13)%skillNames.length],skillNames[(i+23)%skillNames.length]];
+ const distractDesc=[skillDescriptions[(i+4)%skillDescriptions.length],skillDescriptions[(i+12)%skillDescriptions.length],skillDescriptions[(i+21)%skillDescriptions.length]];
+ rivalsExtraQuizBank.push(makeRivalsQ(`skill-def-${i}`,'kolay','skill',`“${f.desc}” açıklaması hangi oyuncu becerisine aittir?`,f.name,distractNames,`${f.name}: ${f.desc}`));
+ rivalsExtraQuizBank.push(makeRivalsQ(`skill-scenario-${i}`,'orta','skill',f.scenario,f.name,distractNames,`${f.name}: ${f.desc}`));
+ rivalsExtraQuizBank.push(makeRivalsQ(`skill-detail-${i}`,'zor','skill',`${f.name} becerisinin doğru açıklaması hangisidir?`,f.desc,distractDesc,`${f.name}: ${f.desc}`));
+});
+// KONAMI'nin genel oyun rehberi ve v6.0.0 sürüm notlarından hazırlanmış temel mekanik soruları.
+const coreQuizQuestions=[
+['kolay','eFootball’da Oyuncu İlerlemesi puanları ne zaman kazanılır?','Oyuncu seviye atladığında',['Sadece maç kaybedince','Yalnızca forma değiştirince','Sadece penaltı atınca'],'Oyuncular seviye atladıkça İlerleme Puanı kazanır.'],
+['kolay','Oyuncu İlerlemesi puanları temel olarak ne için kullanılır?','Oyuncu özelliklerini geliştirmek',['Stadyum kapasitesini artırmak','Maç süresini uzatmak','Forma rengini değiştirmek'],'İlerleme Puanları oyuncu özelliklerini geliştirmek için dağıtılır.'],
+['kolay','Otomatik Gelişim seçeneği ne yapar?','Puanları genel reytingi yükseltecek şekilde otomatik dağıtır',['Bütün becerileri siler','Oyuncuyu otomatik transfer eder','Takım dizilişini rastgele değiştirir'],'Otomatik Gelişim, genel reytingi en üst düzeye çıkarmayı hedefler.'],
+['kolay','Manuel Gelişim seçeneğinin avantajı nedir?','Oyuncu özelliklerini kendi tercihine göre dağıtabilmek',['Her oyuncuya aynı puanı vermek','Kart türünü değiştirmek','Oyuncunun yaşını değiştirmek'],'Manuel Gelişim, oyuncuyu kişisel tercihe göre özelleştirmeyi sağlar.'],
+['kolay','KONAMI rehberine göre Beceri Antrenmanı ile en fazla kaç ek beceri eklenebilir?','5',['2','3','10'],'Resmî rehberde en fazla 5 ek beceri belirtilir.'],
+['kolay','Pozisyon Antrenmanı en fazla kaç uygun pozisyon ustalığını artırabilir?','2',['1','4','5'],'Resmî rehberde en fazla iki uygun pozisyon belirtilir.'],
+['kolay','Oyuncu Birleşimi hangi iki unsuru başka oyuncuya aktarabilir?','Deneyim puanı ve ek oyuncu becerileri',['Takım puanı ve lig sırası','Forma ve stadyum','Maç geçmişi ve kupalar'],'Oyuncu Birleşimi deneyim puanlarını ve ek becerileri aktarabilir.'],
+['kolay','Booster’ların temel işlevi nedir?','Belirli oyuncu özelliklerini artırmak',['Oyuncu yaşını düşürmek','Maç süresini kısaltmak','Takım adını değiştirmek'],'Booster’lar belirli oyuncu istatistiklerini yükseltir.'],
+['kolay','Booster’lar oyuncu özelliklerinin hangi sınırın üzerine çıkmasına katkı sağlayabilir?','99',['50','75','90'],'KONAMI rehberi Booster’ların 99 tavanının üzerine çıkmaya katkı sağlayabildiğini belirtir.'],
+['kolay','eFootball’da GP ve eFootball Coin aynı kaynak mıdır?','Hayır, farklı oyun içi kaynaklardır',['Evet, tamamen aynıdır','İkisi de oyuncu mevkisidir','İkisi de maç süresidir'],'GP ve eFootball Coin farklı kullanım alanlarına sahip kaynaklardır.'],
+['orta','Bir menajerin takım oyun tarzı ustalığı neden önemlidir?','Seçilen takım oyun tarzının daha etkili işlemesine katkı sağlar',['Oyuncuların forma numarasını belirler','Maç süresini uzatır','Rakibin kadrosunu gösterir'],'KONAMI, seçilen takım oyun tarzında yüksek ustalığa sahip menajer önerir.'],
+['orta','Oyuncu İlerlemesi sıfırlanabilir mi?','Evet, yeniden puan dağıtılabilir',['Hayır, bir kez dağıtılınca kalıcıdır','Sadece yeni hesap açınca','Yalnızca maç sırasında'],'Resmî rehbere göre oyuncu ilerlemesi sıfırlanabilir.'],
+['orta','eFootball v6.0.0 ile eklenen yeni takım oyun tarzı hangisidir?','Overload',['Counter Target','All Out Attack','Park the Bus'],'v6.0.0 güncellemesi Overload takım oyun tarzını ekledi.'],
+['orta','v6.0.0 ile Oyun Planı’na eklenen yeni seçenek hangisidir?','Fluid Formation',['Penalty Formation','Golden Goal','Quick Substitution'],'Fluid Formation v6.0.0 ile eklendi.'],
+['orta','v6.0.0 ile hangi yeni komut eklendi?','Dynamic Volley',['Power Header','Double Sprint','Auto Tackle'],'KONAMI v6.0.0 notlarında Dynamic Volley yeni komut olarak listelenir.'],
+['orta','v6.0.0 ile oyuncu Playing Style yapısında hangi değişiklik yapıldı?','Hücum ve savunma oyun tarzları olarak ayrıldı',['Tamamen kaldırıldı','Sadece kalecilere verildi','Forma numarasına bağlandı'],'Güncellemede hücum ve savunma oyun tarzları ayrıştırıldı.'],
+['orta','Dream Team deneyimi hangi dönemsel yapıya ayrılır?','Sezonlar / Phases',['Sadece tek lig sezonuna','Sadece çevrimdışı kupalara','Günlük maçlara'],'KONAMI Dream Team yapısını dönemsel sezonlar/fazlar üzerinden açıklar.'],
+['orta','Quick Match maçları kullanıcıların maç kayıtlarına sayılır mı?','Hayır, maç kayıtlarına sayılmaz',['Evet, her zaman sayılır','Sadece beraberlik sayılır','Sadece ilk yarı sayılır'],'KONAMI genel rehberinde Quick Match kayıtlarınıza dahil edilmez.'],
+['orta','Friend Match hangi özelliğiyle öne çıkar?','Tercih edilen maç ayarlarıyla çevrimiçi arkadaş maçı oynatır',['Sadece yapay zekâya karşı oynatır','Kart geliştirme menüsüdür','Oyuncu transfer pazarıdır'],'Friend Match çevrimiçi arkadaş maçları için kullanılır.'],
+['orta','Match Pass ile ödül kazanmanın temel yolu nedir?','Maçları tamamlamak',['Sadece oyuncu satmak','Forma düzenlemek','Menajer değiştirmek'],'KONAMI Match Pass üzerinden maç tamamlayarak ödül kazanılabildiğini belirtir.'],
+['zor','İki kartın aynı futbolcuya ait olması neden aynı gelişim planının her zaman uygun olduğu anlamına gelmez?','Kartların özellikleri ve oyun tarzları farklı olabilir',['Bütün kartların istatistikleri aynıdır','Kart rengi maç içi hızı belirler','Her kart aynı pozisyonda oynar'],'Kart sürümü, özellikler ve oyun tarzı gelişim kararını değiştirebilir.'],
+['zor','Bir stoperin yalnızca Savunma Farkındalığı ve Top Kapma değerlerini artırıp hızını ihmal etmesi hangi riski doğurabilir?','Savunma arkasına atılan toplarda yetişememek',['Kafa vuruşlarının otomatik gol olması','Pasların her zaman isabetsizleşmesi','Kalecinin kontrolünü kaybetmesi'],'Savunma özellikleri kadar alan kapatma ve geri koşu özellikleri de önemlidir.'],
+['zor','Bir DMF’nin pas becerileri yüksek olsa bile dar alanda ilk kontrolü ve dönüşü neden aksayabilir?','Denge ve top kontrolü gibi özellikleri yetersiz olabilir',['Forma rengi koyu olabilir','Takım kaptanı olmayabilir','Maç saati akşam olabilir'],'İlk kontrol ve dönüş yalnızca pas isabetine bağlı değildir.'],
+['zor','Build Up ve Destroyer stoper eşleşmesinde temel taktik denge nedir?','Öne çıkan Destroyer’ın arkasındaki alanı Build Up’ın kapatması',['İki stoperin de aynı anda hücuma çıkması','İki stoperin de sürekli kanada açılması','Kalecinin savunma çizgisini terk etmesi'],'Biri öne çıktığında diğer stoperin arkadaki alanı koruması önemlidir.'],
+['zor','Yüksek tempolu maçta yedekten giren oyuncunun dayanıklılığını tamamen göz ardı etmek neye yol açabilir?','Pres ve sprint sonrası aksiyon kalitesinin düşmesine',['Oyuncunun otomatik kaptan olmasına','Rakip takımın dizilişinin değişmesine','Kart türünün değişmesine'],'Dayanıklılık, maçın son bölümündeki tekrar eden yüksek tempolu aksiyonları etkiler.']
+];
+coreQuizQuestions.forEach((q,i)=>rivalsExtraQuizBank.push(makeRivalsQ(`core-${i}`,q[0],'classic',q[1],q[2],q[3],q[4])));
+// Kullanıcının gönderdiği ileri seviye senaryolar: anlamları korunarak Türkçeleştirildi.
+const userScenarioQuestions=[
+['zor','İki booster yuvası olan Epic/Big Time kartında Select token biriktirmenin rastgele token’a göre temel avantajı nedir?','İstenen booster’ı doğrudan hedefleyebilmek',['Rastgele tüm kartları yükseltmek','Oyuncunun mevkiini değiştirmek','Kartı otomatik olarak POTW yapmak'],'Select token, rastgele havuza bağlı kalmadan istenen booster’ı seçmeye imkân verir.'],
+['zor','Oyuncu özelliklerinin 99 sınırını aşabilmesine en çok hangi kombinasyon katkı sağlar?','Booster ve uyumlu menajer katkıları',['Yalnızca forma numarası','Sadece kaptanlık','Sadece oyuncu yaşı'],'Booster ve uygun menajer/takım oyun tarzı katkıları bazı değerleri 99 üzerine taşıyabilir.'],
+['zor','Hücum ve bitiricilik booster’ı bulunan kanat oyuncusuna ikinci booster seçerken en mantıklı yaklaşım nedir?','Eksik kalan denge, dayanıklılık veya pas gibi alanları desteklemek',['Aynı özelliği gereksiz yere tekrar yükseltmek','Kaleci becerisi eklemek','Savunma çizgisini değiştirmek'],'İkinci booster oyuncunun zayıf yönlerini tamamlamalıdır.'],
+['zor','Pozisyon Antrenmanı ile yeni pozisyon kazanmış bir oyuncuda hangi sorun görülebilir?','O pozisyonda oyun tarzı etkinleşmeyebilir',['Oyuncu otomatik kaleci olur','Kartın milliyeti değişir','Oyuncu tüm becerilerini kaybeder'],'Bazı oyun tarzları belirli pozisyonlarda etkinleşir.'],
+['zor','POTW kartlarının Epic veya Highlight kartlarına kıyasla yaygın yapısal kısıtlaması nedir?','Oyuncu gelişim puanlarını serbestçe dağıtma esnekliği daha sınırlıdır',['Her zaman daha hızlı olmaları','Yalnızca kaleci olmaları','Maçta kullanılamamaları'],'POTW kartlarında gelişim özelleştirmesi kart türüne göre sınırlı olabilir.'],
+['zor','Savunma farkındalığı ve top kapması yüksek bir Epic stoper açık alanda neden bire birde zorlanabilir?','Hızlanma ve geri dönüş hızı yetersiz kalabilir',['Kaptan olmadığı için','Forma rengi nedeniyle','Şut gücü yüksek olduğu için'],'Açık alanda savunma istatistiklerinin yanında hız ve hızlanma da önemlidir.'],
+['orta','Blitz Curler ile Low Screamer arasındaki temel fark nedir?','Blitz Curler kavisli kontrollü şuta, Low Screamer güçlü alçak Stunning Shot’a odaklanır',['İkisi de kafa vuruşudur','Biri pas, diğeri top kapmadır','İkisi de kaleci becerisidir'],'İki özel becerinin vuruş türü ve kullanım koşulu farklıdır.'],
+['zor','Momentum Dribbling hangi durumda potansiyelini yeterince gösteremeyebilir?','Kalabalık baskının içine seçenek oluşturmadan düz şekilde girmek',['Rakip yarı sahada alan bulmak','Boş koridora yönelmek','Pas seçeneği oluşturmak'],'Top sürüş becerisi, karar verme ve alan yaratma ihtiyacını ortadan kaldırmaz.'],
+['orta','Visionary Pass becerisinin etkisi en çok hangi oyuncunun aksiyonunda hissedilir?','Pas alan takım arkadaşının ilk kontrol ve tek dokunuş aksiyonunda',['Rakip kalecinin degajında','Hakemin kararında','Korner bayrağında'],'Visionary Pass, pası alan oyuncunun sonraki ilk aksiyonlarını destekler.'],
+['zor','Magnetic Feet becerisinin pratik sınırı hangisidir?','Yakın baskıda top kontrolünü destekler ama birden fazla rakibi sınırsız biçimde etkisizleştirmez',['Oyuncuyu dokunulmaz yapar','Topu otomatik olarak kaleye gönderir','Her müdahaleyi iptal eder'],'Beceri top kontrolüne katkı sağlar; tüm fiziksel baskıyı ortadan kaldırmaz.'],
+['orta','Long-Reach Tackle hangi müdahale türüyle ilişkilidir?','Ayakta müdahalenin erişim mesafesiyle',['Penaltı kullanımıyla','Kafa pasıyla','Kaleci degajıyla'],'Long-Reach Tackle ayakta müdahale erişimini destekler.'],
+['zor','Koşula bağlı özel becerilerle kadro kurarken yapılan yaygın hata nedir?','Koşullu tetiklenmelere aşırı güvenmek',['Her oyuncuya farklı mevki vermek','Yedek oyuncu bulundurmak','Takım kaptanı seçmek'],'Koşullu beceriler her maç anında aynı şekilde etkin değildir.'],
+['zor','Aynı futbolcunun farklı Playing Style’a sahip iki özel kartında eski gelişim planını doğrudan kopyalamak neden risklidir?','Koşu davranışları ve booster dengesi farklı olabilir',['İsimleri farklı yazılır','Forma rengi değişir','Kartlar maçta kullanılamaz'],'Oyun tarzı ve kart özellikleri gelişim planını etkiler.'],
+['orta','Aerial Fort ve Bullet Header aynı oyuncuda hangi iki alanı destekler?','Savunmada hava mücadelesi ve hücumda kafa vuruşu',['Ara pas ve top sürme','Kaleci degajı ve penaltı','Uzaktan şut ve markaj'],'Biri hava savunması, diğeri kafa vuruşuyla ilişkilidir.'],
+['zor','Phenomenal Pass ile Game-Changing Pass arasında seçim yaparken ilk hangi ölçüt düşünülmelidir?','Oyuncunun rolü ve becerinin tetiklenme koşulu',['Forma numarası','Stadyum türü','Oyuncunun saç modeli'],'Biri alışılmadık pas pozisyonlarına, diğeri devre skoru koşuluna bağlıdır.'],
+['zor','Daha düşük OVR’li bir Highlight/Nominating kartı neden daha yüksek OVR’li karta tercih edilebilir?','Oyun tarzı ve kritik özellik eşikleri kadro ihtiyacını daha iyi karşılayabilir',['Düşük OVR her zaman daha hızlıdır','Yüksek OVR kartlar oynatılamaz','Kart rengi daha önemlidir'],'Kadro uyumu yalnızca genel reytinge bağlı değildir.'],
+['zor','Build Up ve Destroyer stoper ikilisinde temel denge nedir?','Destroyer öne çıktığında Build Up’ın arkadaki alanı koruması',['İkisinin de aynı anda rakibe baskıya çıkması','İkisinin de hücum çizgisine yerleşmesi','Beklerin kaleye geçmesi'],'Stoperlerin görev paylaşımı savunma dengesini korur.'],
+['zor','65. dakikada oyuna giren Süper Yedek oyuncuda dayanıklılığı ihmal etmek neye yol açabilir?','Yüksek tempoda pres ve sprint sonrası aksiyon kalitesinin düşmesine',['Oyuncunun otomatik gol atmasına','Rakibin oyuncu değiştirememesine','Maçın hemen bitmesine'],'Yedekten girmek dayanıklılık ihtiyacını tamamen ortadan kaldırmaz.'],
+['zor','SS rolündeki dar alan oyuncusunda Acceleration Burst ile Phenomenal Finishing arasında seçim neye göre yapılmalıdır?','Alan yaratıp hızlanma ihtiyacı mı, zor pozisyonda bitiriş mi gerektiğine',['Forma rengine','Takım kaptanına','Oyuncunun numarasına'],'İki beceri farklı aksiyonları destekler.'],
+['orta','Merkez orta sahada One-touch Pass ve Through Passing kombinasyonu neden değerli olabilir?','Pas akışını hızlandırıp savunma arkasına fırsat oluşturabilir',['Kalecinin refleksini artırır','Hava topunu otomatik kazandırır','Takımın formasını değiştirir'],'Bu beceriler hızlı pas ve ara pas bağlantısını destekler.'],
+['zor','Blitz Curler hangi durumda etkisini daha az gösterebilir?','Şut koridoru kapalı ve kaleci açıyı iyi kapatmışken',['Şut için açık koridor varken','Oyuncu kontrollü şut alanı bulduğunda','Savunma çizgisi gerideyken'],'Özel şut becerisi kötü açı ve kapalı koridor sorununu tek başına çözmez.'],
+['zor','Low Screamer hangi şut türüyle ilişkilidir?','%50 güçte Stunning Shot ile güçlü alçak şut',['Yüksek aşırtma pası','Kafa vuruşu','Kayarak müdahale'],'Low Screamer güçlü ve alçak Stunning Shot’a odaklanır.'],
+['zor','Visionary Pass kullanan orta sahadan Phenomenal Finishing kullanan forvete hücum zincirinde ilk hangi hata zinciri bozabilir?','Baskı altında pasın geç veya isabetsiz çıkması',['Forvetin forma numarası','Kalecinin kaptan olması','Korner bayrağının yeri'],'Alıcı oyuncunun ilk kontrol penceresi açılmadan pasın kalitesi önemlidir.'],
+['zor','Edged Crossing kullanan bek ve Bullet Header kullanan forvet eşleşmesinde verimi azaltabilecek temel unsur nedir?','Ortanın zamanlaması ve isabetinin kötü olması',['Forvetin kaptan olmaması','Bekin forma numarası','Kalecinin eldiven rengi'],'Orta kalitesi ve zamanlaması, kafa vuruşu fırsatını belirler.'],
+['zor','Aerial Fort kullanan stoper ile Bullet Header kullanan forvet eşleşmesinde stoperin kritik zaafı ne olabilir?','Hava topu gelmeden önce pozisyonunu kaybetmesi',['Topu oyuna sokması','Takım kaptanı olması','Kısa pas vermesi'],'Hava mücadelesinden önceki konumlanma belirleyicidir.'],
+['zor','Game-Changing Pass ve Fortress becerilerinin ortak sınırlaması nedir?','Maç koşuluna bağlı tetiklenmeleri',['Her zaman aynı anda etkin olmaları','Sadece kalecilerde bulunmaları','Oyuncunun mevkiini değiştirmeleri'],'Her iki beceri de belirli devre skoru koşullarına bağlıdır.'],
+['zor','Acceleration Burst kullanan hücumcu, Long-Reach Tackle kullanan savunmacıya karşı hangi hareketle avantaj arayabilir?','Ani yön değişimiyle müdahale açısını bozmak',['Sabit şekilde rakibe koşmak','Topu sürekli geriye vurmak','Oyuncuyu kaleye geçirmek'],'Ani yön değişimi savunmacının müdahale açısını bozabilir.'],
+['orta','Magnetic Feet için hangi oyuncu profili daha uygundur?','Dar alanda kısa dokunuşlarla topu koruyup pas kanalı açan teknik oyuncu',['Sadece uzun degaj kullanan kaleci','Sadece kafa vuruşu yapan stoper','Sadece taç kullanan oyuncu'],'Beceri yakın markaj altında top kontrolünü destekler.'],
+['zor','GK Directing Defense veya GK Spirit Roar kullanan kaleci için hangi sınır geçerlidir?','Kaleci becerileri savunma hattının konumlanma hatalarını tamamen telafi etmez',['Savunma oyuncuları artık gerekmez','Rakip ofsayta düşemez','Kaleci her şutu tutar'],'Kaleci becerileri takım savunmasının tüm kararlarının yerine geçmez.'],
+['zor','Phenomenal Finishing ve Momentum Dribbling kombinasyonu hangi senaryoda anlamlıdır?','Dar alanda dripling sonrası zor açıdan şut fırsatı oluştuğunda',['Kaleci degaj kullanırken','Taç atışı yapılırken','Savunmacı korner kullanırken'],'Biri top sürüşte, diğeri zor pozisyonda bitirişte katkı sağlar.'],
+['zor','Savunma booster’ı ve savunma gelişimiyle savunma değerlerini aşırı yükselten Build Up stoperde hangi gizli sorun oluşabilir?','Hız, hızlanma veya dayanıklılık eksikliği nedeniyle derin koşuları karşılayamamak',['Pasların otomatik gol olması','Kalecinin el değiştirmesi','Oyuncunun mevki değiştirmesi'],'Tek yönlü gelişim savunma arkasındaki alanı kapatmayı zorlaştırabilir.'],
+['zor','Destroyer stoperin fiziksel özellikleri artırılırken çeviklik ve top kontrolü ihmal edilirse hangi taktik bedel oluşabilir?','Baskı altında ilk pas ve dönüş kalitesinin düşmesi',['Hava toplarının tamamen kaybolması','Oyuncunun otomatik hücumcu olması','Takım oyun tarzının silinmesi'],'Fiziksel güç tek başına topu güvenle oyuna sokmayı sağlamaz.'],
+['zor','Şut özelliklerine fazla puan ayıran Box-to-Box orta sahada hangi eksik kalabilir?','Kısa pas, top kontrolü ve denge',['Kaleci refleksi','Kafa vuruşu animasyonu','Taç atışı mesafesi'],'Box-to-Box rolünde bağlantı ve top kontrolü de önemlidir.'],
+['zor','Savunma ve dayanıklılığa tamamen yüklenen Anchor Man DMF, baskı altında neden zorlanabilir?','Denge ve top kontrolü düşükse ilk dokunuş ve dönüş gecikebilir',['Takım kaptanı olmadığı için','Kart rengi koyu olduğu için','Kaleciyle aynı numarayı taşıdığı için'],'DMF’nin baskı altında topu kontrol edip yön değiştirmesi gerekir.'],
+['zor','CMF ve DMF gelişim puanlarının doğal rollerinin tersine dağıtılması hangi yapısal hataya yol açabilir?','Hem savunma koruması hem pas bağlantısı zayıflayabilir',['Takımın forma tasarımı değişir','Maç süresi kısalır','Bütün oyuncular kaleci olur'],'Gelişim planları oyuncunun rolünü tamamlamalıdır.'],
+['orta','Willpower (İrade Gücü) becerisi hangi etkiyle tanımlanır?','Oyuncu gol atmayı denedikçe şut becerilerini kademeli olarak artırır',['Yakın markajda top kontrolünü artırır','Ters vücut pozisyonunda pas isabetini artırır','Takım berabereyken pas gücünü artırır'],'Willpower, tekrarlanan gol girişimleriyle şut özelliklerini artıran özel beceridir.']
+];
+userScenarioQuestions.forEach((q,i)=>rivalsExtraQuizBank.push(makeRivalsQ(`rivals-user-${i}`,q[0],'classic',q[1],q[2],q[3],q[4])));
+
 async function startQuiz(level){
  clearInterval(timerInterval);
  quizLevel=level;el("quizResult").classList.add("hidden");el("quizGame").classList.remove("hidden");msg("answerFeedback","Sorular hazırlanıyor...");el("answerOptions").innerHTML="";
@@ -2151,9 +2280,19 @@ async function startQuiz(level){
  published=(data||[]).filter(q=>Array.isArray(q.options)&&q.options.length===4&&Number.isInteger(Number(q.correct_option)));
  // Veritabanındaki sorularla yerleşik havuzu birleştir; her seviye en az 10 soruyla açılır.
  const fallback=builtInQuizBank[level].map((q,i)=>({...q,id:`builtin-${level}-${i}`,level,image_url:null,explanation:q.explanation||""}));
- const combined=[...published,...fallback];
- if(combined.length<10){el("quizGame").classList.add("hidden");msg("answerFeedback","Bu seviyede yeterli soru bulunamadı. Daha sonra tekrar dene.");return}
- quizQuestions=combined.sort(()=>Math.random()-.5).slice(0,10);currentIndex=0;quizScore=0;quizAnswers=[];showQuestion();
+ const expanded=rivalsExtraQuizBank.filter(q=>q.level===level).map(q=>({...q,image_url:null}));
+ const combined=[...published,...fallback,...expanded];
+ const unique=Array.from(new Map(combined.map(q=>[(q.question||"").trim().toLocaleLowerCase("tr-TR"),q])).values());
+ // Son oyunlarda çıkan soruları mümkün olduğunca tekrar etme.
+ let recentKey=`rivalsQuizRecent_${currentUser?.id||"guest"}_${level}`;let recent=[];
+ try{recent=JSON.parse(localStorage.getItem(recentKey)||"[]")}catch(e){recent=[]}
+ let fresh=unique.filter(q=>!recent.includes(String(q.id)));
+ if(fresh.length<10)fresh=unique;
+ if(fresh.length<10){el("quizGame").classList.add("hidden");msg("answerFeedback","Bu seviyede yeterli soru bulunamadı. Daha sonra tekrar dene.");return}
+ const chosen=fresh.sort(()=>Math.random()-.5).slice(0,10);
+ quizQuestions=chosen.map(q=>{const pairs=(q.options||[]).map((text,index)=>({text,index})).sort(()=>Math.random()-.5);return {...q,options:pairs.map(x=>x.text),correct_option:pairs.findIndex(x=>x.index===Number(q.correct_option))}});
+ try{localStorage.setItem(recentKey,JSON.stringify([...recent,...chosen.map(q=>String(q.id))].slice(-60)))}catch(e){}
+ currentIndex=0;quizScore=0;quizAnswers=[];showQuestion();
 }
 
 function showQuestion(){
