@@ -20,7 +20,8 @@
   --green:#35c987;--red:#ff5e70;--gold:#ffd166;
   --font-display:'Chakra Petch',sans-serif;--font-body:'Inter',Arial,sans-serif;
 }
-body{background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-tap-highlight-color:transparent;min-height:100vh;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;min-height:100vh;overflow-x:hidden}
+input,textarea,select,[contenteditable="true"],.selectable{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
 h1,h2,h3,.brand h2,.hero h1,.rank-rp,.quiz-result-score{font-family:var(--font-display)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;transition:transform .16s ease,filter .16s ease,border-color .16s ease}
@@ -1305,10 +1306,10 @@ async function refreshTournamentWorkspace(){
   if(!activeTournament)return;
   const tid=activeTournament.id;
   const [pRes,mRes]=await Promise.all([
-    db.from("tournament_participants").select("*").eq("tournament_id",tid),
+    fetchTournamentParticipantsSmart(tid),
     db.from("tournament_matches").select("*").eq("tournament_id",tid).order("round",{ascending:true}).order("match_number",{ascending:true})
   ]);
-  const parts=pRes.data||[];
+  const parts=Array.isArray(pRes)?pRes:(pRes.data||[]);
   const pIds=parts.map(x=>x.player_id);
   const profMap=new Map(allPlayers.map(p=>[p.id,p]));
   tParticipantsCache=parts.map(x=>({...x,profile:profMap.get(x.player_id)||{username:"oyuncu",display_name:"Oyuncu"}}));
@@ -1381,19 +1382,46 @@ async function generateTournamentBracket(){
   toast("Fikstür oluşturuldu (yedek mod).","ok");
   refreshTournamentWorkspace();
 }
+async function insertTournamentParticipantSmart(tid,pid){
+  let res=await db.from("tournament_participants").insert({tournament_id:tid,player_id:pid});
+  if(!res.error)return{table:"tournament_participants",error:null};
+  if(String(res.error.message||"").includes("tournament_participants")){
+    res=await db.from("tournament_entries").insert({tournament_id:tid,player_id:pid});
+    if(!res.error)return{table:"tournament_entries",error:null};
+  }
+  return{table:null,error:res.error};
+}
+async function deleteTournamentParticipantSmart(tid,pid){
+  let res=await db.from("tournament_participants").delete().eq("tournament_id",tid).eq("player_id",pid);
+  if(!res.error)return true;
+  if(String(res.error.message||"").includes("tournament_participants")){
+    res=await db.from("tournament_entries").delete().eq("tournament_id",tid).eq("player_id",pid);
+    return !res.error;
+  }
+  return false;
+}
+async function fetchTournamentParticipantsSmart(tid){
+  let res=await db.from("tournament_participants").select("*").eq("tournament_id",tid);
+  if(!res.error)return res.data||[];
+  if(String(res.error.message||"").includes("tournament_participants")){
+    res=await db.from("tournament_entries").select("*").eq("tournament_id",tid);
+    if(!res.error)return res.data||[];
+  }
+  return[];
+}
 async function adminAddTournamentPlayer(){
   if(!isAdmin()||!activeTournament)return;
   const pid=el("tAddPlayerSelect").value;
   if(!pid)return toast("Eklenecek oyuncu seç.","err");
-  const {error}=await db.from("tournament_participants").insert({tournament_id:activeTournament.id,player_id:pid});
+  const {error}=await insertTournamentParticipantSmart(activeTournament.id,pid);
   if(error)return toast("Eklenemedi: "+error.message,"err");
   toast("Oyuncu turnuvaya eklendi!","ok");
   refreshTournamentWorkspace();
 }
 async function adminRemoveTournamentPlayer(pid){
   if(!isAdmin()||!activeTournament)return;
-  const {error}=await db.from("tournament_participants").delete().eq("tournament_id",activeTournament.id).eq("player_id",pid);
-  if(error)return toast("Çıkarılamadı: "+error.message,"err");
+  const ok=await deleteTournamentParticipantSmart(activeTournament.id,pid);
+  if(!ok)return toast("Çıkarılamadı (tablo/yetki kontrol et).","err");
   toast("Oyuncu turnuvadan çıkarıldı.","ok");
   refreshTournamentWorkspace();
 }
