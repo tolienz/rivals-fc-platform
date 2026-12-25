@@ -24,7 +24,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit
 h1,h2,h3,.brand h2,.hero h1,.rank-rp,.quiz-result-score{font-family:var(--font-display)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer;transition:transform .16s ease,filter .16s ease,border-color .16s ease}
-button:active{transform:scale(.98)}
+button:active{filter:brightness(.95)}
 .hidden{display:none!important}
 .blue{color:var(--blue2)}
 .muted{color:var(--muted);font-size:13px;line-height:1.6}
@@ -46,7 +46,7 @@ button:active{transform:scale(.98)}
   display:inline-flex;
   gap:28px;
   padding-left:100%;
-  animation:tickerScroll 28s linear infinite;
+  animation:tickerScroll 75s linear infinite;
 }
 .ticker-wrap:hover .ticker-track{animation-play-state:paused}
 @keyframes tickerScroll{
@@ -116,7 +116,7 @@ button:active{transform:scale(.98)}
 #main.visible{opacity:1;transform:translate3d(0,0,0)}
 
 /* HEADER */
-header{position:sticky;top:0;z-index:50;background:rgba(8,14,26,.94);border-bottom:1px solid #1d3252;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:relative;z-index:50;background:#080e1a;border-bottom:1px solid #1d3252;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;cursor:pointer}
 .brand img{width:38px;height:38px;object-fit:contain}
 .brand h2{font-size:20px;letter-spacing:.7px}
@@ -145,7 +145,7 @@ nav a:hover{color:var(--blue2)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .card,.panel,.admin-box{background:linear-gradient(145deg,#112038,#0c1627);border:1px solid var(--border);border-radius:14px;padding:18px}
 .card{cursor:pointer}
-.card:hover{border-color:#4d94ff;transform:translateY(-2px)}
+.card:hover{border-color:#4d94ff}
 .card .symbol{font-size:24px;margin-bottom:10px}
 .card h3{color:#7eb2ff;margin-bottom:6px;font-size:17px}
 .card-action{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 10px;border:1px solid #315685;border-radius:7px;background:#132a49;color:#b2d2ff;font-size:11px;font-weight:700}
@@ -280,6 +280,24 @@ label{font-size:12px;color:#b8c8df;font-weight:500}
 .quiz-progress{height:6px;background:#1f3350;border-radius:99px;overflow:hidden;margin:12px 0}
 .quiz-progress div{height:100%;background:var(--blue2);width:0;transition:width .25s}
 
+
+/* H2H REKABET & SÜRPRİZ MODÜLLERİ */
+.h2h-card{background:linear-gradient(145deg,#12223d,#0a1324);border:1px solid #2b4872;border-radius:14px;padding:16px;margin-top:12px}
+.h2h-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:10px 0}
+.h2h-stat{text-align:center;background:#070e1c;border:1px solid #22385a;border-radius:12px;padding:12px}
+.h2h-stat strong{display:block;font-family:var(--font-display);font-size:24px;color:#7cb6ff}
+.form-pills{display:inline-flex;gap:4px;align-items:center}
+.form-pill{width:18px;height:18px;border-radius:5px;display:inline-grid;place-items:center;font-size:10px;font-weight:800}
+.form-W{background:rgba(53,201,135,.2);color:#5ef2b0;border:1px solid rgba(53,201,135,.5)}
+.form-D{background:rgba(255,209,102,.18);color:#ffd166;border:1px solid rgba(255,209,102,.45)}
+.form-L{background:rgba(255,94,112,.2);color:#ff7b8a;border:1px solid rgba(255,94,112,.5)}
+.rivals-spotlight{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.spot-card{background:linear-gradient(145deg,#142644,#0b1526);border:1px solid #2b4b78;border-radius:14px;padding:15px}
+.spot-card small{color:#7cb6ff;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.spot-card strong{display:block;font-family:var(--font-display);font-size:17px;margin:5px 0 3px}
+.rivalry-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#10213c;border:1px solid #2b4973;font-size:11px;color:#dbeaff;margin:4px 4px 0 0}
+.easter-banner{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:350;background:linear-gradient(120deg,#1d3d73,#4b1d52);border:1px solid #7ab2ff;color:#fff;padding:10px 18px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 14px 40px #000a}
+
 /* TOAST */
 #toastWrap{position:fixed;right:16px;bottom:16px;z-index:300;display:flex;flex-direction:column;gap:8px;max-width:320px}
 .toast{padding:12px 15px;border-radius:10px;background:#132542;border:1px solid #355a8a;color:#eef5ff;font-size:13px;box-shadow:0 12px 30px #0008}
@@ -319,6 +337,7 @@ footer strong{color:#4d94ff}
     <a href="#" onclick="showPage('tournaments');return false">Turnuvalar</a>
     <a href="#" onclick="showPage('players');return false">Oyuncular</a>
     <a href="#" onclick="showPage('quiz');return false">Quiz</a>
+    <a href="#" onclick="showPage('h2h');return false">H2H & Radar</a>
     <a href="#" onclick="showPage('announcements');return false">Duyurular</a>
     <a href="#" id="authNav" onclick="openModal();return false">Giriş / Kayıt</a>
   </nav>
@@ -370,6 +389,16 @@ footer strong{color:#4d94ff}
       <div class="card" onclick="showPage('tournaments')"><div class="symbol">🏆</div><h3>Turnuvalar</h3><p class="muted">Şifreli eleme turnuvaları ve otomatik fikstür takibi.</p><span class="card-action">TURNUVALAR →</span></div>
       <div class="card" onclick="showPage('players')"><div class="symbol">👥</div><h3>Oyuncular & Rozetler</h3><p class="muted">Klasman sıralaması, çevrimiçi durumlar ve oyuncu kartları.</p><span class="card-action">KADRO →</span></div>
       <div class="card" onclick="showPage('quiz')"><div class="symbol">🧠</div><h3>Quiz Merkezi</h3><p class="muted">eFootball kart bilgini test et, 100 puan alıp rozeti kap.</p><span class="card-action">BAŞLA →</span></div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <h2 class="section-title" style="margin-bottom:0">Rivals Radar · Sürpriz Dosyalar ✨</h2>
+      <button class="secondary" onclick="showPage('h2h')">Birebir H2H Merkezi →</button>
+    </div>
+    <div id="homeRadarGrid" class="rivals-spotlight">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
     </div>
   </section>
 
@@ -495,6 +524,18 @@ footer strong{color:#4d94ff}
         </div>
       </div>
 
+      <div id="tAdminManageBox" class="admin-box hidden" style="margin-top:14px">
+        <h3 style="margin-bottom:8px">🛠️ Admin Turnuva Müdahale Paneli</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+          <div style="flex:1;min-width:200px">
+            <label>Kadroya Oyuncu Ekle</label>
+            <select id="tAddPlayerSelect"></select>
+          </div>
+          <button class="primary" onclick="adminAddTournamentPlayer()">+ Kadroya Ekle</button>
+          <button class="secondary" onclick="adminResetTournamentMatches()">Fikstürü Sıfırla</button>
+        </div>
+      </div>
+
       <div class="arena-module-bar" style="margin-top:16px">
         <button class="arena-module-tab active" onclick="switchTournamentTab('matches',this)">Eşleşmeler & Skor Bildir</button>
         <button class="arena-module-tab" onclick="switchTournamentTab('participants',this)">Katılımcılar</button>
@@ -576,6 +617,30 @@ footer strong{color:#4d94ff}
   </section>
 </div>
 
+<!-- H2H & REKABET RADARI -->
+<div id="h2h" class="page">
+  <section class="container">
+    <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
+    <h1 class="page-heading">Birebir Rekabet (H2H) & Radar 🎯</h1>
+    <p class="page-description">İki oyuncuyu seç; toplam maç sayısı, galibiyet/beraberlik/mağlubiyet, en çok kazanan isim ve son skorlar otomatik hesaplanır.</p>
+
+    <div class="panel">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end">
+        <div><label>1. Oyuncu</label><select id="h2hP1" onchange="renderH2H()"></select></div>
+        <div><label>2. Oyuncu</label><select id="h2hP2" onchange="renderH2H()"></select></div>
+        <div><button class="secondary" style="width:100%;margin-bottom:12px" onclick="swapH2H()">⇄ Tarafları Değiş</button></div>
+      </div>
+      <div id="h2hResultBox" class="h2h-card">Oyuncular yükleniyor...</div>
+    </div>
+
+    <h2 class="section-title" style="margin-top:24px">En Ateşli Rivals Rekabetleri (Kayıtlı H2H)</h2>
+    <div id="topRivalriesList" class="cards"></div>
+
+    <h2 class="section-title" style="margin-top:24px">Kadro Form Rehberi (Son 5 Maç)</h2>
+    <div id="formGuideList" class="leaderboard-list"></div>
+  </section>
+</div>
+
 <!-- DUYURULAR -->
 <div id="announcements" class="page">
   <section class="container">
@@ -587,6 +652,27 @@ footer strong{color:#4d94ff}
       <label>Etiket</label><select id="annTag"><option>GENEL</option><option>TURNUVA</option><option>LİG</option><option>GÜNCELLEME</option></select>
       <label>İçerik</label><textarea id="annBody" rows="3"></textarea>
       <button class="primary" onclick="postAnnouncement()">Duyuruyu Yayınla</button>
+    </div>
+    <div id="adminSeasonHub" class="admin-box hidden" style="margin-bottom:18px">
+      <h3>⚙️ Admin Sezon & Veritabanı Kontrol Havuzu</h3>
+      <p class="muted" style="margin:6px 0 12px">Aylık yumuşak sıfırlama formülü: <strong>1000 + (Puan - 1000) × 0.5</strong>. Örn. 3505 puan → <strong>2253</strong>, 1300 puan → <strong>1150</strong>.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <button class="primary" onclick="adminRunMonthlySoftReset()">🔄 Aylık Yumuşak Sıfırlama Uygula</button>
+        <button class="secondary" onclick="copySupabaseSql()">📋 Supabase RPC SQL Kopyala</button>
+      </div>
+      <textarea id="supabaseSqlBox" rows="5" readonly style="font-size:11px;font-family:monospace">create or replace function public.generate_tournament_bracket(p_tournament_id uuid)
+returns void language plpgsql security definer as $$
+declare ids uuid[]; i int;
+begin
+  select array_agg(player_id order by random()) into ids from public.tournament_participants where tournament_id = p_tournament_id;
+  delete from public.tournament_matches where tournament_id = p_tournament_id and home_score is null;
+  for i in 1..coalesce(array_length(ids,1),0) by 2 loop
+    if i+1 <= array_length(ids,1) then
+      insert into public.tournament_matches(tournament_id,round,match_number,home_player_id,away_player_id,status)
+      values(p_tournament_id,1,(i+1)/2,ids[i],ids[i+1],'pending');
+    end if;
+  end loop;
+end; $$;</textarea>
     </div>
     <div id="announcementList" class="notice">Duyurular yükleniyor...</div>
   </section>
@@ -723,6 +809,7 @@ function showPage(id){
   if(id==="tournaments"){loadTournaments();}
   if(id==="profile"){loadProfile();}
   if(id==="announcements"){syncCore(false);}
+  if(id==="h2h"){renderH2H();renderTopRivalries();renderFormGuide();}
 }
 function openModal(){el("loginModal").classList.add("show");showAuthScreen("choice");}
 function closeModal(){el("loginModal").classList.remove("show");}
@@ -834,6 +921,7 @@ function applyCoreData(profiles,badgeRows,anns){
   el("memberApprovalPanel")?.classList.toggle("hidden",!isAdmin());
   el("adminBadgePanel")?.classList.toggle("hidden",!isAdmin());
   el("adminAnnouncementBox")?.classList.toggle("hidden",!isAdmin());
+  el("adminSeasonHub")?.classList.toggle("hidden",!isAdmin());
   if(isAdmin()){
     const pend=rawProfiles.filter(p=>p.approval_status==="pending");
     el("pendingMemberList").innerHTML=pend.length?pend.map(p=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #243c5c"><span><strong>${safe(p.display_name||p.username)}</strong> (@${safe(p.username)})</span><span style="display:flex;gap:6px"><button class="primary" onclick="setApproval('${p.id}','approved')">Onayla</button><button class="secondary danger" onclick="setApproval('${p.id}','rejected')">Reddet</button></span></div>`).join(""):"Bekleyen başvuru yok.";
@@ -843,6 +931,7 @@ function applyCoreData(profiles,badgeRows,anns){
   el("announcementList").innerHTML=annHtml;
   renderLiveTicker(arguments[3]||[],arguments[4]||[],arguments[5]||[],profiles);
   newsItemsCache=buildAutoNews(anns,arguments[3]||[],arguments[4]||[],arguments[5]||[],profiles);
+  buildMatchHistoryIndex(arguments[4]||[],arguments[5]||[],profiles);
   renderNewsBulletin();
 }
 
@@ -917,24 +1006,23 @@ function renderLiveTicker(tournaments,tMatches,duels,profiles){
   const tMap=new Map((tournaments||[]).map(t=>[t.id,t]));
   const items=[];
 
-  (tMatches||[]).slice(0,8).forEach(m=>{
+  (tMatches||[]).filter(m=>m.home_score!=null&&m.away_score!=null).slice(0,12).forEach(m=>{
     const h=pMap.get(m.home_player_id),a=pMap.get(m.away_player_id);
     const tName=tMap.get(m.tournament_id)?.name||"Kupa";
     const hName=safe(h?.display_name||h?.username||"Oyuncu");
     const aName=safe(a?.display_name||a?.username||"Oyuncu");
-    const sc=(m.home_score!=null&&m.away_score!=null)?`${m.home_score} - ${m.away_score}`:"VS";
-    items.push(`<span class="ticker-item"><span class="ticker-tag">${safe(tName)}</span> ${hName} <strong>${sc}</strong> ${aName}</span>`);
+    items.push(`<span class="ticker-item"><span class="ticker-tag">${safe(tName)}</span> ${hName} <strong>${m.home_score} - ${m.away_score}</strong> ${aName}</span>`);
   });
 
-  (duels||[]).slice(0,6).forEach(d=>{
+  (duels||[]).filter(d=>d.status==="completed"&&d.challenger_score!=null&&d.opponent_score!=null).slice(0,8).forEach(d=>{
     const c=pMap.get(d.challenger_id),o=pMap.get(d.opponent_id);
     const cName=safe(c?.display_name||c?.username||"Oyuncu");
     const oName=safe(o?.display_name||o?.username||"Oyuncu");
-    items.push(`<span class="ticker-item"><span class="ticker-tag duel">DÜELLO</span> ${cName} vs ${oName} · ${safe(statusLabel(d.status))}</span>`);
+    items.push(`<span class="ticker-item"><span class="ticker-tag duel">MS</span> ${cName} <strong>${d.challenger_score} - ${d.opponent_score}</strong> ${oName}</span>`);
   });
 
   if(!items.length){
-    items.push(`<span class="ticker-item"><span class="ticker-tag">RIVALS FC</span> Rivals Süper Kupa & Dostluk Düelloları aktif</span>`);
+    items.push(`<span class="ticker-item"><span class="ticker-tag">RIVALS FC</span> Henüz oynanan maç sonucu girilmedi · Rivals Süper Kupa</span>`);
   }
   const joined=items.join("");
   track.innerHTML=joined+joined;
@@ -1228,8 +1316,16 @@ async function refreshTournamentWorkspace(){
   el("tdJoinBtn").textContent=joined?"✓ Kayıtlısın":"Turnuvaya Katıl";
   el("tdJoinBtn").disabled=joined;
 
+  el("tAdminManageBox")?.classList.toggle("hidden",!isAdmin());
+  if(isAdmin()){
+    const inSet=new Set(parts.map(x=>x.player_id));
+    const avail=allPlayers.filter(p=>!inSet.has(p.id));
+    el("tAddPlayerSelect").innerHTML=avail.length
+      ?avail.map(p=>`<option value="${p.id}">${safe(p.display_name||p.username)} (@${safe(p.username)})</option>`).join("")
+      :'<option value="">Eklenecek oyuncu yok</option>';
+  }
   el("tournamentParticipantsList").innerHTML=tParticipantsCache.length
-    ?tParticipantsCache.map((x,i)=>`<div class="card"><strong>#${i+1} ${safe(x.profile.display_name||x.profile.username)}</strong><p class="muted">@${safe(x.profile.username)}</p></div>`).join("")
+    ?tParticipantsCache.map((x,i)=>`<div class="card"><strong>#${i+1} ${safe(x.profile.display_name||x.profile.username)}</strong><p class="muted">@${safe(x.profile.username)}</p>${isAdmin()?`<button class="secondary danger" style="margin-top:10px" onclick="event.stopPropagation();adminRemoveTournamentPlayer('${x.player_id}')">Kadroda Çıkar</button>`:""}</div>`).join("")
     :'<div class="notice">Henüz kayıtlı oyuncu yok.</div>';
 
   const matches=mRes.data||[];
@@ -1272,9 +1368,57 @@ async function submitTournamentJoin(){
 async function generateTournamentBracket(){
   if(!isAdmin()||!activeTournament)return;
   const {error}=await db.rpc("generate_tournament_bracket",{p_tournament_id:activeTournament.id});
-  if(error)return toast("Fikstür hatası: "+error.message,"err");
-  toast("Fikstür oluşturuldu!","ok");
+  if(!error){toast("Fikstür oluşturuldu!","ok");return refreshTournamentWorkspace();}
+  // RPC yoksa istemci tarafında eşleşme tablosuna yaz (Supabase SQL ile RPC eklersen tam otomatik çalışır)
+  const ids=tParticipantsCache.map(x=>x.player_id).sort(()=>Math.random()-.5);
+  if(ids.length<2)return toast("Fikstür için en az 2 oyuncu gerekli.","err");
+  const rows=[];
+  for(let i=0;i+1<ids.length;i+=2){
+    rows.push({tournament_id:activeTournament.id,round:1,match_number:(i/2)+1,home_player_id:ids[i],away_player_id:ids[i+1],status:"pending"});
+  }
+  const {error:insErr}=await db.from("tournament_matches").insert(rows);
+  if(insErr)return toast("Fikstür hatası: "+insErr.message,"err");
+  toast("Fikstür oluşturuldu (yedek mod).","ok");
   refreshTournamentWorkspace();
+}
+async function adminAddTournamentPlayer(){
+  if(!isAdmin()||!activeTournament)return;
+  const pid=el("tAddPlayerSelect").value;
+  if(!pid)return toast("Eklenecek oyuncu seç.","err");
+  const {error}=await db.from("tournament_participants").insert({tournament_id:activeTournament.id,player_id:pid});
+  if(error)return toast("Eklenemedi: "+error.message,"err");
+  toast("Oyuncu turnuvaya eklendi!","ok");
+  refreshTournamentWorkspace();
+}
+async function adminRemoveTournamentPlayer(pid){
+  if(!isAdmin()||!activeTournament)return;
+  const {error}=await db.from("tournament_participants").delete().eq("tournament_id",activeTournament.id).eq("player_id",pid);
+  if(error)return toast("Çıkarılamadı: "+error.message,"err");
+  toast("Oyuncu turnuvadan çıkarıldı.","ok");
+  refreshTournamentWorkspace();
+}
+async function adminResetTournamentMatches(){
+  if(!isAdmin()||!activeTournament)return;
+  const {error}=await db.from("tournament_matches").delete().eq("tournament_id",activeTournament.id);
+  if(error)return toast("Sıfırlanamadı: "+error.message,"err");
+  toast("Fikstür sıfırlandı.","ok");
+  refreshTournamentWorkspace();
+}
+async function adminRunMonthlySoftReset(){
+  if(!isAdmin())return;
+  if(!confirm("Tüm oyuncuların puanı yeni sezon soft-reset formülüne göre güncellensin mi?"))return;
+  for(const p of allPlayers){
+    const nextRp=calcSoftResetRP(p.rp||1000);
+    const div=calcDivision(nextRp);
+    await db.from("profiles").update({rp:nextRp,tier:div.label,win_streak:0}).eq("id",p.id);
+  }
+  toast("Aylık yumuşak sıfırlama tamamlandı!","ok");
+  syncCore(true);
+}
+function copySupabaseSql(){
+  const ta=el("supabaseSqlBox");if(!ta)return;
+  navigator.clipboard?.writeText(ta.value);
+  toast("Supabase SQL kodu kopyalandı!","ok");
 }
 function openScoreModal(matchId,hName,aName){
   activeScoreMatch=matchId;
@@ -1360,15 +1504,197 @@ function ansQ(btn,ok,lvl){
 }
 
 /* SEZON GERİ SAYIM */
-setInterval(()=>{
-  const now=new Date(),next=new Date(now);
-  next.setDate(now.getDate()+((7-now.getDay())%7||7));next.setHours(21,0,0,0);
+function getNextSeasonReset(now=new Date()){
+  const seasonStart=new Date(2027,0,1,0,0,0,0);
+  if(now<seasonStart)return seasonStart;
+  return new Date(now.getFullYear(),now.getMonth()+1,1,0,0,0,0);
+}
+function calcSoftResetRP(rp=1000){
+  const n=Number(rp||1000);
+  if(n<=1000)return 1000;
+  return Math.max(1000,Math.round(1000+(n-1000)*0.5));
+}
+function updateSeasonCountdown(){
+  const now=new Date(),next=getNextSeasonReset(now);
+  const seasonStart=new Date(2027,0,1,0,0,0,0);
+  const bannerTitle=document.querySelector(".season-banner h3");
+  const bannerSub=document.querySelector(".season-banner small");
+  if(now<seasonStart){
+    if(bannerSub)bannerSub.textContent="⏳ SEZON BAŞLANGICI · 1 OCAK 2027";
+    if(bannerTitle)bannerTitle.textContent="Düello Sezonu 1 Ocak'ta Başlıyor";
+  }else{
+    const mIdx=(now.getFullYear()-2027)*12+now.getMonth()+1;
+    if(bannerSub)bannerSub.textContent=`● SEZON ${mIdx} · AYLIK KLASMAN`;
+    if(bannerTitle)bannerTitle.textContent=`Rivals Klasman · ${now.toLocaleDateString("tr-TR",{month:"long",year:"numeric"})}`;
+  }
   let diff=Math.max(0,Math.floor((next-now)/1000));
   el("cdDays").textContent=String(Math.floor(diff/86400)).padStart(2,"0");
   el("cdHours").textContent=String(Math.floor(diff%86400/3600)).padStart(2,"0");
   el("cdMins").textContent=String(Math.floor(diff%3600/60)).padStart(2,"0");
   el("cdSecs").textContent=String(diff%60).padStart(2,"0");
-},1000);
+}
+setInterval(updateSeasonCountdown,1000);
+updateSeasonCountdown();
+
+
+let h2hMatchesCache=[],h2hDuelsCache=[];
+function buildMatchHistoryIndex(tMatches,duels,profiles){
+  const pMap=new Map((profiles||[]).map(p=>[p.id,p]));
+  const pairStats=new Map();
+  const playerForm=new Map();
+  const pairKey=(a,b)=>[a,b].sort().join("__");
+
+  function pushForm(pid,res){
+    if(!pid)return;
+    const arr=playerForm.get(pid)||[];
+    arr.push(res);
+    playerForm.set(pid,arr);
+  }
+  function record(a,b,sa,sb,source,date){
+    if(!a||!b||a===b)return;
+    const key=pairKey(a,b);
+    if(!pairStats.has(key)){
+      const [x,y]=[a,b].sort();
+      pairStats.set(key,{p1:x,p2:y,played:0,wins:{[x]:0,[y]:0},draws:0,lastMatches:[]});
+    }
+    const st=pairStats.get(key);
+    st.played++;
+    if(sa>sb){st.wins[a]=(st.wins[a]||0)+1;pushForm(a,"W");pushForm(b,"L");}
+    else if(sb>sa){st.wins[b]=(st.wins[b]||0)+1;pushForm(b,"W");pushForm(a,"L");}
+    else{st.draws++;pushForm(a,"D");pushForm(b,"D");}
+    st.lastMatches.unshift({a,b,sa,sb,source,date});
+    st.lastMatches=st.lastMatches.slice(0,5);
+  }
+
+  (tMatches||[]).filter(m=>m.home_score!=null&&m.away_score!=null).forEach(m=>{
+    record(m.home_player_id,m.away_player_id,Number(m.home_score),Number(m.away_score),"Turnuva",m.updated_at||m.created_at);
+  });
+  (duels||[]).filter(d=>d.status==="completed"&&d.challenger_score!=null&&d.opponent_score!=null).forEach(d=>{
+    record(d.challenger_id,d.opponent_id,Number(d.challenger_score),Number(d.opponent_score),"Düello",d.updated_at||d.created_at);
+  });
+
+  const rivalries=[...pairStats.values()].sort((x,y)=>y.played-x.played);
+  const topR=rivalries[0];
+  const topScorerStreak=[...allPlayers].sort((a,b)=>(b.best_streak||0)-(a.best_streak||0))[0];
+  const highestRp=allPlayers[0];
+
+  const radarBox=el("homeRadarGrid");
+  if(radarBox){
+    const rCards=[];
+    if(topR){
+      const p1=pMap.get(topR.p1),p2=pMap.get(topR.p2);
+      const leaderId=topR.wins[topR.p1]===topR.wins[topR.p2]?null:(topR.wins[topR.p1]>topR.wins[topR.p2]?topR.p1:topR.p2);
+      const leaderName=leaderId?(pMap.get(leaderId)?.display_name||pMap.get(leaderId)?.username):"Başabaş";
+      rCards.push(`<div class="spot-card"><small>🔥 En Çok Oynanan H2H</small><strong>${safe(p1?.display_name||p1?.username||"?")} vs ${safe(p2?.display_name||p2?.username||"?")}</strong><p class="muted">${topR.played} maç · Lider: ${safe(leaderName)}</p></div>`);
+    }else{
+      rCards.push(`<div class="spot-card"><small>🔥 H2H Radarı</small><strong>Rekabet Bekleniyor</strong><p class="muted">İlk tamamlanan maçta en çok oynanan eşleşme burada açılır.</p></div>`);
+    }
+    if(highestRp){
+      rCards.push(`<div class="spot-card"><small>👑 Klasman Zirvesi</small><strong>${safe(highestRp.display_name||highestRp.username)}</strong><p class="muted">${Number(highestRp.rp||1000)} puan · ${calcDivision(highestRp.rp||1000).label}</p></div>`);
+    }
+    if(topScorerStreak){
+      rCards.push(`<div class="spot-card"><small>⚡ En Uzun Seri</small><strong>${safe(topScorerStreak.display_name||topScorerStreak.username)}</strong><p class="muted">En iyi seri: ${Number(topScorerStreak.best_streak||0)} galibiyet</p></div>`);
+    }
+    radarBox.innerHTML=rCards.join("");
+  }
+
+  // H2H sayfası doldur
+  const s1=el("h2hP1"),s2=el("h2hP2");
+  if(s1&&s2&&allPlayers.length){
+    const prev1=s1.value||allPlayers[0]?.id||"";
+    const prev2=s2.value||allPlayers[1]?.id||allPlayers[0]?.id||"";
+    const opts=allPlayers.map(p=>`<option value="${p.id}">${safe(p.display_name||p.username)} (@${safe(p.username)})</option>`).join("");
+    s1.innerHTML=opts;s2.innerHTML=opts;
+    s1.value=prev1;s2.value=prev2;
+  }
+
+  window.__rivalsH2H={pairStats,playerForm,rivalries,pMap};
+  renderH2H();
+  renderTopRivalries();
+  renderFormGuide();
+}
+function swapH2H(){
+  const s1=el("h2hP1"),s2=el("h2hP2");if(!s1||!s2)return;
+  const t=s1.value;s1.value=s2.value;s2.value=t;renderH2H();
+}
+function renderH2H(){
+  const box=el("h2hResultBox"),idx=window.__rivalsH2H;if(!box||!idx)return;
+  const a=el("h2hP1")?.value,b=el("h2hP2")?.value;
+  if(!a||!b||a===b){box.innerHTML='<p class="muted">Karşılaştırmak için iki farklı oyuncu seç.</p>';return;}
+  const key=[a,b].sort().join("__");
+  const st=idx.pairStats.get(key);
+  const pa=idx.pMap.get(a),pb=idx.pMap.get(b);
+  const nameA=safe(pa?.display_name||pa?.username||"Oyuncu 1");
+  const nameB=safe(pb?.display_name||pb?.username||"Oyuncu 2");
+  if(!st||!st.played){
+    box.innerHTML=`<strong>${nameA} vs ${nameB}</strong><p class="muted" style="margin-top:6px">Bu iki oyuncu arasında henüz kayıtlı maç sonucu yok.</p>`;
+    return;
+  }
+  const wA=st.wins[a]||0,wB=st.wins[b]||0;
+  const leader=wA===wB?"Tam Eşitlik 🤝":(wA>wB?`🏆 En Çok Kazanan: ${nameA}`:`🏆 En Çok Kazanan: ${nameB}`);
+  box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <strong>${nameA} vs ${nameB}</strong>
+    <span class="rivals-badge">${leader}</span>
+  </div>
+  <div class="h2h-grid">
+    <div class="h2h-stat"><small class="muted">${nameA} Galibiyet</small><strong>${wA}</strong></div>
+    <div class="h2h-stat"><small class="muted">Toplam / Beraberlik</small><strong>${st.played} <span style="font-size:13px;color:var(--muted)">(${st.draws}B)</span></strong></div>
+    <div class="h2h-stat"><small class="muted">${nameB} Galibiyet</small><strong>${wB}</strong></div>
+  </div>
+  <div class="muted"><strong>Son Maçlar:</strong> ${st.lastMatches.map(m=>{
+    const mA=idx.pMap.get(m.a)?.username||"?",mB=idx.pMap.get(m.b)?.username||"?";
+    return `[${m.source}] ${safe(mA)} ${m.sa}-${m.sb} ${safe(mB)}`;
+  }).join(" · ")}</div>`;
+}
+function renderTopRivalries(){
+  const box=el("topRivalriesList"),idx=window.__rivalsH2H;if(!box||!idx)return;
+  if(!idx.rivalries.length){box.innerHTML='<div class="notice">Henüz kayıtlı rekabet oluşmadı.</div>';return;}
+  box.innerHTML=idx.rivalries.slice(0,6).map(r=>{
+    const p1=idx.pMap.get(r.p1),p2=idx.pMap.get(r.p2);
+    const w1=r.wins[r.p1]||0,w2=r.wins[r.p2]||0;
+    const dom=w1===w2?"Eşit":(w1>w2?(p1?.display_name||p1?.username):(p2?.display_name||p2?.username))+" önde";
+    return `<div class="card" onclick="el('h2hP1').value='${r.p1}';el('h2hP2').value='${r.p2}';renderH2H();window.scrollTo({top:0,behavior:'smooth'})">
+      <small class="blue">${r.played} MAÇ · ${r.draws} BERABERLİK</small>
+      <h3 style="margin-top:6px">${safe(p1?.display_name||p1?.username||"?")} vs ${safe(p2?.display_name||p2?.username||"?")}</h3>
+      <p class="muted">Skor dağılımı: ${w1} - ${w2} · <strong>${safe(dom)}</strong></p>
+    </div>`;
+  }).join("");
+}
+function renderFormGuide(){
+  const box=el("formGuideList"),idx=window.__rivalsH2H;if(!box||!idx)return;
+  box.innerHTML=allPlayers.slice(0,10).map((p,i)=>{
+    const forms=(idx.playerForm.get(p.id)||[]).slice(0,5);
+    const pills=forms.length?forms.map(f=>`<span class="form-pill form-${f}">${f}</span>`).join(""):`<span class="muted">Maç yok</span>`;
+    return `<div class="lb-row" onclick="openPlayerDetail('${p.id}')">
+      <div class="lb-pos">#${i+1}</div>
+      <div><strong>${safe(p.display_name||p.username)}</strong><div class="lb-meta"><span class="form-pills">${pills}</span></div></div>
+      <div class="lb-right"><div class="rank-rp">${Number(p.rp||1000)}</div><span class="muted" style="font-size:11px">PUAN</span></div>
+    </div>`;
+  }).join("");
+}
+
+// Sürpriz 1: Logoya 5 kez tıklayınca Rivals Marşı / Gizli Rozet Sürprizi
+let logoTapCount=0,logoTapTimer=null;
+document.querySelector(".brand")?.addEventListener("click",()=>{
+  logoTapCount++;clearTimeout(logoTapTimer);
+  logoTapTimer=setTimeout(()=>logoTapCount=0,1400);
+  if(logoTapCount===5){
+    logoTapCount=0;
+    const b=document.createElement("div");
+    b.className="easter-banner";
+    b.textContent="✨ Gizli Sürpriz Bulundu: HAYDİ RİVALS · Tribün Modu Aktif!";
+    document.body.appendChild(b);
+    playTensionTone(587,0.14,"triangle",0.05);
+    setTimeout(()=>b.remove(),3200);
+  }
+});
+
+// Sürpriz 2: Klavyede '/' ile oyuncu aramaya odaklan
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&document.activeElement.tagName!=="INPUT"&&document.activeElement.tagName!=="TEXTAREA"){
+    e.preventDefault();showPage("players");setTimeout(()=>el("playerSearch")?.focus(),60);
+  }
+});
 
 /* INIT */
 (async()=>{
