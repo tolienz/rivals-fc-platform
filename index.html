@@ -666,10 +666,10 @@ returns void language plpgsql security definer set search_path = public as $$
 declare ids uuid[]; i int;
 begin
   select array_agg(player_id order by random()) into ids from public.tournament_participants where tournament_id = p_tournament_id;
-  delete from public.tournament_matches where tournament_id = p_tournament_id and home_score is null;
+  delete from public.tournament_matches where tournament_id = p_tournament_id and score_a is null;
   for i in 1..coalesce(array_length(ids,1),0) by 2 loop
     if i+1 <= array_length(ids,1) then
-      insert into public.tournament_matches(tournament_id,round,match_number,home_player_id,away_player_id,status)
+      insert into public.tournament_matches(tournament_id,round_no,match_no,player_a_id,player_b_id,status)
       values(p_tournament_id,1,(i+1)/2,ids[i],ids[i+1],'pending');
     end if;
   end loop;
@@ -979,15 +979,15 @@ function buildAutoNews(anns,tournaments,tMatches,duels,profiles){
   });
 
   (tMatches||[]).slice(0,12).forEach(m=>{
-    const h=pMap.get(m.home_player_id||m.player1_id||m.home_id),a=pMap.get(m.away_player_id||m.player2_id||m.away_id);
+    const h=pMap.get(m.player_a_id||m.home_player_id||m.player1_id||m.home_id),a=pMap.get(m.player_b_id||m.away_player_id||m.player2_id||m.away_id);
     const tName=tMap.get(m.tournament_id)?.name||"Turnuva";
     const hName=h?.display_name||h?.username||"Oyuncu";
     const aName=a?.display_name||a?.username||"Oyuncu";
-    const done=m.home_score!=null&&m.away_score!=null;
+    const hs=m.score_a??m.home_score,as=m.score_b??m.away_score;const done=hs!=null&&as!=null;
     items.push({
       type:"tournament",
-      tag:`${tName} · TUR ${m.round||1}`,
-      title:done?`${hName} ${m.home_score} - ${m.away_score} ${aName}`:`${hName} vs ${aName} eşleşmesi`,
+      tag:`${tName} · TUR ${m.round_no??m.round??1}`,
+      title:done?`${hName} ${hs} - ${as} ${aName}`:`${hName} vs ${aName} eşleşmesi`,
       body:done?`${tName} karşılaşması tamamlandı ve skor tabloya işlendi.`:`${tName} kapsamında sıradaki karşılaşma skorunu bekliyor.`,
       date:new Date(m.updated_at||m.created_at||Date.now())
     });
@@ -1014,12 +1014,12 @@ function renderLiveTicker(tournaments,tMatches,duels,profiles){
   const tMap=new Map((tournaments||[]).map(t=>[t.id,t]));
   const items=[];
 
-  (tMatches||[]).filter(m=>m.home_score!=null&&m.away_score!=null).slice(0,12).forEach(m=>{
-    const h=pMap.get(m.home_player_id||m.player1_id||m.home_id),a=pMap.get(m.away_player_id||m.player2_id||m.away_id);
+  (tMatches||[]).filter(m=>(m.score_a??m.home_score)!=null&&(m.score_b??m.away_score)!=null).slice(0,12).forEach(m=>{
+    const h=pMap.get(m.player_a_id||m.home_player_id||m.player1_id||m.home_id),a=pMap.get(m.player_b_id||m.away_player_id||m.player2_id||m.away_id);
     const tName=tMap.get(m.tournament_id)?.name||"Kupa";
     const hName=safe(h?.display_name||h?.username||"Oyuncu");
     const aName=safe(a?.display_name||a?.username||"Oyuncu");
-    items.push(`<span class="ticker-item"><span class="ticker-tag">${safe(tName)}</span> ${hName} <strong>${m.home_score} - ${m.away_score}</strong> ${aName}</span>`);
+    items.push(`<span class="ticker-item"><span class="ticker-tag">${safe(tName)}</span> ${hName} <strong>${m.score_a??m.home_score} - ${m.score_b??m.away_score}</strong> ${aName}</span>`);
   });
 
   (duels||[]).filter(d=>d.status==="completed"&&d.challenger_score!=null&&d.opponent_score!=null).slice(0,8).forEach(d=>{
@@ -1314,7 +1314,7 @@ async function refreshTournamentWorkspace(){
   const tid=activeTournament.id;
   const [pRes,mRes]=await Promise.all([
     fetchTournamentParticipantsSmart(tid),
-    db.from("tournament_matches").select("*").eq("tournament_id",tid).order("round",{ascending:true}).order("match_number",{ascending:true})
+    db.from("tournament_matches").select("*").eq("tournament_id",tid).order("created_at",{ascending:true})
   ]);
   const parts=Array.isArray(pRes)?pRes:(pRes.data||[]);
   const pIds=parts.map(x=>x.player_id);
@@ -1342,17 +1342,19 @@ async function refreshTournamentWorkspace(){
     return;
   }
   el("tournamentMatchesList").innerHTML=matches.map(m=>{
-    const hId=m.home_player_id||m.player1_id||m.home_id;
-    const aId=m.away_player_id||m.player2_id||m.away_id;
+    const hId=m.player_a_id||m.home_player_id||m.player1_id||m.home_id;
+    const aId=m.player_b_id||m.away_player_id||m.player2_id||m.away_id;
     const h=profMap.get(hId),a=profMap.get(aId);
     const hName=safe(h?.display_name||h?.username||"Bekleniyor");
     const aName=safe(a?.display_name||a?.username||"Bekleniyor");
     const isMine=currentUser&&(hId===currentUser.id||aId===currentUser.id);
-    const scoreTxt=(m.home_score!=null&&m.away_score!=null)?`${m.home_score} - ${m.away_score}`:"VS";
+    const hs=m.score_a??m.home_score,as=m.score_b??m.away_score;
+    const scoreTxt=(hs!=null&&as!=null)?`${hs} - ${as}`:"VS";
     const canReport=(isMine||isAdmin())&&m.status!=="completed";
+    const rNo=m.round_no??m.round??1,mNo=m.match_no??m.match_number??1;
     return `<div class="duel-card">
       <div class="duel-card-top">
-        <span><small class="blue">Tur ${m.round||1} · Maç ${m.match_number||1}</small><br><strong>${hName}</strong> <span class="duel-status">${scoreTxt}</span> <strong>${aName}</strong></span>
+        <span><small class="blue">Tur ${rNo} · Maç ${mNo}</small><br><strong>${hName}</strong> <span class="duel-status">${scoreTxt}</span> <strong>${aName}</strong></span>
         <span class="duel-status">${safe(statusLabel(m.status||"pending"))}</span>
       </div>
       ${canReport?`<div style="margin-top:10px"><button class="primary" onclick="openScoreModal('${m.id}','${hName}','${aName}')">⚽ Maç Sonucu Bildir</button></div>`:""}
@@ -1376,11 +1378,13 @@ async function submitTournamentJoin(){
   refreshTournamentWorkspace();
 }
 function detectMatchSchema(sampleRow){
-  if(!sampleRow)return{home:"home_player_id",away:"away_player_id",hasMatchNo:true,hasStatus:true};
+  if(!sampleRow)return{home:"player_a_id",away:"player_b_id",roundCol:"round_no",matchCol:"match_no",hasStatus:true};
   const keys=Object.keys(sampleRow);
-  const home=keys.includes("home_player_id")?"home_player_id":(keys.includes("player1_id")?"player1_id":(keys.includes("home_id")?"home_id":"home_player_id"));
-  const away=keys.includes("away_player_id")?"away_player_id":(keys.includes("player2_id")?"player2_id":(keys.includes("away_id")?"away_id":"away_player_id"));
-  return{home,away,hasMatchNo:keys.includes("match_number"),hasStatus:keys.includes("status")};
+  const home=keys.includes("player_a_id")?"player_a_id":(keys.includes("home_player_id")?"home_player_id":(keys.includes("player1_id")?"player1_id":"player_a_id"));
+  const away=keys.includes("player_b_id")?"player_b_id":(keys.includes("away_player_id")?"away_player_id":(keys.includes("player2_id")?"player2_id":"player_b_id"));
+  const roundCol=keys.includes("round_no")?"round_no":(keys.includes("round")?"round":"round_no");
+  const matchCol=keys.includes("match_no")?"match_no":(keys.includes("match_number")?"match_number":"match_no");
+  return{home,away,roundCol,matchCol,hasStatus:keys.includes("status")};
 }
 async function generateTournamentBracket(){
   if(!isAdmin()||!activeTournament)return;
@@ -1404,8 +1408,13 @@ async function generateTournamentBracket(){
   await db.from("tournament_matches").delete().eq("tournament_id",activeTournament.id);
   const rows=[];
   for(let i=0;i+1<ids.length;i+=2){
-    const row={tournament_id:activeTournament.id,round:1,[schema.home]:ids[i],[schema.away]:ids[i+1]};
-    if(schema.hasMatchNo)row.match_number=(i/2)+1;
+    const row={
+      tournament_id:activeTournament.id,
+      [schema.roundCol]:1,
+      [schema.matchCol]:(i/2)+1,
+      [schema.home]:ids[i],
+      [schema.away]:ids[i+1]
+    };
     if(schema.hasStatus)row.status="pending";
     rows.push(row);
   }
@@ -1626,8 +1635,8 @@ function buildMatchHistoryIndex(tMatches,duels,profiles){
     st.lastMatches=st.lastMatches.slice(0,5);
   }
 
-  (tMatches||[]).filter(m=>m.home_score!=null&&m.away_score!=null).forEach(m=>{
-    record(m.home_player_id||m.player1_id||m.home_id,m.away_player_id||m.player2_id||m.away_id,Number(m.home_score),Number(m.away_score),"Turnuva",m.updated_at||m.created_at);
+  (tMatches||[]).filter(m=>(m.score_a??m.home_score)!=null&&(m.score_b??m.away_score)!=null).forEach(m=>{
+    record(m.player_a_id||m.home_player_id||m.player1_id||m.home_id,m.player_b_id||m.away_player_id||m.player2_id||m.away_id,Number(m.score_a??m.home_score),Number(m.score_b??m.away_score),"Turnuva",m.updated_at||m.created_at);
   });
   (duels||[]).filter(d=>d.status==="completed"&&d.challenger_score!=null&&d.opponent_score!=null).forEach(d=>{
     record(d.challenger_id,d.opponent_id,Number(d.challenger_score),Number(d.opponent_score),"Düello",d.updated_at||d.created_at);
