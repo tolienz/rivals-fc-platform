@@ -23,13 +23,13 @@
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);-webkit-tap-highlight-color:transparent;min-height:100vh;overflow-x:hidden}
 h1,h2,h3,.brand h2,.hero h1,.rank-rp,.quiz-result-score{font-family:var(--font-display)}
 button,input,select,textarea{font:inherit}
-button{cursor:pointer;transition:.18s}
-button:active{transform:translateY(1px)}
+button{cursor:pointer;transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+button:active{transform:scale(.98)}
 .hidden{display:none!important}
 .blue{color:var(--blue2)}
 .muted{color:var(--muted);font-size:13px;line-height:1.6}
-.primary{background:linear-gradient(115deg,#1358cc,#4696ff);border:0;color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;box-shadow:0 8px 24px rgba(38,120,255,.32)}
-.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.primary{background:linear-gradient(115deg,#1358cc,#4696ff);border:0;color:#fff;padding:11px 18px;border-radius:10px;font-weight:700;box-shadow:0 8px 22px rgba(38,120,255,.28)}
+.primary:hover{filter:brightness(1.08)}
 .secondary{background:#152540;border:1px solid #2e4b74;color:#e6f0ff;padding:10px 15px;border-radius:10px;font-weight:600}
 .secondary:hover{border-color:#5395ff}
 .danger{background:#4f1f2d;border:1px solid #8a384c;color:#ffd0d6}
@@ -38,83 +38,61 @@ button:active{transform:translateY(1px)}
 .skeleton{background:linear-gradient(90deg,#0f1c32 25%,#1b3154 50%,#0f1c32 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:12px;height:66px;margin:8px 0}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
-/* SINEMATİK GİRİŞ EKRANI */
+/* HAFİF VE AKICI GİRİŞ EKRANI (GPU-ONLY) */
 #welcome{
   position:fixed;inset:0;z-index:200;
-  background:radial-gradient(circle at 50% 35%,rgba(56,142,255,.28),transparent 52%),linear-gradient(180deg,#071022,#03060d);
-  display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,rgba(56,142,255,.22),transparent 55%),linear-gradient(180deg,#071022,#03060d);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+  will-change:transform,opacity;
+  transition:transform .52s cubic-bezier(.22,1,.36,1),opacity .45s ease;
 }
-#welcome::before{
-  content:"";position:absolute;inset:-40%;
-  background:repeating-linear-gradient(90deg,transparent 0 110px,rgba(92,160,255,.04) 110px 111px);
-  transform:skewX(-18deg);pointer-events:none;
+#welcome.leaving{
+  opacity:0;
+  transform:translate3d(0,-24px,0) scale(1.04);
+  pointer-events:none;
 }
-.welcome-shutter{
-  position:fixed;left:0;right:0;height:50vh;z-index:199;pointer-events:none;
-  background:#040812;transition:transform .78s cubic-bezier(.77,0,.175,1);
+.intro-flash{
+  position:fixed;inset:0;z-index:205;pointer-events:none;opacity:0;
+  background:radial-gradient(circle at 50% 50%,rgba(110,176,255,.45),rgba(38,120,255,.12) 45%,transparent 75%);
+  will-change:opacity,transform;
 }
-.welcome-shutter.top{top:0;transform:translateY(-100%)}
-.welcome-shutter.bottom{bottom:0;transform:translateY(100%)}
-.welcome-shutter.active.top{transform:translateY(0)}
-.welcome-shutter.active.bottom{transform:translateY(0)}
-#welcome.launching .welcome-content{animation:introWarp .72s cubic-bezier(.22,1,.36,1) forwards}
-.intro-flare{
-  position:fixed;left:50%;top:50%;width:0;height:3px;border-radius:99px;
-  background:linear-gradient(90deg,transparent,#6ab0ff,#fff,#6ab0ff,transparent);
-  box-shadow:0 0 36px 8px rgba(77,148,255,.85);
-  transform:translate(-50%,-50%);opacity:0;z-index:205;pointer-events:none;
-}
-#welcome.launching .intro-flare{animation:flareSweep .7s ease-out forwards}
-@keyframes introWarp{
-  0%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}
-  55%{opacity:1;transform:scale(1.18) translateY(-14px);filter:blur(1px)}
-  100%{opacity:0;transform:scale(1.45) translateY(-26px);filter:blur(10px)}
-}
-@keyframes flareSweep{
-  0%{width:0;opacity:0}
-  35%{width:92vw;opacity:1}
-  100%{width:140vw;opacity:0}
+#welcome.launching .intro-flash{animation:flashPulse .52s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes flashPulse{
+  0%{opacity:0;transform:scale(.94)}
+  35%{opacity:1;transform:scale(1.03)}
+  100%{opacity:0;transform:scale(1.12)}
 }
 .welcome-content{position:relative;z-index:2;max-width:560px}
 .welcome-logo-wrap{
-  width:132px;height:132px;margin:0 auto 20px;border-radius:28px;
-  background:rgba(15,28,50,.75);border:1px solid rgba(92,160,255,.35);
-  display:grid;place-items:center;box-shadow:0 0 50px rgba(38,120,255,.28);
-  animation:floatPulse 3.2s ease-in-out infinite;
+  width:128px;height:128px;margin:0 auto 20px;border-radius:26px;
+  background:rgba(15,28,50,.82);border:1px solid rgba(92,160,255,.35);
+  display:grid;place-items:center;box-shadow:0 12px 36px rgba(38,120,255,.22);
+  will-change:transform;
+  animation:floatSoft 3.6s ease-in-out infinite;
 }
-@keyframes floatPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.welcome-logo-wrap img{width:92px;height:92px;object-fit:contain}
+@keyframes floatSoft{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-6px,0)}}
+.welcome-logo-wrap img{width:90px;height:90px;object-fit:contain}
 .welcome-content h1{font-size:clamp(30px,6vw,48px);margin-bottom:10px}
 .arena-enter-btn{
-  position:relative;overflow:hidden;padding:15px 34px;font-size:15px;letter-spacing:1.4px;
+  padding:15px 34px;font-size:15px;letter-spacing:1.3px;
   border-radius:12px;border:1px solid rgba(130,185,255,.55);
   background:linear-gradient(120deg,#155ed4,#4da1ff);color:#fff;font-weight:800;
-  box-shadow:0 12px 36px rgba(38,120,255,.45);
+  box-shadow:0 10px 28px rgba(38,120,255,.35);
 }
-.arena-enter-btn::after{
-  content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
-  transform:skewX(-22deg);animation:btnShine 2.8s infinite;
-}
-@keyframes btnShine{0%,65%{left:-120%}100%{left:160%}}
 
-/* MAIN & STAGGER */
-#main{opacity:0;transform:scale(.985);transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1)}
-#main.visible{opacity:1;transform:scale(1)}
-#main.visible .stagger{animation:riseIn .52s cubic-bezier(.22,1,.36,1) both}
-#main.visible .stagger:nth-child(2){animation-delay:.08s}
-#main.visible .stagger:nth-child(3){animation-delay:.16s}
-@keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+/* MAIN */
+#main{opacity:0;transform:translate3d(0,12px,0);will-change:transform,opacity;transition:opacity .45s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+#main.visible{opacity:1;transform:translate3d(0,0,0)}
 
 /* HEADER */
-header{position:sticky;top:0;z-index:50;background:rgba(8,14,26,.92);backdrop-filter:blur(14px);border-bottom:1px solid #1d3252;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:50;background:rgba(8,14,26,.94);border-bottom:1px solid #1d3252;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;cursor:pointer}
 .brand img{width:38px;height:38px;object-fit:contain}
 .brand h2{font-size:20px;letter-spacing:.7px}
 .brand span{color:var(--blue2)}
 .online-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;background:#0f2b25;border:1px solid #246a57;color:#8ef0c9;font-size:11px;font-weight:700}
-.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);display:inline-block}
-.online-dot.offline{background:#526580;box-shadow:none}
+.online-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}
+.online-dot.offline{background:#526580}
 nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 nav a{color:#c2d0e4;text-decoration:none;font-size:13px;font-weight:600;padding:4px 2px}
 nav a:hover{color:var(--blue2)}
@@ -122,21 +100,21 @@ nav a:hover{color:var(--blue2)}
 .account-chip img{width:22px;height:22px;border-radius:50%;object-fit:cover}
 
 /* LAYOUT */
-.hero{padding:46px 6%;background:radial-gradient(circle at 85% 20%,rgba(38,120,255,.22),transparent 42%),linear-gradient(125deg,#102240,#070d19)}
-.hero small{color:#69a8ff;letter-spacing:2.5px;font-weight:800;font-size:11px}
+.hero{padding:44px 6%;background:radial-gradient(circle at 85% 20%,rgba(38,120,255,.2),transparent 42%),linear-gradient(125deg,#102240,#070d19)}
+.hero small{color:#69a8ff;letter-spacing:2.4px;font-weight:800;font-size:11px}
 .hero h1{font-size:clamp(32px,6vw,52px);margin:10px 0;letter-spacing:-.5px}
 .home-quick-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .container{padding:28px 6%}
 .section-title{font-size:20px;border-left:4px solid var(--blue2);padding-left:12px;margin-bottom:16px}
-.page{display:none}.page.active{display:block;animation:tabFade .22s ease}
-@keyframes tabFade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.page{display:none}.page.active{display:block;animation:tabFade .18s ease}
+@keyframes tabFade{from{opacity:.4}to{opacity:1}}
 .back{background:#14243e;border:1px solid #2c486e;color:#fff;padding:8px 14px;border-radius:8px;margin-bottom:16px;font-size:13px}
 .page-heading{font-size:28px;margin-bottom:6px}
 .page-description{color:var(--muted);margin-bottom:18px;font-size:14px;line-height:1.6}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .card,.panel,.admin-box{background:linear-gradient(145deg,#112038,#0c1627);border:1px solid var(--border);border-radius:14px;padding:18px}
-.card{cursor:pointer;transition:.18s}
-.card:hover{border-color:#4d94ff;transform:translateY(-2px);box-shadow:0 12px 28px rgba(38,120,255,.15)}
+.card{cursor:pointer}
+.card:hover{border-color:#4d94ff;transform:translateY(-2px)}
 .card .symbol{font-size:24px;margin-bottom:10px}
 .card h3{color:#7eb2ff;margin-bottom:6px;font-size:17px}
 .card-action{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:6px 10px;border:1px solid #315685;border-radius:7px;background:#132a49;color:#b2d2ff;font-size:11px;font-weight:700}
@@ -146,7 +124,7 @@ nav a:hover{color:var(--blue2)}
 .stat strong{display:block;font-size:22px;color:#7cb1ff;font-family:var(--font-display)}
 .stat small{font-size:10px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}
 
-/* SEZON BANNER & BROADCAST LİDERLİK */
+/* SEZON BANNER & KLASMAN LİDERLİK */
 .season-banner{
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   background:linear-gradient(120deg,#12294b,#0b1629);border:1px solid #2b4c79;border-radius:14px;padding:16px 18px;margin-bottom:18px
@@ -157,34 +135,85 @@ nav a:hover{color:var(--blue2)}
 .cd-box small{font-size:9px;color:var(--muted);letter-spacing:.7px}
 .leaderboard-list{display:flex;flex-direction:column;gap:10px}
 .lb-row{
-  display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;
+  display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:12px;
   padding:14px 16px;border-radius:14px;background:linear-gradient(145deg,#101f38,#0b1424);
-  border:1px solid var(--border);cursor:pointer;transition:.18s
+  border:1px solid var(--border);cursor:pointer
 }
-.lb-row:hover{border-color:#4d94ff;transform:translateX(3px)}
-.lb-row.top-1{border-color:rgba(255,209,102,.65);box-shadow:0 0 24px rgba(255,209,102,.12)}
+.lb-row:hover{border-color:#4d94ff}
+.lb-row.top-1{border-color:rgba(255,209,102,.65)}
 .lb-row.top-2{border-color:rgba(207,216,227,.45)}
 .lb-row.top-3{border-color:rgba(216,146,82,.45)}
-.lb-pos{font-family:var(--font-display);font-size:19px;font-weight:700;text-align:center;color:#8bb4ec}
+.lb-pos{font-family:var(--font-display);font-size:18px;font-weight:700;text-align:center;color:#8bb4ec}
 .top-1 .lb-pos{color:#ffd166}.top-2 .lb-pos{color:#dbe4f0}.top-3 .lb-pos{color:#e09b5c}
 .lb-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
 .lb-bar,.rp-bar{height:6px;background:#1a2d4b;border-radius:99px;overflow:hidden;margin-top:8px;max-width:260px}
-.lb-bar div,.rp-bar div{height:100%;background:linear-gradient(90deg,#2678ff,#45f3ff);transition:width .4s}
+.lb-bar div,.rp-bar div{height:100%;background:linear-gradient(90deg,#2678ff,#45f3ff)}
 .lb-right{text-align:right}
 .rank-rp{font-size:19px;font-weight:700;color:#fff}
 
-/* TIER & BADGES */
-.tier-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.4px;border:1px solid currentColor;background:rgba(255,255,255,.04);margin-top:3px}
-.tier-Bronz{color:#e09b5c}.tier-Gümüş{color:#cfd8e3}.tier-Altın{color:#ffd166}
-.tier-Platin{color:#45f3ff}.tier-Elmas{color:#c084fc}.tier-Efsane{color:#ff5e7e;box-shadow:0 0 12px rgba(255,94,126,.3)}
+/* eFOOTBALL KLASMAN ROZETLERİ (Klasman 1 - Klasman 6) */
+.tier-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.35px;border:1px solid currentColor;background:rgba(255,255,255,.04);margin-top:3px}
+.tier-Klasman-1{color:#ff5e7e;background:rgba(255,94,126,.12)}
+.tier-Klasman-2{color:#c084fc;background:rgba(192,132,252,.12)}
+.tier-Klasman-3{color:#45f3ff;background:rgba(69,243,255,.1)}
+.tier-Klasman-4{color:#ffd166;background:rgba(255,209,102,.1)}
+.tier-Klasman-5{color:#cfd8e3;background:rgba(207,216,227,.08)}
+.tier-Klasman-6{color:#e09b5c;background:rgba(224,155,92,.09)}
 .badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .rivals-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:700;background:#162947;border:1px solid #2e4c75;color:#dbeaff}
+
+/* GERİLİM DOLU MEYDAN OKUMA ARENASI */
+.challenge-stage{
+  position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,rgba(255,70,95,.18),transparent 58%),linear-gradient(155deg,#181226,#0b1324 55%,#070c17);
+  border:1px solid #4a243a;border-radius:16px;padding:22px;
+}
+.challenge-stage.locked{
+  animation:arenaPulse .65s ease;
+  border-color:#ff4d6d;
+  box-shadow:0 0 36px rgba(255,77,109,.28);
+}
+@keyframes arenaPulse{0%{transform:scale(.99)}50%{transform:scale(1.008)}100%{transform:scale(1)}}
+.vs-board{
+  display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;
+  background:rgba(6,10,20,.72);border:1px solid #2d3e5c;border-radius:14px;padding:16px;margin:14px 0 18px;
+}
+.vs-side{text-align:center}
+.vs-side small{display:block;font-size:10px;letter-spacing:1.2px;color:#9bb0cc;text-transform:uppercase}
+.vs-side strong{display:block;font-family:var(--font-display);font-size:18px;margin-top:4px;color:#fff}
+.vs-badge{
+  font-family:var(--font-display);font-size:20px;font-weight:700;color:#ff5e7e;
+  padding:8px 12px;border-radius:10px;background:rgba(255,94,126,.14);border:1px solid rgba(255,94,126,.45);
+}
+.opponent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0 16px}
+.opp-card{
+  background:#0e192e;border:1px solid #273e61;border-radius:12px;padding:12px;text-align:left;color:#eef4ff;
+}
+.opp-card:hover{border-color:#ff5e7e}
+.opp-card.selected{
+  border-color:#ff5e7e;background:linear-gradient(145deg,#2c162b,#131e36);
+  box-shadow:0 0 20px rgba(255,94,126,.22);
+}
+.tension-btn{
+  width:100%;padding:14px 20px;border-radius:12px;border:1px solid rgba(255,110,136,.65);
+  background:linear-gradient(115deg,#9e1b3b,#e6395c);color:#fff;font-weight:800;letter-spacing:.9px;
+  box-shadow:0 10px 28px rgba(230,57,92,.35);
+}
+.tension-btn:hover{filter:brightness(1.1)}
+
+/* GERİ SAYIM / KİLİTLEME OVERLAY */
+.lock-overlay{
+  position:fixed;inset:0;z-index:220;background:rgba(6,4,12,.92);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+}
+.lock-box{max-width:440px;width:100%;background:linear-gradient(150deg,#241122,#0b1222);border:1px solid #ff5e7e;border-radius:18px;padding:28px;box-shadow:0 0 50px rgba(255,94,126,.3)}
+.lock-num{font-family:var(--font-display);font-size:54px;color:#ff5e7e;margin:10px 0}
 
 /* FORMS & MODALS */
 input,select,textarea{width:100%;padding:11px 13px;margin:6px 0 12px;background:#070e1c;border:1px solid #2d4363;color:#fff;border-radius:8px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#4d94ff}
 label{font-size:12px;color:#b8c8df;font-weight:500}
-.modal,.auth-modal{display:none;position:fixed;inset:0;z-index:160;background:rgba(2,6,15,.88);backdrop-filter:blur(12px);align-items:center;justify-content:center;padding:16px}
+.modal,.auth-modal{display:none;position:fixed;inset:0;z-index:160;background:rgba(2,6,15,.88);align-items:center;justify-content:center;padding:16px}
 .modal.show,.auth-modal.show{display:flex}
 .modal-content,.auth-shell{position:relative;background:linear-gradient(145deg,#12213a,#08101f);border:1px solid #2c466b;border-radius:16px;padding:24px;width:100%;max-width:460px;max-height:92vh;overflow:auto;box-shadow:0 24px 80px #000a}
 .auth-close,.close{position:absolute;right:15px;top:12px;background:none;border:0;color:#9ab0cc;font-size:24px}
@@ -223,29 +252,27 @@ label{font-size:12px;color:#b8c8df;font-weight:500}
 .toast.err{border-color:#c94c5b;background:#361922;color:#ffb8c1}
 footer{text-align:center;padding:24px;background:#0a1222;border-top:1px solid #1a2d4a;color:#7f93b0;margin-top:34px;font-size:13px}
 footer strong{color:#4d94ff}
-@media(max-width:650px){header{justify-content:center}nav{justify-content:center}.quiz-options{grid-template-columns:1fr}}
+@media(max-width:650px){header{justify-content:center}nav{justify-content:center}.quiz-options{grid-template-columns:1fr}.vs-board{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<div class="welcome-shutter top" id="shutterTop"></div>
-<div class="welcome-shutter bottom" id="shutterBottom"></div>
-<div class="intro-flare"></div>
+<div class="intro-flash"></div>
 
 <section id="welcome">
   <div class="welcome-content">
     <div class="welcome-logo-wrap">
       <img src="rivals-logo.png" alt="Rivals FC" onerror="this.style.display='none'">
     </div>
-    <p class="muted" style="letter-spacing:3px;font-size:11px;font-weight:700;color:#6ca8ff">SEASON 2026 · RANKED EDITION</p>
+    <p class="muted" style="letter-spacing:3px;font-size:11px;font-weight:700;color:#6ca8ff">2026 SEZONU · KLASMAN LİGİ</p>
     <h1>RIVALS <span class="blue">ARENA</span></h1>
-    <p class="muted" style="margin:10px auto 24px">Dereceli klasman savaşları, turnuvalar, özel rozetler ve canlı rekabet merkezi.</p>
+    <p class="muted" style="margin:10px auto 24px">eFootball klasman sistemi, turnuvalar, özel rozetler ve canlı meydan okuma merkezi.</p>
     <button class="arena-enter-btn" onclick="enterArena()">⚡ ARENAYA GİR</button>
   </div>
 </section>
 
 <div id="main">
-<header class="stagger">
+<header>
   <div class="brand" onclick="showPage('home')">
     <img src="rivals-logo.png" alt="Rivals" onerror="this.style.display='none'">
     <h2>RIVALS <span>ARENA</span></h2>
@@ -256,7 +283,7 @@ footer strong{color:#4d94ff}
     <a href="#" onclick="showPage('duels');return false">Düellolar</a>
     <a href="#" onclick="showPage('tournaments');return false">Turnuvalar</a>
     <a href="#" onclick="showPage('players');return false">Oyuncular</a>
-    <a href="#" onclick="showPage('quiz');return false">Quiz</a>
+    <a href="#" onclick="showPage('quiz');return false">Sınav</a>
     <a href="#" onclick="showPage('announcements');return false">Duyurular</a>
     <a href="#" id="authNav" onclick="openModal();return false">Giriş / Kayıt</a>
   </nav>
@@ -264,22 +291,22 @@ footer strong{color:#4d94ff}
 
 <!-- ANA SAYFA -->
 <div id="home" class="page active">
-  <section class="hero stagger">
-    <small>RESMİ RIVALS FC ESPOR PLATFORMU</small>
-    <h1>Klasmanı Yükselt, <span class="blue">Efsane</span> Ol</h1>
-    <p class="muted">Bronz'dan Efsane'ye yüksel, özel rozetleri topla ve rakiplerine canlı olarak meydan oku.</p>
+  <section class="hero">
+    <small>RESMİ RIVALS FC REKABET PLATFORMU</small>
+    <h1>Klasmanı Yükselt, <span class="blue">1. Klasman</span> Ol</h1>
+    <p class="muted">6. Klasman'dan 1. Klasman'a tırman, özel rozetleri topla ve rakiplerine canlı olarak meydan oku.</p>
     <div class="home-quick-actions">
       <button class="primary" onclick="showPage('duels')">⚔️ DÜELLO ARENASI</button>
       <button class="secondary" onclick="showPage('tournaments')">🏆 TURNUVALAR</button>
-      <button class="secondary" onclick="showPage('quiz')">🧠 eFOOTBALL QUIZ</button>
+      <button class="secondary" onclick="showPage('quiz')">🧠 eFOOTBALL SINAVI</button>
     </div>
   </section>
 
-  <section class="container stagger">
+  <section class="container">
     <div class="season-banner">
       <div>
         <small style="color:#58e0a8;font-weight:800;font-size:11px">● AKTİF SEZON · HAFTALIK LİG</small>
-        <h3 style="margin-top:2px">Rivals Ranked & Haftalık Tablo</h3>
+        <h3 style="margin-top:2px">Rivals Klasman & Haftalık Tablo</h3>
       </div>
       <div class="countdown-row">
         <div class="cd-box"><strong id="cdDays">00</strong><small>GÜN</small></div>
@@ -298,10 +325,10 @@ footer strong{color:#4d94ff}
   <section class="container">
     <h2 class="section-title">Arena Menüsü</h2>
     <div class="cards">
-      <div class="card" onclick="showPage('duels')"><div class="symbol">⚔️</div><h3>Dereceli Düello</h3><p class="muted">RP puanlı klasman maçları, canlı aktiflik ve kanıt onayı.</p><span class="card-action">ARENAYA GİR →</span></div>
+      <div class="card" onclick="showPage('duels')"><div class="symbol">⚔️</div><h3>Klasman Düellosu</h3><p class="muted">1. Klasman yolunda puan maçları, canlı aktiflik ve kanıt onayı.</p><span class="card-action">ARENAYA GİR →</span></div>
       <div class="card" onclick="showPage('tournaments')"><div class="symbol">🏆</div><h3>Turnuvalar</h3><p class="muted">Şifreli eleme turnuvaları ve otomatik fikstür takibi.</p><span class="card-action">TURNUVALAR →</span></div>
       <div class="card" onclick="showPage('players')"><div class="symbol">👥</div><h3>Oyuncular & Rozetler</h3><p class="muted">Klasman sıralaması, çevrimiçi durumlar ve oyuncu kartları.</p><span class="card-action">KADRO →</span></div>
-      <div class="card" onclick="showPage('quiz')"><div class="symbol">🧠</div><h3>Quiz Merkezi</h3><p class="muted">eFootball kart bilgini test et, 100 puan alıp rozeti kap.</p><span class="card-action">BAŞLA →</span></div>
+      <div class="card" onclick="showPage('quiz')"><div class="symbol">🧠</div><h3>Sınav Merkezi</h3><p class="muted">eFootball kart bilgini test et, 100 puan alıp rozeti kap.</p><span class="card-action">BAŞLA →</span></div>
     </div>
   </section>
 
@@ -315,19 +342,19 @@ footer strong{color:#4d94ff}
 <div id="duels" class="page">
   <section class="container">
     <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
-    <h1 class="page-heading">Dereceli Düello Arenası ⚔️</h1>
-    <p class="page-description">Klasman (RP) sistemi: Denk rakip +25 RP, güçlü rakip daha fazla puan kazandırır. 3+ galibiyet serisi ekstra +5 RP bonus verir.</p>
+    <h1 class="page-heading">Klasman Düello Arenası ⚔️</h1>
+    <p class="page-description">eFootball klasman mantığı: 6. Klasman'dan 1. Klasman'a yüksel. Denk rakip +25 puan, üst klasman rakip daha fazla puan kazandırır. 3+ seri ekstra +5 bonus verir.</p>
 
     <div class="stat-grid">
-      <div class="stat"><strong id="myDuelRP">1000</strong><small>BENİM RP</small></div>
-      <div class="stat"><strong id="myDuelTier">Bronz</strong><small>KLASMAN</small></div>
+      <div class="stat"><strong id="myDuelRP">1000</strong><small>KLASMAN PUANI</small></div>
+      <div class="stat"><strong id="myDuelTier">Klasman 6</strong><small>KLASMAN</small></div>
       <div class="stat"><strong id="myDuelCount">0</strong><small>DÜELLO SAYISI</small></div>
       <div class="stat"><strong id="myDuelStreak">0</strong><small>GALİBİYET SERİSİ</small></div>
     </div>
 
     <div id="duelJoinPanel" class="duel-join-panel">
       <h3 id="duelJoinTitle">Arenaya Katıl</h3>
-      <p class="muted" style="margin:6px 0 12px">Dereceli maçlarda yer almak için arenaya katıl.</p>
+      <p class="muted" style="margin:6px 0 12px">Klasman maçlarında yer almak için arenaya katıl.</p>
       <button id="duelJoinButton" class="primary" onclick="joinDuelArena()">⚡ ARENAYA KATIL</button>
     </div>
 
@@ -335,7 +362,7 @@ footer strong{color:#4d94ff}
       <button class="arena-module-tab active" onclick="switchArenaScene('ranked',this)">Klasman Tablosu</button>
       <button class="arena-module-tab" onclick="switchArenaScene('challenge',this)">Meydan Oku</button>
       <button class="arena-module-tab" onclick="switchArenaScene('matches',this)">Düellolarım</button>
-      <button class="arena-module-tab hidden" id="duelAdminTab" onclick="switchArenaScene('admin',this)">Admin Onay</button>
+      <button class="arena-module-tab hidden" id="duelAdminTab" onclick="switchArenaScene('admin',this)">Yönetici Onay</button>
     </div>
 
     <div id="scene-ranked" class="arena-scene active">
@@ -345,13 +372,33 @@ footer strong{color:#4d94ff}
     </div>
 
     <div id="scene-challenge" class="arena-scene">
-      <div class="panel">
-        <h3 style="margin-bottom:12px">Yeni Dereceli Meydan Okuma</h3>
+      <div class="challenge-stage" id="challengeStage">
+        <small style="color:#ff7b93;font-weight:800;letter-spacing:2px;font-size:11px">● CANLI EŞLEŞME · RAKİBİNİ KİLİTLE</small>
+        <h3 style="font-size:22px;margin-top:4px">Meydan Okuma Masası</h3>
+        <p class="muted">Aşağıdan kurbanını seç, sahadaki iddianı yaz ve eşleşmeyi kilitle.</p>
+
+        <div class="vs-board">
+          <div class="vs-side">
+            <small>SEN</small>
+            <strong id="vsMeName">Oyuncu</strong>
+            <span class="tier-badge tier-Klasman-6" id="vsMeTier">Klasman 6</span>
+          </div>
+          <div class="vs-badge">VS</div>
+          <div class="vs-side">
+            <small>RAKİP</small>
+            <strong id="vsOppName">Rakip Seçilmedi</strong>
+            <span class="tier-badge tier-Klasman-6" id="vsOppTier">Bekleniyor</span>
+          </div>
+        </div>
+        <div id="oppHistoryBox" class="notice" style="margin-bottom:14px;padding:10px 14px">Rakip seçildiğinde aranızdaki son maç geçmişi burada görünür.</div>
+
         <label>Rakip Seç (Çevrimiçi oyuncular üstte)</label>
-        <select id="duelOpponent"><option value="">Oyuncu seç...</option></select>
-        <label>Maç Notu (İsteğe bağlı)</label>
-        <textarea id="duelChallengeNote" rows="2" maxlength="200" placeholder="Örn. Sahada konuşuruz!"></textarea>
-        <button class="primary" onclick="createDuel()">⚔️ MEYDAN OKUMAYI GÖNDER</button>
+        <div id="opponentCardGrid" class="opponent-grid"></div>
+        <select id="duelOpponent" class="hidden"><option value="">Rakip seç...</option></select>
+
+        <label>Maç Notu / İddia (İsteğe bağlı)</label>
+        <textarea id="duelChallengeNote" rows="2" maxlength="200" placeholder="Örn. Bu akşam sahada nefes aldırmam!"></textarea>
+        <button class="tension-btn" onclick="startChallengeLock()">🔥 RAKİBİ KİLİTLE & MEYDAN OKU</button>
       </div>
     </div>
 
@@ -398,17 +445,17 @@ footer strong{color:#4d94ff}
       <div id="pendingMemberList" class="muted" style="margin-top:8px">Yükleniyor...</div>
     </div>
     <div id="adminBadgePanel" class="admin-box hidden" style="margin:14px 0">
-      <h3>Özel Rozet Ver (Admin)</h3>
+      <h3>Özel Rozet Ver (Yönetici)</h3>
       <label>Oyuncu</label><select id="badgePlayerSelect"></select>
       <label>Rozet</label>
       <select id="badgeCodeSelect">
-        <option value="og">🛡️ Rivals OG</option>
+        <option value="og">🛡️ Rivals Köklü Üye</option>
         <option value="champion">👑 Sezon Şampiyonu</option>
         <option value="streak5">🔥 Yenilmez Seri</option>
-        <option value="quiz100">🧠 Quiz Ustası</option>
-        <option value="mvp">⭐ Haftanın MVP'si</option>
+        <option value="quiz100">🧠 Sınav Ustası</option>
+        <option value="mvp">⭐ Haftanın En İyisi</option>
       </select>
-      <label>Not (Opsiyonel)</label><input id="badgeNote" placeholder="Örn. Phoenix Cup şampiyonluğu">
+      <label>Not (İsteğe bağlı)</label><input id="badgeNote" placeholder="Örn. Phoenix Cup şampiyonluğu">
       <button class="primary" onclick="awardBadge()">Rozeti Tanımla</button>
     </div>
     <div id="playerList" class="cards" style="margin-top:16px"><div class="skeleton"></div><div class="skeleton"></div></div>
@@ -430,12 +477,12 @@ footer strong{color:#4d94ff}
   </section>
 </div>
 
-<!-- QUIZ -->
+<!-- SINAV -->
 <div id="quiz" class="page">
   <section class="container">
     <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
-    <h1 class="page-heading">eFootball Quiz Merkezi 🧠</h1>
-    <p class="page-description">5 soru, her doğru +20 puan. 100/100 yapanlar 🧠 Quiz Ustası rozetini hak eder.</p>
+    <h1 class="page-heading">eFootball Sınav Merkezi 🧠</h1>
+    <p class="page-description">5 soru, her doğru +20 puan. 100/100 yapanlar 🧠 Sınav Ustası rozetini hak eder.</p>
     <div class="cards" id="quizLevels">
       <div class="card" onclick="startQuiz('kolay')"><h3>🟢 Akademi</h3><p class="muted">Temel kart ve oyun bilgisi (30 sn / soru)</p></div>
       <div class="card" onclick="startQuiz('orta')"><h3>🟡 Profesyonel</h3><p class="muted">Beceriler ve oyun tarzları (25 sn / soru)</p></div>
@@ -459,7 +506,7 @@ footer strong{color:#4d94ff}
     <button class="back" onclick="showPage('home')">← Ana Sayfa</button>
     <h1 class="page-heading">Duyurular 📢</h1>
     <div id="adminAnnouncementBox" class="admin-box hidden" style="margin-bottom:18px">
-      <h3>Yeni Duyuru Yayınla (Admin)</h3>
+      <h3>Yeni Duyuru Yayınla (Yönetici)</h3>
       <label>Başlık</label><input id="annTitle" placeholder="Duyuru başlığı">
       <label>Etiket</label><select id="annTag"><option>GENEL</option><option>TURNUVA</option><option>LİG</option><option>GÜNCELLEME</option></select>
       <label>İçerik</label><textarea id="annBody" rows="3"></textarea>
@@ -469,7 +516,17 @@ footer strong{color:#4d94ff}
   </section>
 </div>
 
-<footer>© 2026 <strong>RIVALS ARENA</strong> · FORZA RIVALS 💙🤍</footer>
+<footer>© 2026 <strong>RIVALS ARENA</strong> · HAYDİ RİVALS 💙🤍</footer>
+</div>
+
+<!-- KİLİTLEME GERİ SAYIM OVERLAY -->
+<div id="lockOverlay" class="lock-overlay hidden">
+  <div class="lock-box">
+    <small style="color:#ff8fa3;font-weight:800;letter-spacing:2px">EŞLEŞME KİLİTLENİYOR</small>
+    <h2 id="lockTargetText" style="margin-top:6px">VS RAKİP</h2>
+    <div class="lock-num" id="lockCountdown">3</div>
+    <p class="muted">Meydan okuma sinyali gönderiliyor...</p>
+  </div>
 </div>
 
 <!-- OYUNCU DETAY MODAL -->
@@ -484,7 +541,7 @@ footer strong{color:#4d94ff}
 <div class="auth-modal" id="loginModal">
   <div class="auth-shell">
     <button class="auth-close" onclick="closeModal()">×</button>
-    <div class="auth-brand"><h2>RIVALS <span class="blue">ARENA</span></h2><p class="muted">Dereceli rekabet dünyasına katıl.</p></div>
+    <div class="auth-brand"><h2>RIVALS <span class="blue">ARENA</span></h2><p class="muted">Klasman rekabetine katıl.</p></div>
     <div id="authChoice" class="auth-screen active">
       <button class="auth-choice" onclick="showAuthScreen('login')"><span class="auth-choice-icon">🛡️</span><span><strong>Giriş Yap</strong><br><small class="muted">Mevcut hesabınla devam et</small></span></button>
       <button class="auth-choice" onclick="showAuthScreen('register')"><span class="auth-choice-icon">⚡</span><span><strong>Kayıt Ol</strong><br><small class="muted">Yeni oyuncu kartı oluştur</small></span></button>
@@ -518,38 +575,48 @@ const ADMIN_ID="dddbc9b2-6bbd-4b54-be18-21a6741237ac";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,currentProfile=null,allPlayers=[],rawProfiles=[],badgesByPlayer=new Map(),onlineUsers=new Set();
-let presenceChannel=null;
+let presenceChannel=null,selectedOpponentId="";
 
 const el=id=>document.getElementById(id);
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(msg,type=""){const t=document.createElement("div");t.className="toast "+type;t.textContent=msg;el("toastWrap").appendChild(t);setTimeout(()=>t.remove(),3400);}
 function isAdmin(){return !!currentUser&&currentUser.id===ADMIN_ID;}
-function calcTier(rp=1000){return rp>=2600?"Efsane":rp>=2200?"Elmas":rp>=1850?"Platin":rp>=1500?"Altın":rp>=1200?"Gümüş":"Bronz";}
-function tierProgress(rp=1000){const bands=[0,1200,1500,1850,2200,2600,3200];for(let i=0;i<bands.length-1;i++){if(rp<bands[i+1])return Math.max(6,Math.min(100,Math.round((rp-bands[i])/(bands[i+1]-bands[i])*100)));}return 100;}
+
+/* eFOOTBALL KLASMAN SİSTEMİ (Klasman 1 en yüksek, Klasman 6 başlangıç) */
+function calcDivision(rp=1000){
+  if(rp>=2600)return{num:1,label:"Klasman 1"};
+  if(rp>=2200)return{num:2,label:"Klasman 2"};
+  if(rp>=1850)return{num:3,label:"Klasman 3"};
+  if(rp>=1500)return{num:4,label:"Klasman 4"};
+  if(rp>=1200)return{num:5,label:"Klasman 5"};
+  return{num:6,label:"Klasman 6"};
+}
+function tierProgress(rp=1000){
+  const bands=[0,1200,1500,1850,2200,2600,3200];
+  for(let i=0;i<bands.length-1;i++){if(rp<bands[i+1])return Math.max(8,Math.min(100,Math.round((rp-bands[i])/(bands[i+1]-bands[i])*100)));}
+  return 100;
+}
+function statusLabel(s){
+  return({pending:"Beklemede",accepted:"Kabul Edildi",under_review:"İncelemede",completed:"Tamamlandı",rejected:"Reddedildi",cancelled:"İptal"})[s]||s;
+}
 
 /* CACHE */
 function readCache(k,ttl=60000){try{const r=sessionStorage.getItem(k);if(!r)return null;const p=JSON.parse(r);return Date.now()-p.t<ttl?p.d:null;}catch{return null;}}
 function writeCache(k,d){try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),d}));}catch{}}
 
-/* SİNEMATİK GİRİŞ */
+/* AKICI GİRİŞ */
 function enterArena(){
   const w=el("welcome");
-  el("shutterTop").classList.add("active");
-  el("shutterBottom").classList.add("active");
-  w.classList.add("launching");
+  w.classList.add("launching","leaving");
   setTimeout(()=>{
     w.style.display="none";
     el("main").classList.add("visible");
-    setTimeout(()=>{
-      el("shutterTop").classList.remove("active");
-      el("shutterBottom").classList.remove("active");
-    },60);
-  },580);
+  },460);
 }
 
 function showPage(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  el(id)?.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});
+  el(id)?.classList.add("active");window.scrollTo({top:0,behavior:"auto"});
   if(id==="home"){renderLeaderboard("homeLeaderboard",allPlayers.slice(0,5));}
   if(id==="duels"){renderLeaderboard("duelLeaderboard",allPlayers);loadDuels(false);}
   if(id==="players"){renderPlayers(allPlayers);syncCore(false);}
@@ -570,13 +637,14 @@ function switchArenaScene(name,btn){
 /* PRESENCE */
 function startPresence(){
   if(presenceChannel)db.removeChannel(presenceChannel);
-  presenceChannel=db.channel("rivals-online",{config:{presence:{key:currentUser?.id||("guest-"+Math.random().toString(36).slice(2,8))}}});
+  presenceChannel=db.channel("rivals-online",{config:{presence:{key:currentUser?.id||("misafir-"+Math.random().toString(36).slice(2,8))}}});
   presenceChannel.on("presence",{event:"sync"},()=>{
     onlineUsers=new Set(Object.keys(presenceChannel.presenceState()));
     el("onlineCount").textContent=Math.max(1,onlineUsers.size);
     renderLeaderboard("homeLeaderboard",allPlayers.slice(0,5));
     renderLeaderboard("duelLeaderboard",allPlayers);
     if(el("players").classList.contains("active"))renderPlayers(allPlayers);
+    if(el("duels").classList.contains("active"))renderOpponentCards();
   }).subscribe(async status=>{
     if(status==="SUBSCRIBED"){
       await presenceChannel.track({online_at:new Date().toISOString(),user:currentProfile?.username||"misafir"});
@@ -600,9 +668,9 @@ async function register(){
   const {data,error}=await db.auth.signUp({email,password,options:{data:{username,display_name,team_name}}});
   if(error)return el("regMessage").textContent=error.message;
   if(data.user){
-    await db.from("profiles").insert({id:data.user.id,username,display_name,team_name,role:"player",approval_status:"pending",rp:1000,tier:"Bronz"});
+    await db.from("profiles").insert({id:data.user.id,username,display_name,team_name,role:"player",approval_status:"pending",rp:1000,tier:"Klasman 6"});
   }
-  el("regMessage").textContent="Kayıt oluşturuldu! E-postanı doğrulayıp admin onayını bekleyebilirsin.";
+  el("regMessage").textContent="Kayıt oluşturuldu! E-postanı doğrulayıp yönetici onayını bekleyebilirsin.";
   toast("Kayıt talebin alındı.","ok");
 }
 async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;updateNav();toast("Çıkış yapıldı.");showPage("home");}
@@ -617,7 +685,7 @@ function updateNav(){
   }
 }
 
-/* PARALEL & ÖNBELLEKLİ VERİ ÇEKİMİ */
+/* VERİ & LİDERLİK */
 function renderBadgeHtml(pid){
   const list=badgesByPlayer.get(pid)||[];
   if(!list.length)return "";
@@ -628,7 +696,7 @@ function renderLeaderboard(targetId,rows){
   if(!rows||!rows.length){box.innerHTML='<div class="panel muted">Henüz sıralama verisi yok.</div>';return;}
   const medals=["👑","🥈","🥉"];
   box.innerHTML=rows.map((p,i)=>{
-    const rp=Number(p.rp||1000),tier=p.tier||calcTier(rp),on=onlineUsers.has(p.id);
+    const rp=Number(p.rp||1000),div=calcDivision(rp),on=onlineUsers.has(p.id);
     const topCls=i<3?`top-${i+1}`:"";
     return `<div class="lb-row ${topCls}" onclick="openPlayerDetail('${p.id}')">
       <div class="lb-pos">${medals[i]||`#${i+1}`}</div>
@@ -642,8 +710,8 @@ function renderLeaderboard(targetId,rows){
         <div class="lb-bar"><div style="width:${tierProgress(rp)}%"></div></div>
       </div>
       <div class="lb-right">
-        <div class="rank-rp">${rp} <small style="font-size:11px;color:var(--muted)">RP</small></div>
-        <span class="tier-badge tier-${safe(tier)}">${safe(tier)}</span>
+        <div class="rank-rp">${rp} <small style="font-size:11px;color:var(--muted)">PUAN</small></div>
+        <span class="tier-badge tier-Klasman-${div.num}">${div.label}</span>
       </div>
     </div>`;
   }).join("");
@@ -662,6 +730,7 @@ function applyCoreData(profiles,badgeRows,anns){
   renderLeaderboard("homeLeaderboard",allPlayers.slice(0,5));
   renderLeaderboard("duelLeaderboard",allPlayers);
   renderPlayers(allPlayers);
+  renderOpponentCards();
   el("memberApprovalPanel")?.classList.toggle("hidden",!isAdmin());
   el("adminBadgePanel")?.classList.toggle("hidden",!isAdmin());
   el("adminAnnouncementBox")?.classList.toggle("hidden",!isAdmin());
@@ -675,7 +744,7 @@ function applyCoreData(profiles,badgeRows,anns){
 }
 
 async function syncCore(force=false){
-  const cached=readCache("rivals_core_v4",force?0:60000);
+  const cached=readCache("rivals_core_v5",force?0:60000);
   if(cached){applyCoreData(cached.profiles,cached.badges,cached.anns);}
   const [pRes,bRes,aRes]=await Promise.all([
     db.from("profiles").select("*").order("rp",{ascending:false}),
@@ -683,7 +752,7 @@ async function syncCore(force=false){
     db.from("announcements").select("*").order("created_at",{ascending:false}).limit(10)
   ]);
   const payload={profiles:pRes.data||[],badges:bRes.data||[],anns:aRes.data||[]};
-  writeCache("rivals_core_v4",payload);
+  writeCache("rivals_core_v5",payload);
   applyCoreData(payload.profiles,payload.badges,payload.anns);
 }
 
@@ -696,15 +765,15 @@ function renderPlayers(rows){
   const box=el("playerList");if(!box)return;
   if(!rows?.length){box.innerHTML='<div class="notice">Oyuncu bulunamadı.</div>';return;}
   box.innerHTML=rows.map(p=>{
-    const on=onlineUsers.has(p.id),rp=Number(p.rp||1000),tier=p.tier||calcTier(rp);
+    const on=onlineUsers.has(p.id),rp=Number(p.rp||1000),div=calcDivision(rp);
     return `<div class="card" onclick="openPlayerDetail('${p.id}')">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <span class="tier-badge tier-${safe(tier)}">◆ ${safe(tier)}</span>
+        <span class="tier-badge tier-Klasman-${div.num}">◆ ${div.label}</span>
         <span style="font-size:11px;color:${on?'#6ef0be':'#6d829f'}"><span class="online-dot ${on?'':'offline'}"></span> ${on?'Aktif':'Çevrimdışı'}</span>
       </div>
       <h3 style="margin-top:10px">${safe(p.display_name||p.username)}</h3>
       <p class="muted">@${safe(p.username)} · ${safe(p.team_name||"Takımsız")}</p>
-      <p style="margin-top:6px;color:#dbeaff;font-weight:700">${rp} RP ${p.win_streak>=3?`· 🔥 ${p.win_streak} Seri`:''}</p>
+      <p style="margin-top:6px;color:#dbeaff;font-weight:700">${rp} Puan ${p.win_streak>=3?`· 🔥 ${p.win_streak} Seri`:''}</p>
       <div class="rp-bar"><div style="width:${tierProgress(rp)}%"></div></div>
       ${renderBadgeHtml(p.id)}
     </div>`;
@@ -713,13 +782,13 @@ function renderPlayers(rows){
 function filterPlayers(){const q=el("playerSearch").value.toLowerCase();renderPlayers(allPlayers.filter(p=>(p.username+" "+p.display_name+" "+p.team_name).toLowerCase().includes(q)));}
 function openPlayerDetail(id){
   const p=allPlayers.find(x=>x.id===id);if(!p)return;
-  const on=onlineUsers.has(p.id),rp=Number(p.rp||1000),tier=p.tier||calcTier(rp);
-  el("playerDetailBody").innerHTML=`<span class="tier-badge tier-${safe(tier)}">◆ ${safe(tier)} · ${rp} RP</span>
+  const on=onlineUsers.has(p.id),rp=Number(p.rp||1000),div=calcDivision(rp);
+  el("playerDetailBody").innerHTML=`<span class="tier-badge tier-Klasman-${div.num}">◆ ${div.label} · ${rp} Puan</span>
     <h2 style="margin:10px 0 4px">${safe(p.display_name||p.username)}</h2>
     <p class="muted">@${safe(p.username)} · ${safe(p.team_name||"Takımsız")} · ${on?'🟢 Şu an sitede aktif':'⚫ Çevrimdışı'}</p>
     <div class="stat-grid"><div class="stat"><strong>${Number(p.win_streak||0)}</strong><small>Aktif Seri</small></div><div class="stat"><strong>${Number(p.best_streak||0)}</strong><small>En İyi Seri</small></div></div>
     <h4 style="margin:12px 0 6px">Kazanılan Rozetler</h4>${renderBadgeHtml(p.id)||'<span class="muted">Henüz rozet yok.</span>'}
-    <button class="primary" style="width:100%;margin-top:16px" onclick="el('playerDetailModal').classList.remove('show');showPage('duels');el('duelOpponent').value='${p.id}'">⚔️ Meydan Oku</button>`;
+    <button class="tension-btn" style="margin-top:16px" onclick="el('playerDetailModal').classList.remove('show');showPage('duels');switchArenaScene('challenge',document.querySelectorAll('.arena-module-tab')[1]);selectOpponent('${p.id}')">🔥 MEYDAN OKU</button>`;
   el("playerDetailModal").classList.add("show");
 }
 async function setApproval(id,status){
@@ -736,8 +805,8 @@ async function awardBadge(){
 async function loadProfile(){
   if(!currentUser){el("profileContent").innerHTML='<p class="muted">Profilini görmek için giriş yap.</p>';return;}
   await loadProfileData();
-  const p=currentProfile||{},rp=Number(p.rp||1000),tier=p.tier||calcTier(rp);
-  el("profileContent").innerHTML=`<span class="tier-badge tier-${safe(tier)}">◆ ${safe(tier)} · ${rp} RP</span>
+  const p=currentProfile||{},rp=Number(p.rp||1000),div=calcDivision(rp);
+  el("profileContent").innerHTML=`<span class="tier-badge tier-Klasman-${div.num}">◆ ${div.label} · ${rp} Puan</span>
     <h2 style="margin:10px 0 4px">${safe(p.display_name||p.username)}</h2>
     <p class="muted">@${safe(p.username)} · ${safe(p.team_name||"Takımsız")}</p>
     <div class="rp-bar"><div style="width:${tierProgress(rp)}%"></div></div>
@@ -751,26 +820,120 @@ async function updateProfile(){
   toast("Profil güncellendi.","ok");syncCore(true);loadProfile();
 }
 
+/* MEYDAN OKUMA KARTLARI & KİLİTLEME */
+function renderOpponentCards(){
+  const grid=el("opponentCardGrid");if(!grid)return;
+  const opps=allPlayers.filter(p=>p.id!==currentUser?.id).sort((a,b)=>(onlineUsers.has(b.id)?1:0)-(onlineUsers.has(a.id)?1:0));
+  if(!opps.length){grid.innerHTML='<div class="notice">Meydan okunacak rakip bulunamadı.</div>';return;}
+  grid.innerHTML=opps.map(p=>{
+    const on=onlineUsers.has(p.id),rp=Number(p.rp||1000),div=calcDivision(rp);
+    const active=p.id===selectedOpponentId?"selected":"";
+    return `<button type="button" class="opp-card ${active}" onclick="selectOpponent('${p.id}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px">
+        <span><span class="online-dot ${on?'':'offline'}" style="width:7px;height:7px;vertical-align:middle"></span> ${on?'Çevrimiçi':'Çevrimdışı'}</span>
+        <span style="color:#7cb6ff;font-weight:700">${rp}</span>
+      </div>
+      <strong style="display:block;margin-top:6px;font-size:14px">${safe(p.display_name||p.username)}</strong>
+      <small class="muted">${div.label} · ${safe(p.team_name||"Rivals")}</small>
+    </button>`;
+  }).join("");
+  updateVsBoard();
+}
+function selectOpponent(id){
+  selectedOpponentId=id;
+  el("duelOpponent").value=id;
+  playTensionTone(420,0.06,"sine",0.03);
+  renderOpponentCards();
+  renderOpponentHistory(id);
+}
+function updateVsBoard(){
+  const meRp=Number(currentProfile?.rp||1000),meDiv=calcDivision(meRp);
+  el("vsMeName").textContent=currentProfile?.display_name||currentProfile?.username||(currentUser?"Sen":"Misafir");
+  el("vsMeTier").className=`tier-badge tier-Klasman-${meDiv.num}`;
+  el("vsMeTier").textContent=`${meDiv.label} · ${meRp}`;
+  const opp=allPlayers.find(p=>p.id===selectedOpponentId);
+  if(opp){
+    const oRp=Number(opp.rp||1000),oDiv=calcDivision(oRp);
+    el("vsOppName").textContent=opp.display_name||opp.username;
+    el("vsOppTier").className=`tier-badge tier-Klasman-${oDiv.num}`;
+    el("vsOppTier").textContent=`${oDiv.label} · ${oRp}`;
+  }else{
+    el("vsOppName").textContent="Rakip Seçilmedi";
+    el("vsOppTier").className="tier-badge tier-Klasman-6";
+    el("vsOppTier").textContent="Bekleniyor";
+  }
+}
+let audioCtx=null;
+function playTensionTone(freq=220,dur=0.14,type="sawtooth",gainVal=0.045){
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    if(!audioCtx)audioCtx=new Ctx();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type=type;osc.frequency.setValueAtTime(freq,audioCtx.currentTime);
+    gain.gain.setValueAtTime(gainVal,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0008,audioCtx.currentTime+dur);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start();osc.stop(audioCtx.currentTime+dur);
+  }catch{}
+}
+async function renderOpponentHistory(oppId){
+  const box=el("oppHistoryBox");if(!box)return;
+  if(!currentUser||!oppId){box.textContent="Rakip seçildiğinde aranızdaki son maç geçmişi burada görünür.";return;}
+  box.textContent="Geçmiş maçlar kontrol ediliyor...";
+  const {data}=await db.from("duels").select("status,created_at").or(`and(challenger_id.eq.${currentUser.id},opponent_id.eq.${oppId}),and(challenger_id.eq.${oppId},opponent_id.eq.${currentUser.id})`).order("created_at",{ascending:false}).limit(3);
+  if(!data?.length){box.textContent="Bu rakiple henüz kayıtlı düello yok — ilk meydan okuma senin!";return;}
+  box.innerHTML="<strong>Son Karşılaşmalar:</strong> "+data.map(d=>`${statusLabel(d.status)} (${new Date(d.created_at).toLocaleDateString("tr-TR")})`).join(" · ");
+}
+function startChallengeLock(){
+  if(!currentUser)return openModal();
+  if(!selectedOpponentId)return toast("Önce meydan okuyacağın rakibi seç.","err");
+  const opp=allPlayers.find(p=>p.id===selectedOpponentId);
+  const stage=el("challengeStage");
+  stage.classList.add("locked");
+  const overlay=el("lockOverlay");
+  el("lockTargetText").textContent=`VS ${(opp?.display_name||opp?.username||"RAKİP").toUpperCase()}`;
+  let count=3;
+  el("lockCountdown").textContent=count;
+  overlay.classList.remove("hidden");
+  playTensionTone(240,0.16,"triangle",0.05);
+  const iv=setInterval(async()=>{
+    count--;
+    if(count>0){
+      el("lockCountdown").textContent=count;
+      playTensionTone(count===2?290:360,0.16,"triangle",0.055);
+      return;
+    }
+    clearInterval(iv);
+    playTensionTone(520,0.28,"sawtooth",0.05);
+    overlay.classList.add("hidden");
+    stage.classList.remove("locked");
+    await createDuel();
+  },650);
+}
+
 /* DUELS */
 async function loadDuels(force=false){
   el("duelAdminTab")?.classList.toggle("hidden",!isAdmin());
-  const sel=el("duelOpponent");
-  sel.innerHTML='<option value="">Rakip seç...</option>'+allPlayers.filter(p=>p.id!==currentUser?.id).sort((a,b)=>(onlineUsers.has(b.id)?1:0)-(onlineUsers.has(a.id)?1:0)).map(p=>`<option value="${p.id}">${onlineUsers.has(p.id)?'🟢':'⚫'} ${safe(p.display_name||p.username)} (${Number(p.rp||1000)} RP)</option>`).join("");
+  renderOpponentCards();
   if(!currentUser){el("duelList").textContent="Düelloları görmek için giriş yap.";return;}
   if(force)await syncCore(true);
   await loadProfileData();
-  el("myDuelRP").textContent=Number(currentProfile?.rp||1000);
-  el("myDuelTier").textContent=currentProfile?.tier||calcTier(currentProfile?.rp||1000);
+  const rp=Number(currentProfile?.rp||1000),div=calcDivision(rp);
+  el("myDuelRP").textContent=rp;
+  el("myDuelTier").textContent=div.label;
   el("myDuelStreak").textContent=Number(currentProfile?.win_streak||0);
+  updateVsBoard();
   const {data:duels}=await db.from("duels").select("*").or(`challenger_id.eq.${currentUser.id},opponent_id.eq.${currentUser.id}`).order("created_at",{ascending:false});
   el("myDuelCount").textContent=(duels||[]).length;
   el("duelList").innerHTML=duels?.length?duels.map(d=>{
     const isC=d.challenger_id===currentUser.id,other=allPlayers.find(p=>p.id===(isC?d.opponent_id:d.challenger_id));
-    return `<div class="duel-card"><div class="duel-card-top"><strong>VS ${safe(other?.display_name||other?.username||"Rakip")}</strong><span class="duel-status">${safe(d.status)}</span></div>${d.challenge_note?`<p class="muted" style="margin-top:6px">"${safe(d.challenge_note)}"</p>`:""}${d.status==='pending'&&!isC?`<div style="display:flex;gap:8px;margin-top:10px"><button class="primary" onclick="respondDuel('${d.id}','accept')">Kabul Et</button><button class="secondary danger" onclick="respondDuel('${d.id}','reject')">Reddet</button></div>`:""}</div>`;
+    return `<div class="duel-card"><div class="duel-card-top"><strong>VS ${safe(other?.display_name||other?.username||"Rakip")}</strong><span class="duel-status">${safe(statusLabel(d.status))}</span></div>${d.challenge_note?`<p class="muted" style="margin-top:6px">"${safe(d.challenge_note)}"</p>`:""}${d.status==='pending'&&!isC?`<div style="display:flex;gap:8px;margin-top:10px"><button class="primary" onclick="respondDuel('${d.id}','accept')">Kabul Et</button><button class="secondary danger" onclick="respondDuel('${d.id}','reject')">Reddet</button></div>`:""}</div>`;
   }).join(""):"Henüz düellon yok.";
   if(isAdmin()){
     const {data:ev}=await db.from("duel_evidence").select("*").eq("review_status","pending");
-    el("duelAdminEvidenceList").innerHTML=ev?.length?ev.map(e=>`<div class="duel-card"><strong>${safe(e.winner_team_name||e.my_team_name)} ${e.winner_score??e.my_score} - ${e.opponent_score??e.opponent_score_new} ${safe(e.opponent_team_name)}</strong><div style="display:flex;gap:8px;margin-top:8px"><button class="primary" onclick="reviewEvidence('${e.id}',true)">Onayla & RP İşle</button><button class="secondary danger" onclick="reviewEvidence('${e.id}',false)">Reddet</button></div></div>`).join(""):"Bekleyen kanıt yok.";
+    el("duelAdminEvidenceList").innerHTML=ev?.length?ev.map(e=>`<div class="duel-card"><strong>${safe(e.winner_team_name||e.my_team_name)} ${e.winner_score??e.my_score} - ${e.opponent_score??e.opponent_score_new} ${safe(e.opponent_team_name)}</strong><div style="display:flex;gap:8px;margin-top:8px"><button class="primary" onclick="reviewEvidence('${e.id}',true)">Onayla & Puan İşle</button><button class="secondary danger" onclick="reviewEvidence('${e.id}',false)">Reddet</button></div></div>`).join(""):"Bekleyen kanıt yok.";
   }
 }
 async function joinDuelArena(){
@@ -781,11 +944,11 @@ async function joinDuelArena(){
 }
 async function createDuel(){
   if(!currentUser)return openModal();
-  const opp=el("duelOpponent").value,note=el("duelChallengeNote").value.trim();
+  const opp=selectedOpponentId||el("duelOpponent").value,note=el("duelChallengeNote").value.trim();
   if(!opp)return toast("Önce bir rakip seç.","err");
   const {error}=await db.rpc("create_duel_with_note",{p_opponent_id:opp,p_reward_type:"classic",p_challenge_note:note||null});
   if(error)return toast("Gönderilemedi: "+error.message,"err");
-  toast("Meydan okuma gönderildi!","ok");el("duelChallengeNote").value="";loadDuels(false);
+  toast("Meydan okuma kilitlendi ve gönderildi!","ok");el("duelChallengeNote").value="";loadDuels(false);
 }
 async function respondDuel(id,act){
   const {error}=await db.rpc(act==="accept"?"accept_duel":"reject_duel",{p_duel_id:id});
@@ -801,10 +964,10 @@ async function reviewEvidence(id,approve){
 /* TOURNAMENTS */
 async function loadTournaments(){
   el("tournamentAdminPanel")?.classList.toggle("hidden",!isAdmin());
-  const cached=readCache("rivals_tourn_v4",60000);
+  const cached=readCache("rivals_tourn_v5",60000);
   if(cached)renderTournaments(cached);
   const {data}=await db.from("tournaments").select("*").order("created_at",{ascending:false});
-  if(data){writeCache("rivals_tourn_v4",data);renderTournaments(data);}
+  if(data){writeCache("rivals_tourn_v5",data);renderTournaments(data);}
 }
 function renderTournaments(data){
   el("tournamentList").innerHTML=data?.length?data.map(t=>`<div class="card"><h3>${safe(t.name)}</h3><p class="muted">${safe(t.description||"Resmi Rivals Arena Eleme Turnuvası")}</p><p class="muted" style="margin-top:8px">Sezon: ${safe(t.season||"—")} · Kontenjan: ${Number(t.participant_limit||16)}</p></div>`).join(""):'<div class="notice">Aktif turnuva bulunmuyor.</div>';
@@ -829,25 +992,25 @@ async function postAnnouncement(){
 /* QUIZ */
 const quizBank={
   kolay:[
-    {q:"eFootball'da POTW kısaltması neyi ifade eder?",o:["Player of the Week","Power of The Winner","Position of The Week","Player On The Way"],a:0},
+    {q:"eFootball'da POTW kısaltması neyi ifade eder?",o:["Haftanın Oyuncusu","Kazananın Gücü","Haftanın Mevkisi","Yoldaki Oyuncu"],a:0},
     {q:"'CF' hangi mevkiyi gösterir?",o:["Santrafor","Stoper","Sol bek","Kaleci"],a:0},
     {q:"'GK' kısaltması nedir?",o:["Kaleci","Sağ açık","Ön libero","Stoper"],a:0},
-    {q:"OVR değeri neyi belirtir?",o:["Genel reyting","Forma numarası","Boy","Sözleşme süresi"],a:0},
-    {q:"Epic kartlar kimi temsil eder?",o:["Efsane futbolcuları","Sadece hakemleri","Sadece kalecileri","Yalnızca gençleri"],a:0}
+    {q:"Genel reyting (OVR) neyi belirtir?",o:["Kartın genel seviyesini","Forma numarasını","Boyu","Sözleşme süresini"],a:0},
+    {q:"Destansı kartlar kimi temsil eder?",o:["Efsane futbolcuları","Sadece hakemleri","Sadece kalecileri","Yalnızca gençleri"],a:0}
   ],
   orta:[
-    {q:"'One-touch Pass' ne sağlar?",o:["Tek dokunuşta isabetli pas","Uzaktan şut","Kayarak müdahale","Kaleci degajı"],a:0},
-    {q:"'Super-sub' ne zaman devreye girer?",o:["İkinci yarı oyuna girdiğinde","İlk 11 başladığında","Kaptan olduğunda","Penaltıda"],a:0},
-    {q:"'Anchor Man' DMF'nin görevi nedir?",o:["Savunma önünü korumak","Sürekli kanada inmek","Forvette pres yapmak","Stoper geçmek"],a:0},
-    {q:"'Through Passing' neyi geliştirir?",o:["Ara pası","Taç atışını","Korneri","Kafa vuruşunu"],a:0},
-    {q:"'Interception' ne işe yarar?",o:["Pas arası kesmek","Falsolu şut","Hızlı koşu","Serbest vuruş"],a:0}
+    {q:"'Tek Dokunuş Pas' becerisi ne sağlar?",o:["Tek dokunuşta isabetli pas","Uzaktan şut","Kayarak müdahale","Kaleci degajı"],a:0},
+    {q:"'Süper Yedek' ne zaman devreye girer?",o:["İkinci yarı oyuna girdiğinde","İlk 11 başladığında","Kaptan olduğunda","Penaltıda"],a:0},
+    {q:"'Çapa' (Anchor Man) ön liberonun görevi nedir?",o:["Savunma önünü korumak","Sürekli kanada inmek","Forvette pres yapmak","Stoper geçmek"],a:0},
+    {q:"'Ara Pası' becerisi neyi geliştirir?",o:["Ara pası","Taç atışını","Korneri","Kafa vuruşunu"],a:0},
+    {q:"'Top Kesme' ne işe yarar?",o:["Pas arası kesmek","Falsolu şut","Hızlı koşu","Serbest vuruş"],a:0}
   ],
   zor:[
     {q:"'Blitz Curler' hangi vuruşla öne çıkar?",o:["Özel kavisli şutlar","Yerden pas","Kafa vuruşu","Penaltı kurtarışı"],a:0},
     {q:"'Visionary Pass' neyi etkiler?",o:["Pas sonrası alıcının aksiyon kalitesini","Kaleci refleksini","Savunma çizgisini","Taç mesafesini"],a:0},
-    {q:"'Orchestrator' oyun tarzı nedir?",o:["Pas temposu ve oyun dağıtımı","Sadece bitiricilik","Sadece çizgi ortası","Agresif pres"],a:0},
-    {q:"'Dummy Runner' ne yapar?",o:["Savunmayı şaşırtıp alan açar","Kalede bekler","Topu geride tutar","Penaltı atar"],a:0},
-    {q:"'Phenomenal Finishing' neye odaklanır?",o:["Zor pozisyonlarda bitiriciliğe","Hava topu savunmasına","Driplinge","Kısa pasa"],a:0}
+    {q:"'Oyun Kurucu' oyun tarzı nedir?",o:["Pas temposu ve oyun dağıtımı","Sadece bitiricilik","Sadece çizgi ortası","Agresif pres"],a:0},
+    {q:"'Sahte Koşucu' ne yapar?",o:["Savunmayı şaşırtıp alan açar","Kalede bekler","Topu geride tutar","Penaltı atar"],a:0},
+    {q:"'Fenomenal Bitiricilik' neye odaklanır?",o:["Zor pozisyonlarda bitiriciliğe","Hava topu savunmasına","Driplinge","Kısa pasa"],a:0}
   ]
 };
 let qList=[],qIdx=0,qPts=0,qTimer=null,qTime=30;
@@ -857,8 +1020,8 @@ function startQuiz(lvl){
 }
 function showQ(lvl){
   clearInterval(qTimer);if(qIdx>=qList.length){
-    el("qText").textContent=`Quiz Bitti! Skor: ${qPts} / ${qList.length*20}`;
-    el("qOpts").innerHTML=`<button class="primary" onclick="el('quizBox').classList.add('hidden');el('quizLevels').classList.remove('hidden')">Quiz Merkezine Dön</button>`;
+    el("qText").textContent=`Sınav Bitti! Skor: ${qPts} / ${qList.length*20}`;
+    el("qOpts").innerHTML=`<button class="primary" onclick="el('quizBox').classList.add('hidden');el('quizLevels').classList.remove('hidden')">Sınav Merkezine Dön</button>`;
     el("qFeed").textContent=qPts===qList.length*20?"Mükemmel! Tam puan aldın 🎉":"Güzel deneme!";return;
   }
   const cur=qList[qIdx];el("qCount").textContent=`${qIdx+1}/${qList.length}`;el("qScore").textContent=qPts+" Puan";
