@@ -662,7 +662,7 @@ footer strong{color:#4d94ff}
         <button class="secondary" onclick="copySupabaseSql()">📋 Supabase RPC SQL Kopyala</button>
       </div>
       <textarea id="supabaseSqlBox" rows="5" readonly style="font-size:11px;font-family:monospace">create or replace function public.generate_tournament_bracket(p_tournament_id uuid)
-returns void language plpgsql security definer as $$
+returns void language plpgsql security definer set search_path = public as $$
 declare ids uuid[]; i int;
 begin
   select array_agg(player_id order by random()) into ids from public.tournament_participants where tournament_id = p_tournament_id;
@@ -673,6 +673,13 @@ begin
       values(p_tournament_id,1,(i+1)/2,ids[i],ids[i+1],'pending');
     end if;
   end loop;
+end; $$;
+create or replace function public.admin_add_tournament_participant(p_tournament_id uuid, p_player_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.tournament_participants(tournament_id, player_id)
+  values(p_tournament_id, p_player_id)
+  on conflict (tournament_id, player_id) do nothing;
 end; $$;</textarea>
     </div>
     <div id="announcementList" class="notice">Duyurular yükleniyor...</div>
@@ -972,7 +979,7 @@ function buildAutoNews(anns,tournaments,tMatches,duels,profiles){
   });
 
   (tMatches||[]).slice(0,12).forEach(m=>{
-    const h=pMap.get(m.home_player_id),a=pMap.get(m.away_player_id);
+    const h=pMap.get(m.home_player_id||m.player1_id||m.home_id),a=pMap.get(m.away_player_id||m.player2_id||m.away_id);
     const tName=tMap.get(m.tournament_id)?.name||"Turnuva";
     const hName=h?.display_name||h?.username||"Oyuncu";
     const aName=a?.display_name||a?.username||"Oyuncu";
@@ -1008,7 +1015,7 @@ function renderLiveTicker(tournaments,tMatches,duels,profiles){
   const items=[];
 
   (tMatches||[]).filter(m=>m.home_score!=null&&m.away_score!=null).slice(0,12).forEach(m=>{
-    const h=pMap.get(m.home_player_id),a=pMap.get(m.away_player_id);
+    const h=pMap.get(m.home_player_id||m.player1_id||m.home_id),a=pMap.get(m.away_player_id||m.player2_id||m.away_id);
     const tName=tMap.get(m.tournament_id)?.name||"Kupa";
     const hName=safe(h?.display_name||h?.username||"Oyuncu");
     const aName=safe(a?.display_name||a?.username||"Oyuncu");
@@ -1335,10 +1342,12 @@ async function refreshTournamentWorkspace(){
     return;
   }
   el("tournamentMatchesList").innerHTML=matches.map(m=>{
-    const h=profMap.get(m.home_player_id),a=profMap.get(m.away_player_id);
+    const hId=m.home_player_id||m.player1_id||m.home_id;
+    const aId=m.away_player_id||m.player2_id||m.away_id;
+    const h=profMap.get(hId),a=profMap.get(aId);
     const hName=safe(h?.display_name||h?.username||"Bekleniyor");
     const aName=safe(a?.display_name||a?.username||"Bekleniyor");
-    const isMine=currentUser&&(m.home_player_id===currentUser.id||m.away_player_id===currentUser.id);
+    const isMine=currentUser&&(hId===currentUser.id||aId===currentUser.id);
     const scoreTxt=(m.home_score!=null&&m.away_score!=null)?`${m.home_score} - ${m.away_score}`:"VS";
     const canReport=(isMine||isAdmin())&&m.status!=="completed";
     return `<div class="duel-card">
@@ -1366,20 +1375,43 @@ async function submitTournamentJoin(){
   toast("Turnuvaya kayıt oldun!","ok");
   refreshTournamentWorkspace();
 }
+function detectMatchSchema(sampleRow){
+  if(!sampleRow)return{home:"home_player_id",away:"away_player_id",hasMatchNo:true,hasStatus:true};
+  const keys=Object.keys(sampleRow);
+  const home=keys.includes("home_player_id")?"home_player_id":(keys.includes("player1_id")?"player1_id":(keys.includes("home_id")?"home_id":"home_player_id"));
+  const away=keys.includes("away_player_id")?"away_player_id":(keys.includes("player2_id")?"player2_id":(keys.includes("away_id")?"away_id":"away_player_id"));
+  return{home,away,hasMatchNo:keys.includes("match_number"),hasStatus:keys.includes("status")};
+}
 async function generateTournamentBracket(){
   if(!isAdmin()||!activeTournament)return;
-  const {error}=await db.rpc("generate_tournament_bracket",{p_tournament_id:activeTournament.id});
-  if(!error){toast("Fikstür oluşturuldu!","ok");return refreshTournamentWorkspace();}
-  // RPC yoksa istemci tarafında eşleşme tablosuna yaz (Supabase SQL ile RPC eklersen tam otomatik çalışır)
-  const ids=tParticipantsCache.map(x=>x.player_id).sort(()=>Math.random()-.5);
+  let parts=tParticipantsCache;
+  if(!parts.length){
+    const raw=await fetchTournamentParticipantsSmart(activeTournament.id);
+    parts=(Array.isArray(raw)?raw:(raw.data||[])).map(x=>({player_id:x.player_id}));
+  }
+  const ids=[...new Set(parts.map(x=>x.player_id).filter(Boolean))].sort(()=>Math.random()-.5);
   if(ids.length<2)return toast("Fikstür için en az 2 oyuncu gerekli.","err");
+
+  const {error}=await db.rpc("generate_tournament_bracket",{p_tournament_id:activeTournament.id});
+  if(!error){
+    const chk=await db.from("tournament_matches").select("*").eq("tournament_id",activeTournament.id).limit(1);
+    if(chk.data?.length){toast("Fikstür oluşturuldu!","ok");return refreshTournamentWorkspace();}
+  }
+
+  const probe=await db.from("tournament_matches").select("*").limit(1);
+  const schema=detectMatchSchema(probe.data?.[0]);
+
+  await db.from("tournament_matches").delete().eq("tournament_id",activeTournament.id);
   const rows=[];
   for(let i=0;i+1<ids.length;i+=2){
-    rows.push({tournament_id:activeTournament.id,round:1,match_number:(i/2)+1,home_player_id:ids[i],away_player_id:ids[i+1],status:"pending"});
+    const row={tournament_id:activeTournament.id,round:1,[schema.home]:ids[i],[schema.away]:ids[i+1]};
+    if(schema.hasMatchNo)row.match_number=(i/2)+1;
+    if(schema.hasStatus)row.status="pending";
+    rows.push(row);
   }
   const {error:insErr}=await db.from("tournament_matches").insert(rows);
   if(insErr)return toast("Fikstür hatası: "+insErr.message,"err");
-  toast("Fikstür oluşturuldu (yedek mod).","ok");
+  toast("Fikstür oluşturuldu!","ok");
   refreshTournamentWorkspace();
 }
 async function insertTournamentParticipantSmart(tid,pid){
@@ -1595,7 +1627,7 @@ function buildMatchHistoryIndex(tMatches,duels,profiles){
   }
 
   (tMatches||[]).filter(m=>m.home_score!=null&&m.away_score!=null).forEach(m=>{
-    record(m.home_player_id,m.away_player_id,Number(m.home_score),Number(m.away_score),"Turnuva",m.updated_at||m.created_at);
+    record(m.home_player_id||m.player1_id||m.home_id,m.away_player_id||m.player2_id||m.away_id,Number(m.home_score),Number(m.away_score),"Turnuva",m.updated_at||m.created_at);
   });
   (duels||[]).filter(d=>d.status==="completed"&&d.challenger_score!=null&&d.opponent_score!=null).forEach(d=>{
     record(d.challenger_id,d.opponent_id,Number(d.challenger_score),Number(d.opponent_score),"Düello",d.updated_at||d.created_at);
