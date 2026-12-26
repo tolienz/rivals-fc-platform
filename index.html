@@ -661,26 +661,50 @@ footer strong{color:#4d94ff}
         <button class="primary" onclick="adminRunMonthlySoftReset()">🔄 Aylık Yumuşak Sıfırlama Uygula</button>
         <button class="secondary" onclick="copySupabaseSql()">📋 Supabase RPC SQL Kopyala</button>
       </div>
-      <textarea id="supabaseSqlBox" rows="5" readonly style="font-size:11px;font-family:monospace">create or replace function public.generate_tournament_bracket(p_tournament_id uuid)
-returns void language plpgsql security definer set search_path = public as $$
-declare ids uuid[]; i int;
+      <textarea id="supabaseSqlBox" rows="5" readonly style="font-size:11px;font-family:monospace">-- Rivals Arena turnuva fikstürü + maç kanıtı alanı
+alter table public.tournament_matches
+  add column if not exists evidence_path text;
+
+create or replace function public.generate_tournament_bracket(p_tournament_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  ids uuid[];
+  i integer;
 begin
-  select array_agg(player_id order by random()) into ids from public.tournament_participants where tournament_id = p_tournament_id;
-  delete from public.tournament_matches where tournament_id = p_tournament_id and score_a is null;
-  for i in 1..coalesce(array_length(ids,1),0) by 2 loop
-    if i+1 <= array_length(ids,1) then
-      insert into public.tournament_matches(tournament_id,round_no,match_no,player_a_id,player_b_id,status)
-      values(p_tournament_id,1,(i+1)/2,ids[i],ids[i+1],'pending');
+  if not public.is_admin() then
+    raise exception 'Bu işlem için yönetici yetkisi gerekli.';
+  end if;
+
+  if exists (
+    select 1 from public.tournament_matches
+    where tournament_id = p_tournament_id
+  ) then
+    raise exception 'Bu turnuvada zaten maç kaydı var. Önce mevcut fikstürü yönetici panelinden sıfırlayın.';
+  end if;
+
+  select array_agg(player_id order by random())
+    into ids
+  from public.tournament_participants
+  where tournament_id = p_tournament_id;
+
+  if coalesce(array_length(ids, 1), 0) < 2 then
+    raise exception 'Fikstür için en az iki kayıtlı oyuncu gerekli.';
+  end if;
+
+  for i in 1..array_length(ids, 1) by 2 loop
+    if i + 1 <= array_length(ids, 1) then
+      insert into public.tournament_matches
+        (tournament_id, round_no, match_no, player_a_id, player_b_id, status)
+      values
+        (p_tournament_id, 1, (i + 1) / 2, ids[i], ids[i + 1], 'pending');
     end if;
   end loop;
-end; $$;
-create or replace function public.admin_add_tournament_participant(p_tournament_id uuid, p_player_id uuid)
-returns void language plpgsql security definer set search_path = public as $$
-begin
-  insert into public.tournament_participants(tournament_id, player_id)
-  values(p_tournament_id, p_player_id)
-  on conflict (tournament_id, player_id) do nothing;
-end; $$;</textarea>
+end;
+$$;</textarea>
     </div>
     <div id="announcementList" class="notice">Duyurular yükleniyor...</div>
   </section>
@@ -756,7 +780,10 @@ end; $$;</textarea>
     <p id="tScoreMatchLabel" class="muted" style="margin:6px 0 12px"></p>
     <label id="tScoreHomeLbl">Ev Sahibi Skor</label><input id="tScoreHome" type="number" min="0" max="50" value="0">
     <label id="tScoreAwayLbl">Deplasman Skor</label><input id="tScoreAway" type="number" min="0" max="50" value="0">
-    <button class="primary" style="width:100%" onclick="submitTournamentScore()">Skoru Gönder</button>
+    <label for="tScoreEvidence" style="display:block;margin-top:12px">Maç Sonucu Ekran Görüntüsü</label>
+    <input id="tScoreEvidence" type="file" accept="image/png,image/jpeg,image/webp" style="width:100%;margin:8px 0">
+    <div id="tScoreEvidencePreview" class="muted" style="margin:6px 0 12px">Kanıt görseli seçilmedi.</div>
+    <button class="primary" id="tScoreSubmitBtn" style="width:100%" onclick="submitTournamentScore()">Skoru ve Kanıtı Gönder</button>
   </div>
 </div>
 
@@ -1378,13 +1405,17 @@ async function submitTournamentJoin(){
   refreshTournamentWorkspace();
 }
 function detectMatchSchema(sampleRow){
-  if(!sampleRow)return{home:"player_a_id",away:"player_b_id",roundCol:"round_no",matchCol:"match_no",hasStatus:true};
-  const keys=Object.keys(sampleRow);
-  const home=keys.includes("player_a_id")?"player_a_id":(keys.includes("home_player_id")?"home_player_id":(keys.includes("player1_id")?"player1_id":"player_a_id"));
-  const away=keys.includes("player_b_id")?"player_b_id":(keys.includes("away_player_id")?"away_player_id":(keys.includes("player2_id")?"player2_id":"player_b_id"));
+  const keys=sampleRow?Object.keys(sampleRow):[];
+  // Öncelik: projede tanımlı kanonik sütunlar. away_player_id yalnızca
+  // gerçekten home_player_id kullanılan eski şemada tercih edilir.
+  let home,away;
+  if(keys.includes("player_a_id") || keys.includes("player_b_id") || !keys.length){home="player_a_id";away="player_b_id";}
+  else if(keys.includes("home_player_id") && keys.includes("away_player_id")){home="home_player_id";away="away_player_id";}
+  else if(keys.includes("player1_id")){home="player1_id";away="player2_id";}
+  else {home="player_a_id";away="player_b_id";}
   const roundCol=keys.includes("round_no")?"round_no":(keys.includes("round")?"round":"round_no");
   const matchCol=keys.includes("match_no")?"match_no":(keys.includes("match_number")?"match_number":"match_no");
-  return{home,away,roundCol,matchCol,hasStatus:keys.includes("status")};
+  return{home,away,roundCol,matchCol,hasStatus:!keys.length||keys.includes("status")};
 }
 async function generateTournamentBracket(){
   if(!isAdmin()||!activeTournament)return;
@@ -1396,16 +1427,17 @@ async function generateTournamentBracket(){
   const ids=[...new Set(parts.map(x=>x.player_id).filter(Boolean))].sort(()=>Math.random()-.5);
   if(ids.length<2)return toast("Fikstür için en az 2 oyuncu gerekli.","err");
 
-  const {error}=await db.rpc("generate_tournament_bracket",{p_tournament_id:activeTournament.id});
-  if(!error){
-    const chk=await db.from("tournament_matches").select("*").eq("tournament_id",activeTournament.id).limit(1);
-    if(chk.data?.length){toast("Fikstür oluşturuldu!","ok");return refreshTournamentWorkspace();}
-  }
-
+  const {error:rpcError}=await db.rpc("generate_tournament_bracket",{p_tournament_id:activeTournament.id});
+  const afterRpc=await db.from("tournament_matches").select("id").eq("tournament_id",activeTournament.id).limit(1);
+  if(!rpcError && afterRpc.data?.length){toast("Fikstür oluşturuldu!","ok");return refreshTournamentWorkspace();}
+  // RPC eski/yanlış sütun adına bağlıysa istemci tarafında güvenli yedek yol.
+  // Var olan maçları asla otomatik silme; tekrar tıklama mevcut fikstürü bozmasın.
+  const existing=await db.from("tournament_matches").select("id").eq("tournament_id",activeTournament.id).limit(1);
+  if(existing.error)return toast("Maç tablosu okunamadı: "+existing.error.message,"err");
+  if(existing.data?.length)return toast("Bu turnuvada zaten maç kaydı var. Mevcut fikstür korunuyor; sıfırlamadan yeniden kura çekilmez.","err");
   const probe=await db.from("tournament_matches").select("*").limit(1);
   const schema=detectMatchSchema(probe.data?.[0]);
 
-  await db.from("tournament_matches").delete().eq("tournament_id",activeTournament.id);
   const rows=[];
   for(let i=0;i+1<ids.length;i+=2){
     const row={
@@ -1495,16 +1527,53 @@ function openScoreModal(matchId,hName,aName){
   el("tScoreHomeLbl").textContent=`${hName} Skor`;
   el("tScoreAwayLbl").textContent=`${aName} Skor`;
   el("tScoreHome").value=0;el("tScoreAway").value=0;
+  const file=el("tScoreEvidence");if(file)file.value="";
+  const preview=el("tScoreEvidencePreview");if(preview)preview.textContent="Kanıt görseli seçilmedi.";
   el("tScoreModal").classList.add("show");
 }
+if(el("tScoreEvidence"))el("tScoreEvidence").addEventListener("change",()=>{
+  const f=el("tScoreEvidence").files?.[0],box=el("tScoreEvidencePreview");
+  if(!box)return;
+  if(!f){box.textContent="Kanıt görseli seçilmedi.";return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(f.type)){el("tScoreEvidence").value="";box.textContent="Yalnızca JPG, PNG veya WEBP görseli yüklenebilir.";return;}
+  if(f.size>8*1024*1024){el("tScoreEvidence").value="";box.textContent="Görsel en fazla 8 MB olabilir.";return;}
+  box.textContent=`Seçildi: ${f.name} · ${(f.size/1024/1024).toFixed(1)} MB`;
+});
 async function submitTournamentScore(){
+  if(!currentUser||!activeScoreMatch)return toast("Önce hesabına giriş yap.","err");
   const hs=Number(el("tScoreHome").value),as=Number(el("tScoreAway").value);
-  if(Number.isNaN(hs)||Number.isNaN(as))return toast("Geçerli skor gir.","err");
-  const {error}=await db.rpc("submit_tournament_match_score",{p_match_id:activeScoreMatch,p_home_score:hs,p_away_score:as});
-  if(error)return toast("Skor gönderilemedi: "+error.message,"err");
-  el("tScoreModal").classList.remove("show");
-  toast("Skor kaydedildi!","ok");
-  refreshTournamentWorkspace();
+  if(!Number.isInteger(hs)||!Number.isInteger(as)||hs<0||as<0||hs>50||as>50)return toast("0–50 arasında geçerli tam sayı skor gir.","err");
+  const file=el("tScoreEvidence")?.files?.[0];
+  if(!file)return toast("Maç ekran görüntüsünü de eklemelisin.","err");
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>8*1024*1024)return toast("JPG, PNG veya WEBP; en fazla 8 MB görsel seç.","err");
+  const btn=el("tScoreSubmitBtn");if(btn){btn.disabled=true;btn.textContent="Gönderiliyor...";}
+  let uploadedPath=null;
+  try{
+    const matchRes=await db.from("tournament_matches").select("*").eq("id",activeScoreMatch).single();
+    if(matchRes.error)throw new Error("Maç bilgisi okunamadı: "+matchRes.error.message);
+    const m=matchRes.data;
+    const home=m.player_a_id||m.home_player_id||m.player1_id||m.home_id;
+    const away=m.player_b_id||m.away_player_id||m.player2_id||m.away_id;
+    if(currentUser.id!==home&&currentUser.id!==away&&!isAdmin())throw new Error("Bu maçın oyuncusu değilsin.");
+    const evidenceCol=["evidence_path","evidence_url","proof_path","screenshot_path","evidence"].find(k=>Object.prototype.hasOwnProperty.call(m,k));
+    if(!evidenceCol)throw new Error("Maç tablosunda kanıt dosyası alanı bulunamadı. Görseli kaybetmemek için gönderim durduruldu; veritabanına evidence_path alanı eklenmesi gerekiyor.");
+    const ext=file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+    uploadedPath=`${activeTournament?.id||"tournament"}/${activeScoreMatch}/${currentUser.id}-${Date.now()}.${ext}`;
+    const up=await db.storage.from("tournament-evidence").upload(uploadedPath,file,{contentType:file.type,upsert:false});
+    if(up.error)throw new Error("Görsel yüklenemedi: "+up.error.message);
+    const evidenceUpdate=await db.from("tournament_matches").update({[evidenceCol]:uploadedPath}).eq("id",activeScoreMatch);
+    if(evidenceUpdate.error)throw new Error("Görsel yüklendi ancak maça bağlanamadı: "+evidenceUpdate.error.message);
+    const {error}=await db.rpc("submit_tournament_match_score",{p_match_id:activeScoreMatch,p_home_score:hs,p_away_score:as});
+    if(error){await db.from("tournament_matches").update({[evidenceCol]:null}).eq("id",activeScoreMatch);throw new Error("Skor bildirilemedi: "+error.message);}
+    el("tScoreModal").classList.remove("show");
+    toast("Skor ve maç kanıtı yönetici incelemesine gönderildi.","ok");
+    await refreshTournamentWorkspace();
+  }catch(err){
+    if(uploadedPath)await db.storage.from("tournament-evidence").remove([uploadedPath]);
+    toast(err.message||"Sonuç gönderilemedi.","err");
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent="Skoru ve Kanıtı Gönder";}
+  }
 }
 async function createTournament(){
   const name=el("tName").value.trim(),season=el("tSeason").value.trim(),cap=Number(el("tCap").value),pass=el("tPass").value,desc=el("tDesc").value.trim();
